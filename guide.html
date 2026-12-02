@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2325f4ee'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='14' font-weight='900' text-anchor='middle' fill='%23060608'%3EPC%3C/text%3E%3C/svg%3E">
+<title>Guide — TikTok Coach</title>
+<style>
+  :root{
+    --bg:#08080a; --panel:#111114; --panel2:#17171c; --line:#26262e;
+    --txt:#ececf2; --dim:#8e8e9e; --dim2:#5f5f6d;
+    --cy:#25f4ee; --rd:#fe2c55; --ok:#3ddc84; --warn:#ffb020;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt);
+    font:15.5px/1.7 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:740px;margin:0 auto;padding:28px 20px 100px}
+
+  header{display:flex;align-items:center;gap:11px;margin-bottom:36px}
+  .mark{width:32px;height:32px;border-radius:10px;flex:0 0 32px;
+    background:linear-gradient(135deg,var(--cy),var(--rd));display:grid;place-items:center;
+    font-weight:900;font-size:12px;color:#060608}
+  header b{font-size:14px;display:block;letter-spacing:-.2px}
+  header span{font-size:11.5px;color:var(--dim2)}
+  .hlink{margin-left:auto;font-size:12.5px;color:var(--dim);text-decoration:none;
+    border:1px solid var(--line);padding:6px 14px;border-radius:99px;transition:.15s}
+  .hlink:hover{color:var(--cy);border-color:#1d4f4c;background:#0b1c1b}
+
+  h1{font-size:30px;letter-spacing:-1px;line-height:1.15;margin-bottom:10px}
+  .lede{color:var(--dim);font-size:15px;margin-bottom:34px;max-width:58ch}
+
+  h2{font-size:20px;letter-spacing:-.4px;margin:44px 0 6px;
+    padding-top:26px;border-top:1px solid var(--line)}
+  h2 .n{color:var(--dim2);font-weight:400;margin-right:8px;font-variant-numeric:tabular-nums}
+  h3{font-size:15px;letter-spacing:-.1px;margin:24px 0 8px;color:var(--txt)}
+  p{color:var(--dim);margin-bottom:12px;font-size:14.5px}
+  p strong,li strong,b{color:var(--txt);font-weight:600}
+  ul,ol{margin:0 0 14px 0;padding-left:0;list-style:none}
+  ul li,ol li{position:relative;padding-left:20px;color:var(--dim);font-size:14.5px;
+    margin-bottom:8px;line-height:1.65}
+  ul li::before{content:"";position:absolute;left:4px;top:.68em;width:5px;height:5px;
+    border-radius:50%;background:#3a3a46}
+  ol{counter-reset:s}
+  ol li{counter-increment:s}
+  ol li::before{content:counter(s);position:absolute;left:0;top:.18em;
+    width:15px;text-align:left;color:var(--cy);font-size:11.5px;font-weight:800;
+    font-variant-numeric:tabular-nums}
+  a{color:var(--cy);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  code{background:#1a1a22;padding:2px 6px;border-radius:5px;font-size:13px;color:#9ff5f2;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;overflow-x:auto;margin-bottom:16px}
+  pre code{background:none;padding:0;color:#c9c9d6;font-size:13px;line-height:1.6}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;margin:16px 0}
+  .card .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;
+    color:var(--cy);font-weight:800;margin-bottom:6px}
+  .card p:last-child{margin-bottom:0}
+  .tip{background:#0b1c1b;border:1px solid #17403d;border-radius:14px;padding:15px 18px;margin:16px 0}
+  .tip .k{color:#3fa9a6}
+  .tip p{color:#a8e8e5;margin-bottom:0}
+  .warnbox{background:#1e1408;border:1px solid #4a3510;border-radius:14px;padding:15px 18px;margin:16px 0}
+  .warnbox .k{color:#ffb020}
+  .warnbox p{color:#ffcf7a;margin-bottom:0}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 18px}
+  th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--dim2);padding:8px 10px;border-bottom:1px solid var(--line);font-weight:700}
+  td{padding:9px 10px;border-bottom:1px solid #1c1c24;color:var(--dim);vertical-align:top}
+  td:first-child{color:var(--txt);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--dim2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="mark">PC</div>
+    <div><b>Guide d'utilisation</b><span>TikTok Coach · @ponecodm</span></div>
+    <a class="hlink" href="index.html">Ouvrir l'outil</a>
+  </header>
+
+  <h1>Mode d'emploi</h1>
+  <p class="lede">Tout ce que fait l'outil, dans l'ordre. Lis une fois, puis garde la page ouverte la première semaine.</p>
+
+  <!-- ══════════ 1 -->
+  <h2><span class="n">1.</span>Ce que ça fait, en une phrase</h2>
+  <p>Tu décris ta situation en quelques clics, et l'outil te sort <strong>une liste d'actions numérotées</strong> : quel texte afficher, quoi filmer, combien de secondes, quels hashtags, et quoi faire dans l'heure qui suit la publication.</p>
+  <p>Ce n'est pas un tableau de bord. Il ne te dit pas « 72/100, bravo ». Il te dit <strong>quoi faire maintenant</strong>.</p>
+  <div class="card">
+    <div class="k">Aucun compte requis</div>
+    <p>Tout tourne dans ton navigateur. Pas de serveur, pas d'inscription, pas de données envoyées. Ça fonctionne même hors ligne.</p>
+  </div>
+
+  <!-- ══════════ 2 -->
+  <h2><span class="n">2.</span>Comment l'ouvrir</h2>
+
+  <h3>Sur ton ordinateur</h3>
+  <pre><code>xdg-open ~/Documents/ponecodm/index.html</code></pre>
+  <p>Ou double-clique simplement sur <code>index.html</code>. C'est un fichier HTML : ton navigateur l'ouvre comme n'importe quelle page web.</p>
+
+  <h3>Sur ton téléphone</h3>
+  <p>Deux options. Soit tu mets le dossier en ligne (section 8), et tu ouvres l'adresse depuis ton téléphone. Soit tu transfères les deux fichiers <code>index.html</code> et <code>guide.html</code> dans ton téléphone et tu ouvres <code>index.html</code> avec un navigateur.</p>
+  <p>La première option est de loin la plus confortable — c'est là que tu postes réellement.</p>
+
+  <!-- ══════════ 3 -->
+  <h2><span class="n">3.</span>La boucle de travail</h2>
+  <p>L'outil ne sert à rien si tu ne l'insères pas dans une habitude. Celle qui marche :</p>
+  <ol>
+    <li><strong>Avant de filmer</strong> — mode « Je prépare ma prochaine vidéo ». Tu récupères le hook exact et la matière à tourner.</li>
+    <li><strong>Pendant le montage</strong> — tu suis l'étape 4 (coupes, durée, sous-titres, boucle).</li>
+    <li><strong>Au moment de poster</strong> — tu colles la légende (étape 5) et les hashtags (étape 6). Un clic sur « Copier ».</li>
+    <li><strong>Dans l'heure qui suit</strong> — étape 7. Tu restes dans l'app, tu réponds aux commentaires.</li>
+    <li><strong>Le lendemain</strong> — si ça a floppé, mode « Ma vidéo n'a pas décollé ». Si ça a marché, mode « Une vidéo a bien marché ».</li>
+  </ol>
+  <div class="tip">
+    <div class="k">Le seul vrai indicateur</div>
+    <p>Le nombre de vues dans les 30 premières minutes. Note-le systématiquement — c'est la seule mesure qui sépare un problème de hook d'un problème de rétention.</p>
+  </div>
+
+  <!-- ══════════ 4 -->
+  <h2><span class="n">4.</span>Les cinq modes</h2>
+
+  <h3>① Je prépare ma prochaine vidéo</h3>
+  <p><em>Quand :</em> tu n'as rien posté aujourd'hui et tu ne sais pas quoi faire.</p>
+  <p><em>Questions :</em> sujet (loadout, ranked, sniper, BR, clutch, mouvement, erreurs) · format (clip, tuto, série, POV) · niveau du compte · temps disponible.</p>
+  <p><em>Résultat :</em> 8 étapes numérotées, du choix de l'idée à la décision à 48 h. Le plan change selon ton niveau (moins de 500 vues / 500–3 000 / plus de 3 000) et selon le temps que tu as (30 min, 2 h, une journée).</p>
+
+  <h3>② Ma vidéo n'a pas décollé</h3>
+  <p><em>Quand :</em> la vidéo est en ligne depuis quelques heures et fait peu de vues.</p>
+  <p><em>Questions :</em> sujet · vues dans la première demi-heure · rétention (si tu la connais).</p>
+  <p><em>Résultat :</em> un diagnostic en une phrase, les vérifications à faire tout de suite, et une décision claire — supprimer, garder, ou reposter dans 7 jours avec un nouveau hook.</p>
+  <table>
+    <tr><th>Vues en 30 min</th><th>Diagnostic</th></tr>
+    <tr><td>&lt; 100</td><td>Le hook. Personne n'est resté.</td></tr>
+    <tr><td>100–500</td><td>Le hook marche, la suite décroche.</td></tr>
+    <tr><td>500–2 000</td><td>La distribution marche, l'engagement non.</td></tr>
+    <tr><td>&gt; 2 000</td><td>Ce n'est pas un flop. C'est la suivante qu'il faut soigner.</td></tr>
+  </table>
+
+  <h3>③ Une vidéo a bien marché</h3>
+  <p><em>Quand :</em> tu as un pic de vues. La fenêtre est de 48 h.</p>
+  <p><em>Questions :</em> sujet · niveau du compte · nombre de commentaires.</p>
+  <p><em>Résultat :</em> comment répéter le format sans répéter la vidéo, comment la transformer en série numérotée, et quoi faire des commentaires (les trois plus likés = trois vidéos gratuites).</p>
+
+  <h3>④ J'ai juste besoin de mes hashtags</h3>
+  <p><em>Quand :</em> tu as déjà tout, il ne manque que les tags.</p>
+  <p><em>Résultat :</em> trois jeux de 5 tags prêts à coller — cette semaine, la semaine prochaine (un seul tag change), et un jeu de secours.</p>
+
+  <h3>⑤ Poser une question libre à une IA <span style="color:var(--dim2);font-weight:400">(optionnel)</span></h3>
+  <p><em>Quand :</em> ton cas ne rentre dans aucune des quatre cases. Nécessite une clé. Les quatre autres modes n'en ont pas besoin.</p>
+
+  <!-- ══════════ 5 -->
+  <h2><span class="n">5.</span>Comment lire un plan</h2>
+  <p>Chaque plan commence par un encadré <strong>Diagnostic</strong> — où tu en es et quel est le vrai problème. Ensuite viennent les étapes, dans l'ordre :</p>
+  <table>
+    <tr><th>Élément</th><th>Signification</th></tr>
+    <tr><td>Numéro</td><td>L'ordre d'exécution. Ne saute pas d'étape.</td></tr>
+    <tr><td>Durée en haut à droite</td><td>Le temps à y consacrer. Si tu débordes, coupe ailleurs, pas ici.</td></tr>
+    <tr><td>Encadré vert</td><td>Du texte à copier tel quel, avec le bouton <strong>Copier</strong>.</td></tr>
+    <tr><td>Encadré orange</td><td>Un piège à éviter. Lis-le, même si tu es pressé.</td></tr>
+  </table>
+  <p>Le bouton <strong>Nouveau plan</strong> en bas te ramène à l'accueil. Rien n'est sauvegardé entre deux plans : c'est voulu, chaque session part de ta situation du moment.</p>
+
+  <!-- ══════════ 6 -->
+  <h2><span class="n">6.</span>Tes données</h2>
+  <p>L'outil n'enregistre <strong>presque rien</strong> : uniquement ta clé API et le modèle choisi, si tu utilises le mode IA. Tout le reste est régénéré à chaque fois.</p>
+  <ul>
+    <li>Stockage : <code>localStorage</code> du navigateur, sur cet appareil uniquement.</li>
+    <li>Rien ne part sur un serveur, sauf ta question si tu utilises le mode IA.</li>
+    <li>Vider le cache du navigateur efface la clé. Tu la recolles, c'est tout.</li>
+  </ul>
+  <div class="warnbox">
+    <div class="k">Attention multi-apparecs</div>
+    <p>Si tu ouvres l'outil sur ton téléphone et sur ton ordinateur, ce sont deux installations séparées. La clé saisie sur l'un n'existe pas sur l'autre. Rien ne se synchronise — et c'est normal pour un outil local.</p>
+  </div>
+
+  <!-- ══════════ 7 -->
+  <h2><span class="n">7.</span>Le Coach IA</h2>
+  <p>Optionnel. Utile seulement pour les cas hors-plan.</p>
+  <ol>
+    <li>Va sur <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</li>
+    <li>Connecte-toi avec un compte Google, puis <strong>Create API key</strong>.</li>
+    <li>Copie la clé (elle commence par <code>AIza…</code>) et colle-la dans le mode ⑤.</li>
+  </ol>
+  <p>Aucune carte bancaire n'est demandée. Choisis un des modèles listés — tous sont en offre gratuite :</p>
+  <table>
+    <tr><th>Modèle</th><th>Quand le choisir</th></tr>
+    <tr><td>Gemini 3.8 Flash</td><td>Par défaut. Le plus capable des gratuits.</td></tr>
+    <tr><td>Gemini 3.5 Flash-Lite</td><td>Quota plus large, si tu poses beaucoup de questions.</td></tr>
+    <tr><td>Gemini 3.6 Flash</td><td>Génération précédente, en secours.</td></tr>
+  </table>
+  <div class="warnbox">
+    <div class="k">Deux réserves honnêtes</div>
+    <p>En offre gratuite, Google peut utiliser tes requêtes pour améliorer ses produits — ne colle rien de personnel. Et le quota est limité : une erreur <strong>429</strong> signifie « trop de requêtes », change de modèle ou attends le lendemain.</p>
+  </div>
+
+  <!-- ══════════ 8 -->
+  <h2><span class="n">8.</span>Mettre en ligne sur GitHub</h2>
+  <p>C'est un site statique (deux fichiers HTML). GitHub Pages l'héberge <strong>gratuitement</strong>, et tu obtiens une adresse du type <code>https://tonpseudo.github.io/ponecodm/</code> — ouvrable depuis ton téléphone, partageable.</p>
+
+  <h3>Créer le dépôt et pousser</h3>
+  <pre><code>cd ~/Documents/ponecodm
+git remote add origin https://github.com/TON-PSEUDO/ponecodm.git
+git branch -M main
+git push -u origin main</code></pre>
+  <p>Crée d'abord le dépôt vide sur GitHub (bouton <strong>New repository</strong>, même nom <code>ponecodm</code>, <strong>sans</strong> README ni licence — sinon le premier push sera refusé).</p>
+
+  <h3>Activer Pages</h3>
+  <ol>
+    <li>Sur GitHub, va dans <strong>Settings</strong> → <strong>Pages</strong>.</li>
+    <li>Source : <strong>Deploy from a branch</strong>.</li>
+    <li>Branch : <strong>main</strong>, dossier <strong>/ (root)</strong>. Enregistre.</li>
+    <li>Attends une à deux minutes. L'adresse apparaît en haut de la page.</li>
+  </ol>
+
+  <h3>Mettre à jour</h3>
+  <pre><code>cd ~/Documents/ponecodm
+git add -A
+git commit -m "mise à jour"
+git push</code></pre>
+  <p>Pages redéploie tout seul en une minute environ. Si tu ne vois pas le changement, force le rechargement (<code>Ctrl+Shift+R</code>).</p>
+
+  <div class="warnbox">
+    <div class="k">Le dépôt doit être public</div>
+    <p>Sur un compte GitHub gratuit, Pages ne fonctionne que sur un dépôt public. Ça ne pose aucun problème ici : aucun secret n'est stocké dans les fichiers. Ta clé API reste dans ton navigateur, jamais dans le code.</p>
+  </div>
+
+  <div class="tip">
+    <div class="k">Ne commite jamais ta clé</div>
+    <p>La clé n'est écrite nulle part dans les fichiers — elle vit dans le <code>localStorage</code>. C'est justement pour ça que le dépôt peut rester public.</p>
+  </div>
+
+  <!-- ══════════ 9 -->
+  <h2><span class="n">9.</span>Dépannage</h2>
+
+  <h3>Le bouton « Générer mon plan » ne fait rien</h3>
+  <p>Une question n'a pas de réponse : un message te dit laquelle. Clique sur une option dans chaque bloc.</p>
+
+  <h3>Le bouton « Copier » ne marche pas</h3>
+  <p>Certains navigateurs bloquent le presse-papiers sur les fichiers ouverts en <code>file://</code>. Deux solutions : ouvre l'outil depuis GitHub Pages (en <code>https://</code>), ou sélectionne le texte à la main.</p>
+
+  <h3>Erreur 403 ou 400 sur le mode IA</h3>
+  <p>Clé incorrecte, ou API « Generative Language » non activée. Régénère une clé sur AI Studio.</p>
+
+  <h3>Erreur 404 sur le mode IA</h3>
+  <p>Le modèle n'existe plus. Choisis-en un autre dans la liste — ils changent régulièrement chez Google.</p>
+
+  <h3>Erreur 429</h3>
+  <p>Quota gratuit atteint. Change de modèle, ou attends le lendemain.</p>
+
+  <h3>La page est vide</h3>
+  <p>Vérifie que tu ouvres bien <code>index.html</code> et non le dossier. Sur GitHub Pages, l'adresse doit se terminer par <code>/ponecodm/</code>.</p>
+
+  <!-- ══════════ 10 -->
+  <h2><span class="n">10.</span>Les règles que l'outil applique</h2>
+  <ul>
+    <li><strong>La première seconde est la vidéo.</strong> Pas d'intro, pas de « salut ». Texte à l'écran sous 35 caractères, avec un chiffre, un « tu », ou un mot de tension.</li>
+    <li><strong>Court.</strong> Clip 10–16 s, tuto 18–30 s. Au-delà de 45 s en gaming, la rétention s'effondre.</li>
+    <li><strong>La boucle.</strong> La dernière image ressemble à la première — la vidéo se rejoue sans qu'on s'en aperçoive.</li>
+    <li><strong>Sous-titres partout.</strong> Beaucoup regardent sans son au début.</li>
+    <li><strong>5 hashtags.</strong> Deux jeu, un langue, un format, un sujet. Jamais <code>#fyp</code>.</li>
+    <li><strong>Une seule variable par vidéo.</strong> Changer le hook, la durée et le sujet en même temps n'apprend rien.</li>
+    <li><strong>Ne supprime jamais une vidéo faible.</strong> Ça ne pénalise pas le compte.</li>
+    <li><strong>48 h.</strong> Ce qui compte, c'est la vidéo suivante, pas la retouche de l'ancienne.</li>
+  </ul>
+
+  <footer>
+    TikTok Coach — outil local pour @ponecodm. Aucune donnée envoyée, aucun compte requis.<br>
+    <a href="index.html">← Retour à l'outil</a> · <a href="GUIDE.md">Stratégie détaillée</a>
+  </footer>
+
+</div>
+</body>
+</html>

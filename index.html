@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2325f4ee'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='14' font-weight='900' text-anchor='middle' fill='%23060608'%3EPC%3C/text%3E%3C/svg%3E">
+<title>TikTok Coach — @ponecodm</title>
+<style>
+  :root{
+    --bg:#08080a; --panel:#111114; --panel2:#17171c; --line:#26262e;
+    --txt:#ececf2; --dim:#8e8e9e; --dim2:#5f5f6d;
+    --cy:#25f4ee; --rd:#fe2c55; --ok:#3ddc84; --warn:#ffb020;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt); min-height:100vh;
+    font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+
+  header{display:flex;align-items:center;gap:11px;margin-bottom:28px}
+  .hlink{margin-left:auto;font-size:12.5px;color:var(--dim);text-decoration:none;
+    border:1px solid var(--line);padding:6px 14px;border-radius:99px;transition:.15s;white-space:nowrap}
+  .hlink:hover{color:var(--cy);border-color:#1d4f4c;background:#0b1c1b}
+  .mark{width:32px;height:32px;border-radius:10px;flex:0 0 32px;
+    background:linear-gradient(135deg,var(--cy),var(--rd));display:grid;place-items:center;
+    font-weight:900;font-size:12px;color:#060608;letter-spacing:-.5px}
+  header b{font-size:14px;letter-spacing:-.2px;display:block}
+  header span{font-size:11.5px;color:var(--dim2)}
+
+  h1{font-size:26px;letter-spacing:-.8px;line-height:1.2;margin-bottom:8px}
+  p.lede{color:var(--dim);font-size:14.5px;margin-bottom:26px;max-width:56ch}
+
+  .choice{
+    display:block;width:100%;text-align:left;background:var(--panel);
+    border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;
+    cursor:pointer;transition:.16s;margin-bottom:11px;position:relative;
+  }
+  .choice:hover{border-color:#3c3c4a;background:var(--panel2);transform:translateY(-1px)}
+  .choice b{display:block;font-size:15px;margin-bottom:3px}
+  .choice p{font-size:13px;color:var(--dim);line-height:1.5}
+  .choice::after{content:"→";position:absolute;right:20px;top:50%;transform:translateY(-50%);
+    color:var(--dim2);transition:.16s}
+  .choice:hover::after{color:var(--cy);right:16px}
+
+  .q{margin-bottom:20px}
+  .q>label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;
+    color:var(--dim);font-weight:700;margin-bottom:10px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{
+    background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    padding:9px 15px;cursor:pointer;font-size:13.5px;transition:.14s;color:var(--dim);
+  }
+  .opt:hover{border-color:#3c3c4a;color:var(--txt)}
+  .opt.on{background:#0d2b2a;border-color:var(--cy);color:var(--cy);font-weight:600}
+  .opt small{display:block;font-size:11px;color:var(--dim2);font-weight:400;margin-top:1px}
+  .opt.on small{color:#3fa9a6}
+
+  .btn{
+    background:var(--panel2);border:1px solid var(--line);border-radius:11px;
+    padding:11px 20px;cursor:pointer;font-size:14px;transition:.15s;
+  }
+  .btn:hover{border-color:#3f3f4e;background:#20202a}
+  .btn.go{background:linear-gradient(135deg,var(--cy),#14c9c5);color:#03060a;border:0;
+    font-weight:800;letter-spacing:-.1px;padding:13px 26px}
+  .btn.go:hover{filter:brightness(1.08)}
+  .btn.mini{font-size:11.5px;padding:5px 11px;border-radius:8px}
+  .nav-row{display:flex;gap:10px;margin-top:26px;align-items:center}
+
+  .badge{display:inline-block;font-size:11px;padding:3px 9px;border-radius:99px;
+    background:#1c1c24;color:var(--dim);border:1px solid var(--line);margin-right:6px}
+
+  /* ---- mission ---- */
+  .mission{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+    padding:20px 22px;margin-bottom:16px}
+  .mission .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;
+    color:var(--cy);font-weight:800;margin-bottom:7px}
+  .mission h2{font-size:18px;letter-spacing:-.4px;margin-bottom:6px}
+  .mission p{font-size:13.5px;color:var(--dim);line-height:1.6}
+
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+    padding:18px 20px 18px 62px;margin-bottom:10px;position:relative}
+  .step .num{position:absolute;left:18px;top:18px;width:28px;height:28px;border-radius:9px;
+    background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;
+    font-size:12.5px;font-weight:800;color:var(--cy)}
+  .step h3{font-size:14.5px;letter-spacing:-.15px;margin-bottom:9px;padding-right:60px}
+  .step ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .step li{font-size:13.5px;color:var(--dim);line-height:1.6;padding-left:15px;position:relative}
+  .step li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;
+    border-radius:50%;background:#3a3a46}
+  .step li b{color:var(--txt);font-weight:600}
+  .step .dur{position:absolute;right:18px;top:18px;font-size:11px;color:var(--dim2)}
+  .copybox{
+    margin-top:11px;background:#0b1c1b;border:1px solid #17403d;border-radius:10px;
+    padding:12px 14px;font-size:13.5px;line-height:1.55;color:#c8fbf9;position:relative;
+  }
+  .copybox .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;
+    color:#3fa9a6;font-weight:800;margin-bottom:5px}
+  .copybox button{position:absolute;right:9px;top:9px;background:#123230;border:1px solid #1d4f4c;
+    color:#7fe6e2;font-size:11px;padding:3px 9px;border-radius:7px;cursor:pointer}
+  .copybox button:hover{background:#173f3d}
+  .warnbox{margin-top:11px;background:#1e1408;border:1px solid #4a3510;border-radius:10px;
+    padding:11px 14px;font-size:13px;color:#ffcf7a;line-height:1.55}
+  .warnbox b{color:#ffdda0}
+
+  .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,14px);
+    background:#22222c;border:1px solid #34343f;padding:10px 18px;border-radius:99px;
+    font-size:13px;opacity:0;pointer-events:none;transition:.22s;z-index:99}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .hide{display:none}
+  .fade{animation:f .3s ease}
+  @keyframes f{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+  details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;
+    margin-bottom:9px;background:var(--panel)}
+  summary{cursor:pointer;font-size:13.5px;font-weight:600;list-style:none;color:var(--txt)}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ ";color:var(--dim2)}
+  details[open] summary::before{content:"▾ "}
+  details .inner{padding-top:11px;font-size:13px;color:var(--dim);line-height:1.65}
+  details .inner b{color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="mark">PC</div>
+    <div><b>TikTok Coach</b><span>@ponecodm · dis-moi quoi faire</span></div>
+    <a class="hlink" href="guide.html">Guide</a>
+  </header>
+
+  <!-- ============ ACCUEIL ============ -->
+  <div id="home">
+    <h1>Ta vidéo n'a pas besoin d'être meilleure.<br>Elle a besoin d'être construite autrement.</h1>
+    <p class="lede">Réponds à 3 questions, je te donne le plan exact : quoi filmer, quel texte, combien de secondes, quoi faire après avoir posté.</p>
+
+    <button class="choice" data-mode="next">
+      <b>Je prépare ma prochaine vidéo</b>
+      <p>Tu n'as rien posté. On construit la vidéo pour qu'elle accroche.</p>
+    </button>
+    <button class="choice" data-mode="flop">
+      <b>Ma vidéo n'a pas décollé</b>
+      <p>Elle est en ligne et fait peu de vues. On diagnostique et on décide quoi faire.</p>
+    </button>
+    <button class="choice" data-mode="win">
+      <b>Une vidéo a bien marché</b>
+      <p>Ne laisse pas passer la vague. On capitalise dessus avant que ça retombe.</p>
+    </button>
+    <button class="choice" data-mode="ia">
+      <b>Poser une question libre à une IA</b>
+      <p>Optionnel. Nécessite une clé Gemini gratuite. Pour un cas que les plans ne couvrent pas.</p>
+    </button>
+    <button class="choice" data-mode="tags">
+      <b>J'ai juste besoin de mes hashtags</b>
+      <p>Cinq tags, la bonne répartition, et trois variantes pour tourner.</p>
+    </button>
+  </div>
+
+  <!-- ============ WIZARD ============ -->
+  <div id="wizard" class="hide">
+    <h1 id="w-title"></h1>
+    <p class="lede" id="w-sub"></p>
+    <div id="w-qs"></div>
+    <div class="nav-row">
+      <button class="btn go" id="w-go">Générer mon plan</button>
+      <button class="btn" id="w-back">Retour</button>
+    </div>
+  </div>
+
+  <!-- ============ PLAN ============ -->
+  <div id="plan" class="hide"></div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function toast(m){
+  const t=$("#toast"); t.textContent=m; t.classList.add("on");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2000);
+}
+document.addEventListener("click", e=>{
+  const b=e.target.closest("[data-copy]");
+  if(!b) return;
+  navigator.clipboard.writeText(b.getAttribute("data-copy"))
+    .then(()=>toast("Copié — colle dans TikTok"))
+    .catch(()=>toast("Copie impossible, sélectionne à la main"));
+});
+
+/* ═══════════════ DONNÉES CODM ═══════════════ */
+const TOPICS = {
+  loadout:{
+    label:"Loadout / arme",
+    hooks:[
+      "Personne n'utilise cette arme. C'est une erreur.",
+      "Ce loadout m'a fait gagner 8 games d'affilée",
+      "Ton loadout est bon. Tes accessoires ne le sont pas."
+    ],
+    shoot:"une game où tu joues la dite arme, et garde UNE séquence de 8 à 12 secondes où tu enchaînes 2 ou 3 kills",
+    caption:"Le loadout qui rend cette arme injouable pour les autres",
+    tags:"#codm #codmobile #codmfr #loadout #gaming"
+  },
+  ranked:{
+    label:"Ranked / classement",
+    hooks:[
+      "Ce n'est pas ton aim qui te bloque. C'est ça.",
+      "J'ai compris pourquoi je perdais tous mes 1v1",
+      "Ce réflexe te coûte une game sur trois."
+    ],
+    shoot:"la séquence exacte où tu perds le round, et celle juste après où tu ne le perds pas",
+    caption:"L'erreur qui te garde bloqué en ranked",
+    tags:"#codm #codmobile #ranked #codmfr #gaming"
+  },
+  sniper:{
+    label:"Sniper / quickscope",
+    hooks:[
+      "Ta sensibilité sniper est trop haute. Voilà pourquoi.",
+      "3 tirs. 3 têtes. Aucun temps mort.",
+      "Ce quickscope ne devrait pas être possible"
+    ],
+    shoot:"3 tirs réussis d'affilée, sans coupe entre eux — c'est ce qui rend le clip crédible",
+    caption:"La sensibilité que 90% des snipers ratent",
+    tags:"#codm #codmobile #sniper #codmfr #gaming"
+  },
+  br:{
+    label:"Battle Royale",
+    hooks:[
+      "5 survivants. Plus de munitions. Regarde.",
+      "L'endroit où 9 joueurs sur 10 meurent au premier cercle",
+      "Ce dernier cercle était impossible à gagner"
+    ],
+    shoot:"les 15 dernières secondes de la partie, à partir du moment où il ne reste que 3 joueurs",
+    caption:"La fin de partie la plus tendue de la saison",
+    tags:"#codm #codmobile #battleroyale #codmfr #gaming"
+  },
+  clutch:{
+    label:"Clutch / 1v4",
+    hooks:[
+      "1v4. Deux balles. Aucune chance.",
+      "Ils ont crié dans le chat après ça",
+      "Le clutch que je n'oublierai jamais"
+    ],
+    shoot:"le clutch en entier, sans couper, avec ton micro si tu en as un",
+    caption:"1v4 pour la victoire, sans respawn",
+    tags:"#codm #codmobile #clutch #codmfr #gaming"
+  },
+  mouvement:{
+    label:"Mouvement / mécanique",
+    hooks:[
+      "Tu fais ce slide mal depuis le début",
+      "Il n'a pas réussi à me toucher une seule fois",
+      "Ce mouvement te rend intouchable"
+    ],
+    shoot:"le mouvement au ralenti une fois, puis en vitesse réelle — le contraste fait tout",
+    caption:"Le mouvement que personne ne maîtrise",
+    tags:"#codm #codmobile #movement #codmfr #gaming"
+  },
+  erreurs:{
+    label:"Erreurs / conseils",
+    hooks:[
+      "Tu fais cette erreur depuis le début",
+      "300 commentaires m'ont dit le contraire. Ils ont tort.",
+      "Cette habitude te garde en bas du classement"
+    ],
+    shoot:"la mauvaise façon ET la bonne façon, sur la même situation, à 3 secondes d'écart",
+    caption:"L'erreur que 100% des débutants font",
+    tags:"#codm #codmobile #astuce #codmfr #gaming"
+  }
+};
+
+/* ═══════════════ HASHTAGS ═══════════════ */
+const TAGPOOL = {
+  jeu:   ["#codm","#codmobile","#callofdutymobile"],
+  lang:  ["#codmfr","#codmobilefr"],
+  large: ["#gaming","#mobilegaming"],
+  fmt:{
+    clip:     ["#clip","#highlight","#gameplay"],
+    tuto:     ["#tuto","#astuce","#conseil"],
+    serie:    ["#serie","#jour"],
+    pov:      ["#pov","#pointdevue"],
+    defi:     ["#defi","#challenge"],
+    comparatif:["#comparatif","#versus"],
+    reaction: ["#reaction"]
+  },
+  sujet:{
+    loadout:  ["#loadout","#arme","#weapon"],
+    ranked:   ["#ranked","#classement"],
+    sniper:   ["#sniper","#quickscope"],
+    br:       ["#battleroyale","#br"],
+    clutch:   ["#clutch","#1v4"],
+    mouvement:["#movement","#mouvement"],
+    erreurs:  ["#astuce","#debutant"]
+  }
+};
+
+/* 5 tags exactement : 2 jeu, 1 langue, 1 format, 1 sujet. v = rotation. */
+function buildTags(topic, fmt, v){
+  v = v || 0;
+  const p = TAGPOOL;
+  const pick = (arr, i) => arr[i % arr.length];
+  const out = [];
+  const add = x => { if(x && !out.includes(x)) out.push(x); };
+  add(pick(p.jeu, v));
+  add(pick(p.jeu, v + 1));
+  add(pick(p.lang, v));
+  add(pick(p.fmt[fmt] || p.large, v));
+  add(pick(p.sujet[topic] || p.large, v));
+  add(pick(p.large, v));
+  return out.slice(0, 5);
+}
+
+const FORMAT_OPTS = [
+  {v:"clip",  label:"Clip", s:"une action, sans explication"},
+  {v:"tuto",  label:"Tuto", s:"j'explique une technique"},
+  {v:"serie", label:"Série", s:"jour n°…"},
+  {v:"pov",   label:"POV", s:"mise en scène"}
+];
+
+const AVG_OPTS = [
+  {v:"low",  label:"Moins de 500 vues", s:"compte qui démarre"},
+  {v:"mid",  label:"500 à 3 000", s:"tu commences à être vu"},
+  {v:"high", label:"Plus de 3 000", s:"ton compte tourne"}
+];
+const TIME_OPTS = [
+  {v:"30",  label:"30 minutes", s:"aujourd'hui, vite"},
+  {v:"120", label:"2 heures", s:"soirée normale"},
+  {v:"day", label:"Toute la journée", s:"je peux tout faire"}
+];
+
+/* ═══════════════ WIZARD ═══════════════ */
+let mode = null;
+let answers = {};
+
+const WIZ = {
+  next:{
+    title:"Construisons ta prochaine vidéo",
+    sub:"Quatre questions. Ensuite tu as le plan complet, dans l'ordre, hashtags compris.",
+    qs:[
+      {id:"topic",  t:"Sur quoi ?", type:"topic"},
+      {id:"format", t:"Quel format ?", type:"opts", opts:FORMAT_OPTS},
+      {id:"avg",    t:"Ton compte fait combien de vues en moyenne ?", type:"opts", opts:AVG_OPTS},
+      {id:"time",   t:"Combien de temps tu as ?", type:"opts", opts:TIME_OPTS}
+    ]
+  },
+  flop:{
+    title:"Diagnostiquons ce qui n'a pas pris",
+    sub:"Le chiffre le plus utile, c'est le nombre de vues dans les 30 premières minutes.",
+    qs:[
+      {id:"topic", t:"C'était sur quoi ?", type:"topic"},
+      {id:"v30",   t:"Combien de vues dans la 1ʳᵉ demi-heure ?", type:"opts", opts:[
+        {v:"0",   label:"Moins de 100", s:"quasi personne"},
+        {v:"1",   label:"100 à 500",   s:"petit test"},
+        {v:"2",   label:"500 à 2 000", s:"bon départ"},
+        {v:"3",   label:"Plus de 2 000", s:"ça a démarré fort"}
+      ]},
+      {id:"ret", t:"Rétention moyenne (optionnel)", type:"opts", opts:[
+        {v:"-1", label:"Je ne sais pas", s:""},
+        {v:"0",  label:"Moins de 30%", s:"les gens partent"},
+        {v:"1",  label:"30 à 50%", s:"moyen"},
+        {v:"2",  label:"Plus de 50%", s:"très bon"}
+      ]}
+    ]
+  },
+  win:{
+    title:"Capitalise avant que ça retombe",
+    sub:"Une vidéo qui marche te donne 48 heures de fenêtre. Voilà comment l'utiliser.",
+    qs:[
+      {id:"topic", t:"C'était sur quoi ?", type:"topic"},
+      {id:"avg",   t:"Les autres vidéos du compte font combien ?", type:"opts", opts:AVG_OPTS},
+      {id:"com",   t:"Combien de commentaires ?", type:"opts", opts:[
+        {v:"few", label:"Moins de 20", s:"peu"},
+        {v:"mid", label:"20 à 100", s:"correct"},
+        {v:"lot", label:"Plus de 100", s:"demande forte"}
+      ]}
+    ]
+  },
+  ia:{
+    title:"Question libre",
+    sub:"Nécessite une clé Gemini gratuite (voir ci-dessous). Ça reste optionnel : les 3 autres modes n'en ont pas besoin.",
+    qs:[
+      {id:"q", t:"Ta question", type:"text"}
+    ]
+  },
+  tags:{
+    title:"Tes hashtags",
+    sub:"Deux questions, et tu as trois jeux prêts à coller.",
+    qs:[
+      {id:"topic",  t:"Sur quoi ?", type:"topic"},
+      {id:"format", t:"Quel format ?", type:"opts", opts:FORMAT_OPTS}
+    ]
+  }
+};
+
+/* modèles dispos en offre gratuite (vérifié sur la doc Google) */
+const FREE_MODELS = [
+  {v:"gemini-3.8-flash",      l:"Gemini 3.8 Flash",       s:"gratuit · le plus capable"},
+  {v:"gemini-3.5-flash-lite", l:"Gemini 3.5 Flash-Lite",  s:"gratuit · quota plus large"},
+  {v:"gemini-3.6-flash",      l:"Gemini 3.6 Flash",       s:"gratuit · génération précédente"}
+];
+
+const PREFK = "ponecodm_prefs";
+function getPref(){ try{ return JSON.parse(localStorage.getItem(PREFK)) || {}; }catch(e){ return {}; } }
+function setPref(o){ try{ localStorage.setItem(PREFK, JSON.stringify(Object.assign(getPref(), o))); }catch(e){} }
+
+function startMode(m){
+  mode = m; answers = {};
+  const cfg = WIZ[m];
+  $("#home").classList.add("hide");
+  $("#plan").classList.add("hide");
+  $("#wizard").classList.remove("hide");
+  $("#w-title").textContent = cfg.title;
+  $("#w-sub").textContent = cfg.sub;
+
+  let html = cfg.qs.map(q=>{
+    if(q.type === "topic"){
+      return '<div class="q" data-q="'+q.id+'"><label>'+esc(q.t)+'</label><div class="opts">'+
+        Object.entries(TOPICS).map(([k,v])=>
+          '<div class="opt" data-val="'+k+'">'+esc(v.label)+'</div>').join("")+
+        '</div></div>';
+    }
+    if(q.type === "text"){
+      return '<div class="q" data-q="'+q.id+'"><label>'+esc(q.t)+'</label>'+
+        '<textarea id="ai-q" style="width:100%;min-height:110px;background:#17171c;'+
+        'border:1px solid #26262e;border-radius:11px;padding:12px 14px;color:inherit;'+
+        'font:inherit;resize:vertical" placeholder="Ex : ma vidéo fait 300 vues et 22% de rétention, je joue en ranked, qu\'est-ce que je change demain ?"></textarea></div>';
+    }
+    return '<div class="q" data-q="'+q.id+'"><label>'+esc(q.t)+'</label><div class="opts">'+
+      q.opts.map(o=>'<div class="opt" data-val="'+o.v+'">'+esc(o.label)+
+        (o.s?'<small>'+esc(o.s)+'</small>':'')+'</div>').join("")+
+      '</div></div>';
+  }).join("");
+
+  if(mode === "ia"){
+    const p = getPref();
+    html += '<div class="q"><label>Clé API</label>'+
+      '<input type="text" id="ai-key" value="'+esc(p.key||"")+'" placeholder="AIza…" '+
+      'style="width:100%;background:#17171c;border:1px solid #26262e;border-radius:11px;'+
+      'padding:11px 14px;color:inherit;font:inherit">'+
+      '<div style="font-size:11.5px;color:#5f5f6d;margin-top:6px;line-height:1.5">'+
+      'Gratuite sur <b style="color:#8e8e9e">aistudio.google.com/apikey</b> — pas de carte bancaire. '+
+      'Elle reste dans ce navigateur.</div></div>'+
+      '<div class="q"><label>Modèle</label><div class="opts" id="ai-models">'+
+      FREE_MODELS.map(m=>'<div class="opt'+(m.v===(p.model||"gemini-3.8-flash")?' on':'')+'" data-val="'+m.v+'">'+
+        esc(m.l)+'<small>'+esc(m.s)+'</small></div>').join("")+
+      '</div></div>';
+  }
+
+  $("#w-qs").innerHTML = html;
+
+  $$("#w-qs .opt").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const wrap = el.closest(".q");
+      wrap.querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));
+      el.classList.add("on");
+      answers[wrap.dataset.q] = el.dataset.val;
+    });
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.addEventListener("click", e=>{
+  const c = e.target.closest("[data-mode]");
+  if(c) startMode(c.dataset.mode);
+});
+
+$("#w-back").addEventListener("click", ()=>{
+  $("#wizard").classList.add("hide");
+  $("#plan").classList.add("hide");
+  $("#home").classList.remove("hide");
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+function showPlan(html){
+  $("#wizard").classList.add("hide");
+  $("#plan").classList.remove("hide");
+  $("#plan").innerHTML = '<div class="fade">' + html + '</div>' +
+    '<div class="nav-row"><button class="btn" id="again">Nouveau plan</button></div>';
+  $("#again").addEventListener("click", ()=>{
+    $("#plan").classList.add("hide");
+    $("#home").classList.remove("hide");
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("#w-go").addEventListener("click", ()=>{
+  if(mode === "ia"){ askAI(); return; }
+  const cfg = WIZ[mode];
+  const missing = cfg.qs.filter(q => !answers[q.id] && q.id !== "ret");
+  if(missing.length){ toast("Réponds à : " + missing[0].t); return; }
+  showPlan(mode==="next" ? planNext()
+         : mode==="flop" ? planFlop()
+         : mode==="tags" ? planTags()
+         : planWin());
+});
+
+/* ═══════════════ RENDU ═══════════════ */
+function step(n, title, dur, items, copy){
+  return '<div class="step"><div class="num">'+n+'</div>'+
+    (dur?'<div class="dur">'+esc(dur)+'</div>':'')+
+    '<h3>'+esc(title)+'</h3>'+
+    '<ul>'+items.map(i=>'<li>'+i+'</li>').join("")+'</ul>'+
+    (copy?'<div class="copybox"><div class="lbl">À copier tel quel</div>'+
+      '<button data-copy="'+esc(copy)+'">Copier</button>'+esc(copy)+'</div>':'')+
+    '</div>';
+}
+function mission(kicker, title, text){
+  return '<div class="mission"><div class="k">'+esc(kicker)+'</div>'+
+    '<h2>'+esc(title)+'</h2><p>'+text+'</p></div>';
+}
+function warn(html){
+  return '<div class="warnbox">'+html+'</div>';
+}
+
+/* ═══════════════ PLAN : PROCHAINE VIDÉO ═══════════════ */
+function planNext(){
+  const T = TOPICS[answers.topic] || TOPICS.loadout;
+  const lvl = answers.avg;
+  const t = answers.time;
+
+  // rotation quotidienne du hook et de la légende
+  const dayIdx = Math.floor(Date.now()/86400000);
+  const hook = T.hooks[dayIdx % T.hooks.length];
+
+  const parts = [];
+
+  if(lvl === "low"){
+    parts.push(mission("Diagnostic", "Ton problème n'est pas la qualité, c'est le volume",
+      "Sous 500 vues par vidéo, TikTok n'a pas encore assez de données sur toi pour te placer. " +
+      "Le levier n°1 n'est pas de faire « mieux » : c'est de poster assez pour qu'une vidéo sorte du lot. " +
+      "Le hook est le second levier. Le reste — transitions, couleur, musique parfaite — ne compte pas encore."));
+  } else if(lvl === "mid"){
+    parts.push(mission("Diagnostic", "Tu es vu. Maintenant il faut être regardé",
+      "Entre 500 et 3 000 vues, ton contenu passe le premier filtre puis s'arrête. " +
+      "Ça veut dire que le début accroche et que la suite décroche. La bataille se joue sur la rétention : " +
+      "durée, rythme, et une récompense à la fin."));
+  } else {
+    parts.push(mission("Diagnostic", "Tu es dans le game. Objectif : rendre ça répétable",
+      "Au-dessus de 3 000 vues, ce n'est plus le coup de chance. La question devient : " +
+      "est-ce que tu peux refaire ça trois fois cette semaine ? Le seul chemin, c'est la série numérotée."));
+  }
+
+  /* --- étape 1 : le choix --- */
+  parts.push(step(1, "Choisis UNE seule idée et verrouille-la", null, [
+    "Sujet retenu : <b>" + esc(T.label) + "</b>. Ne mélange pas deux sujets dans la même vidéo.",
+    "Brainstorme 5 angles en 5 minutes, pas plus. Au-delà, tu procrastines.",
+    "Tu gardes le plus <b>concret</b> : celui où on peut montrer quelque chose à l'écran. Un avis sur une arme > une réflexion sur le jeu.",
+    "Note l'idée en une phrase. Si tu ne peux pas, l'idée est trop floue pour être tournée."
+  ]));
+
+  /* --- étape 2 : le hook --- */
+  parts.push(step(2, "Écris le hook AVANT de filmer", "5 min", [
+    "Le hook, c'est le texte affiché à l'image 1. Pas ta voix, pas le titre : le texte.",
+    "<b>Maximum 35 caractères.</b> Au-delà, le viewer a scrollé avant de finir de lire.",
+    "Il doit contenir soit un <b>chiffre</b>, soit <b>« tu / ton »</b>, soit un mot de tension (<i>personne, erreur, jamais, arrête</i>).",
+    "Zéro intro. Pas de « salut ».",
+    "Voici le hook du jour pour ce sujet :"
+  ], hook));
+
+  /* --- étape 3 : tournage --- */
+  const shootItems = [
+    "Enregistre <b>" + esc(T.shoot) + "</b>.",
+    "Vertical, 9:16, téléphone stable — cale-le si besoin, l'image qui tremble tue la rétention.",
+    "Filme <b>30 secondes de matière</b> pour n'en garder que 10 à 15. La marge, c'est ce qui te permet de couper le début mou.",
+    "Ne filme pas ta réaction avant ou après la séquence : elle sera coupée de toute façon."
+  ];
+  if(t === "30"){
+    shootItems.push("<b>Tu as 30 minutes :</b> prends la PREMIÈRE séquence exploitable et arrête-toi. Pas de deuxième essai, pas de perfectionnage.");
+  }
+  parts.push(step(3, "Tourne la matière brute", t==="30"?"10 min":"25 min", shootItems));
+
+  /* --- étape 4 : montage --- */
+  const fmt = answers.format || "clip";
+  const DUR = {clip:"10 à 16", tuto:"18 à 30", serie:"10 à 18", pov:"8 à 16"};
+  const durCible = DUR[fmt] || "10 à 16";
+  const editItems = [
+    "<b>Coupe la première seconde.</b> Toujours. Une vidéo commence au milieu de l'action, jamais au début.",
+    "Durée finale : <b>" + durCible + " secondes</b>. C'est la zone où cette famille de vidéos tient sa rétention.",
+    "Le hook apparaît dès l'image 1, reste <b>2 secondes</b>, puis disparaît. Il ne doit pas rester tout le long.",
+    "<b>Sous-titres sur toute la vidéo.</b> La majorité regarde sans son au début. Sans sous-titres, tu perds ces gens immédiatement.",
+    "Une seule musique, en fond, jamais au-dessus de ta voix/des sons de jeu.",
+    "La <b>dernière image doit ressembler à la première</b> : la vidéo se rejoue sans qu'on s'en aperçoive.",
+    "Aucune transition fantaisie. Des coupes sèches."
+  ];
+  parts.push(step(4, "Monte — et coupe plus que tu ne crois", t==="30"?"15 min":"40 min", editItems));
+
+  /* --- étape 5 : légende --- */
+  parts.push(step(5, "Écris la légende", "2 min", [
+    "Une phrase, <b>pas plus de 100 caractères</b>. Au-delà elle est coupée à l'affichage.",
+    "Elle doit reprendre le <b>mot-clé</b> du sujet : « loadout », « ranked », « sensibilité ». TikTok lit tes mots.",
+    "Elle ne répète pas le hook : elle le complète ou pose une question.",
+    "Pas d'emoji spam, pas de « lien en bio », pas de « abonne-toi »."
+  ], T.caption));
+
+  /* --- étape 6 : hashtags --- */
+  const tagsMain = buildTags(answers.topic, fmt, dayIdx);
+  const tagsAlt  = buildTags(answers.topic, fmt, dayIdx + 1);
+  parts.push(step(6, "Colle les hashtags — 5, pas 30", "1 min", [
+    "<b>Cinq tags exactement.</b> Deux sur le jeu, un sur la langue, un sur le format, un sur le sujet.",
+    "Plus de 8 tags ne fait rien de mieux qu'en mettre 5. Ça brouille juste la catégorisation.",
+    "N'utilise pas <b>#fyp</b> ni <b>#pourtoi</b> : tout le monde les met, donc ils ne filtrent rien.",
+    "Garde le même bloc pour tes 3 prochaines vidéos, puis change-en un seul. Tu verras lequel compte.",
+    "Le jeu de secours, à utiliser sur la vidéo suivante : <b>" + tagsAlt.join(" ") + "</b>"
+  ], tagsMain.join(" ")));
+
+  /* --- étape 7 : après publication --- */
+  parts.push(step(7, "La première heure décide de tout", "60 min", [
+    "<b>Publie entre 18h et 21h</b>, ou sur la pause midi. Pas à une heure « optimisée » trouvée en ligne.",
+    "<b>Ne supprime rien. N'ouvre pas les stats toutes les 5 minutes.</b> Ça ne change rien et ça te démoralise.",
+    "Reste dans l'app 30 minutes après la publication : réponds à <b>chaque</b> commentaire, vite, avec une question dans la réponse.",
+    "Ne poste pas une autre vidéo dans les 2 heures qui suivent : tu dilues le test en cours.",
+    "Envoie la vidéo à 3 personnes en DM. Ce sont des vues qui comptent dans le test initial."
+  ]));
+
+  /* --- étape 8 : décision --- */
+  parts.push(step(8, "Dans 48 h : la seule décision qui compte", null, [
+    "Si la vidéo dépasse <b>2× ta moyenne habituelle</b> → refais exactement le même format dans les 48 h, avec un autre angle. C'est ça, le vrai signal.",
+    "Si elle est dans ta moyenne → le hook était tiède. Change UNIQUEMENT le hook, garde tout le reste, reposte dans 7 jours.",
+    "Si elle est en dessous → ne la supprime pas. Laisse-la. Elle ne pénalise pas le compte, elle t'apprend où est le plafond.",
+    "Dans tous les cas : <b>poste la suivante demain</b>. C'est la seule variable que tu contrôles vraiment."
+  ]));
+
+  if(lvl === "high"){
+    parts.push(warn("<b>Tu es au niveau où la série devient obligatoire.</b> Trouve un titre numéroté et tiens-le 10 vidéos : « Jour 1 de… », « Une arme par jour ». C'est ce qui transforme un pic de vues en audience."));
+  } else if(lvl === "low"){
+    parts.push(warn("<b>Objectif de la semaine : 7 vidéos, pas 1 parfaite.</b> Le compte apprend en publiant. Une vidéo moyenne par jour bat une vidéo parfaite tous les dix jours."));
+  }
+
+  return parts.join("");
+}
+
+/* ═══════════════ PLAN : FLOP ═══════════════ */
+function planFlop(){
+  const T = TOPICS[answers.topic] || TOPICS.loadout;
+  const v30 = answers.v30;
+  const ret = answers.ret;
+
+  const parts = [];
+  let diag, diagText, actions = [];
+
+  if(v30 === "0"){
+    diag = "Le problème est le hook — ou la distribution initiale";
+    diagText = "Moins de 100 vues en 30 minutes, ça veut dire que TikTok a testé ta vidéo sur un petit groupe et qu'ils ont scrollé presque tous. " +
+      "Ce n'est pas ton montage, pas tes couleurs : c'est la première seconde. Soit le texte n'intrigue pas, soit l'image 1 ne ressemble pas à un début.";
+
+    actions = [
+      "Regarde ta vidéo sur l'écran d'accueil TikTok, à côté des autres. <b>Est-ce que tu t'arrêterais ?</b> Sois honnête 3 secondes.",
+      "Compte les caractères de ton texte à l'écran. S'il dépasse <b>35</b>, c'est réglé : c'est ça.",
+      "Est-ce que ton texte contient un chiffre, un « tu », ou un mot de tension ? S'il ne contient aucun des trois, c'est ça aussi.",
+      "Est-ce que les 2 premières secondes sont de l'action ? Une intro, un menu, un temps d'attente au spawn = scroll."
+    ];
+  } else if(v30 === "1"){
+    diag = "Le hook fonctionne, la suite décroche";
+    diagText = "100 à 500 vues en 30 minutes, c'est un test correct : TikTok t'a montré, les gens ont cliqué, puis sont partis. " +
+      "Le problème est dans les secondes 3 à 15. Trop de blabla, pas de rythme, ou une fin qui n'arrive jamais.";
+
+    actions = [
+      "Regarde ta vidéo et note <b>la seconde exacte</b> où tu t'ennuies. C'est là que le viewer part aussi.",
+      "Coupe tout ce qui est avant cette seconde. Ta vidéo sera plus courte et plus forte.",
+      "Ajoute un <b>rebouclage</b> : la dernière image doit ressembler à la première.",
+      "Vérifie qu'il y a une <b>récompense</b> à la fin : le résultat, le score, le headshot. Sans payoff, on ne regarde pas jusqu'au bout."
+    ];
+  } else if(v30 === "2"){
+    diag = "La distribution a marché, l'engagement non";
+    diagText = "500 à 2 000 vues, c'est bien. Si ça s'arrête là, c'est que le taux de like ou de partage est trop faible pour passer au palier suivant. " +
+      "Les gens ont regardé sans avoir envie de réagir. Ton contenu est propre, mais il ne provoque rien.";
+
+    actions = [
+      "Ton contenu est peut-être trop <b>neutre</b>. Prends position : « cette arme est nulle », « vous jouez tous mal ce point ».",
+      "Ajoute une <b>question</b> à la fin, en légende ou à l'écran. Les commentaires pèsent lourd.",
+      "Le partage est le signal le plus fort. Est-ce que ta vidéo est <b>utile</b> ou <b>montrable</b> à un pote ? Si non, c'est le sujet qu'il faut changer.",
+      "Réponds à tes propres commentaires avec une vidéo : ça relance la distribution."
+    ];
+  } else {
+    diag = "Ce n'est pas un flop";
+    diagText = "Plus de 2 000 vues en 30 minutes, c'est une bonne vidéo. Si elle retombe ensuite, c'est le comportement normal de la plateforme : " +
+      "le pic initial s'épuise. Ton problème n'est pas cette vidéo, c'est la suivante.";
+
+    actions = [
+      "<b>Ne touche plus à cette vidéo.</b> Tu ne peux rien améliorer dessus.",
+      "Refais le même format <b>demain</b>, pas dans une semaine.",
+      "Regarde ce qui a fait le pic : le sujet, le hook, ou l'heure ? Note-le.",
+      "Enchaîne 3 vidéos sur le même thème tant que le signal est chaud."
+    ];
+  }
+
+  if(ret === "0"){
+    actions.push("<b>Rétention sous 30% :</b> c'est le seul chiffre à corriger. Coupe ta vidéo de moitié et observe.");
+  } else if(ret === "2"){
+    actions.push("<b>Rétention au-dessus de 50% :</b> ta vidéo est bonne. Le problème est en amont — le hook ou le sujet, pas le montage.");
+  }
+
+  parts.push(mission("Diagnostic", diag, diagText));
+
+  parts.push(step(1, "Fais ces vérifications maintenant", "5 min", actions));
+
+  /* décision reposter ou pas */
+  const repost = v30 === "0"
+    ? "Oui, mais pas tout de suite. <b>Attends 7 jours</b>, change UNIQUEMENT le hook (même vidéo, même montage, nouveau texte), et republie. Un même contenu avec un autre hook peut faire 10× plus."
+    : v30 === "3"
+      ? "<b>Non.</b> Elle a déjà bien tourné. Reposter la même chose fatiguerait ton audience."
+      : "Pas nécessaire. Reposter la même vidéo fait rarement mieux. <b>Refais le concept</b> avec une autre scène : c'est plus rentable.";
+
+  parts.push(step(2, "Faut-il la supprimer ou la reposter ?", null, [
+    "<b>Ne supprime pas.</b> Une vidéo faible ne pénalise pas ton compte. Ça n'existe pas.",
+    "Reposter ? " + repost,
+    "Si tu repostes : supprime l'ancienne <b>seulement</b> après avoir republié, et seulement si elle est restée sous 200 vues après 7 jours.",
+    "Ne reposte jamais 3 fois la même vidéo. Au-delà, tu brûles le concept."
+  ]));
+
+  const flopTags = buildTags(answers.topic, "clip", Math.floor(Date.now()/86400000) + 2);
+  parts.push(step(3, "La prochaine vidéo, construite sur ce constat", null, [
+    "Sujet : <b>" + esc(T.label) + "</b>, un autre angle.",
+    "Nouveau hook à essayer : <b>« " + esc(T.hooks[(Math.floor(Date.now()/86400000)+1) % T.hooks.length]) + " »</b>",
+    "Matière à filmer : " + esc(T.shoot) + ".",
+    "Durée cible : <b>12 secondes</b>. Plus court que la dernière, c'est le réglage le plus sûr.",
+    "Hashtags : <b>5</b>, ceux ci-dessous. Ne remets pas exactement les mêmes que la vidéo ratée — change-en un.",
+    "Publie à 19h ou 20h, et reste 30 minutes dans l'app après."
+  ], flopTags.join(" ")));
+
+  parts.push(warn("<b>Ne change qu'une seule chose à la fois.</b> Si tu modifies le hook, la durée ET le sujet en même temps, tu ne sauras jamais ce qui a marché. Une variable par vidéo."));
+
+  return parts.join("");
+}
+
+/* ═══════════════ PLAN : WIN ═══════════════ */
+function planWin(){
+  const T = TOPICS[answers.topic] || TOPICS.loadout;
+  const lvl = answers.avg;
+  const com = answers.com;
+
+  const parts = [];
+
+  parts.push(mission("Fenêtre ouverte", "Tu as 48 heures",
+    "Une vidéo qui marche met ton compte en état de grâce : TikTok va tester tes prochaines vidéos sur un public plus large. " +
+    "Si tu ne postes rien pendant une semaine, la fenêtre se referme et tu repars de zéro. " +
+    "La priorité absolue : <b>publier dans les 48 heures</b>, sur le même thème."));
+
+  parts.push(step(1, "Répète le format, pas la vidéo", "2 h", [
+    "<b>Même sujet</b> (" + esc(T.label) + "), <b>même structure de hook</b>, <b>autre scène</b>.",
+    "Ne refais pas la même vidéo. Les gens l'ont vue. Refais le <i>moule</i>.",
+    "Garde exactement la même durée. Si celle qui a marché faisait 14 s, refais 14 s.",
+    "Garde les <b>mêmes 5 hashtags</b> : la vidéo qui a marché a prouvé qu'ils fonctionnent sur ton compte.",
+    "Objectif : poster dans les <b>48 h</b>. Pas dans deux semaines, où le signal sera mort."
+  ]));
+
+  parts.push(step(2, "Transforme-la en série numérotée", "10 min", [
+    "Donne-lui un titre qui annonce une suite : <b>« Jour 1 de… »</b>, <b>« Une arme par jour »</b>, <b>« Erreur n°1 »</b>.",
+    "Le numéro crée un rendez-vous. Les gens reviennent pour le suivant, et TikTok comprend à qui te montrer.",
+    "Mets le numéro <b>dans le texte à l'écran</b>, pas seulement en légende.",
+    "Tiens la série <b>10 vidéos minimum</b>. En dessous de 5, personne ne s'attache."
+  ]));
+
+  if(com === "lot"){
+    parts.push(step(3, "Exploite les commentaires — tu es assis sur de l'or", "30 min", [
+      "Prends les <b>3 commentaires les plus likés</b>. Chacun devient une vidéo.",
+      "Réponds <b>en vidéo</b>, pas en texte. Le bouton « répondre » avec l'option vidéo.",
+      "C'est le contenu le plus rentable qui existe : l'audience l'a déjà demandé, et ça relance la vidéo d'origine.",
+      "Filme la réponse en 10 secondes, même cadre, même énergie. Pas besoin de montage."
+    ]));
+  } else if(com === "mid"){
+    parts.push(step(3, "Relance les commentaires", "20 min", [
+      "Réponds à <b>tous</b> les commentaires, avec une question dans ta réponse pour provoquer un second commentaire.",
+      "Épingle le commentaire le plus drôle ou le plus contestataire : ça donne envie de lire les autres.",
+      "Un commentaire qui pose une vraie question = une vidéo de réponse sous 48 h.",
+      "N'achète rien, ne boost pas. Tu es déjà en train de gagner."
+    ]));
+  } else {
+    parts.push(step(3, "Provoque les commentaires", "20 min", [
+      "Le manque de commentaires explique souvent un plafond. Prends une <b>position clivante</b> dans la prochaine vidéo.",
+      "Pose une question fermée en légende : « tu joues laquelle ? » — pas une question ouverte, personne ne répond.",
+      "Réponds à ton propre commentaire épinglé avec une affirmation contestable.",
+      "Les commentaires sont un signal plus fort que les likes. Cherche-les."
+    ]));
+  }
+
+  parts.push(step(4, "Remets la vidéo en circulation une seconde fois", "5 min", [
+    "Dans <b>10 à 14 jours</b>, republie le même concept avec un hook totalement différent.",
+    "TikTok ne pénalise pas la republication. Une même vidéo avec un autre hook peut faire 10× plus.",
+    "Ne le fais pas avant 7 jours : tu fatigues ton audience actuelle."
+  ]));
+
+  if(lvl === "high"){
+    parts.push(warn("<b>Tu es au stade où il faut industrialiser.</b> Filme 5 vidéos en une seule session, publie-les sur 5 jours. La régularité bat le hasard."));
+  } else {
+    parts.push(warn("<b>Ce pic peut être un accident.</b> Le seul moyen de le savoir : refais exactement le même format 3 fois dans les 10 jours. Si les 3 marchent, ce n'est plus de la chance — c'est ta formule."));
+  }
+
+  return parts.join("");
+}
+
+/* ═══════════════ PLAN : HASHTAGS SEULS ═══════════════ */
+function planTags(){
+  const T = TOPICS[answers.topic] || TOPICS.loadout;
+  const fmt = answers.format || "clip";
+  const d = Math.floor(Date.now()/86400000);
+  const sets = [0,1,2].map(i => buildTags(answers.topic, fmt, d + i));
+
+  const parts = [];
+  parts.push(mission("Règle simple", "5 hashtags, pas 30",
+    "Un hashtag ne fait pas décoller une vidéo. Il indique à TikTok dans quelle case te ranger. " +
+    "Cinq tags bien choisis font le travail ; trente brouillent le signal. " +
+    "Le seul gain réel, c'est de tester : garde un jeu sur 3 vidéos, puis change-en un seul."));
+
+  parts.push(step(1, "Le jeu de cette semaine — " + esc(T.label), "10 s", [
+    "Deux sur le jeu, un sur la langue, un sur le format, un sur le sujet.",
+    "À coller à la fin de ta légende, sur une ligne. Pas au milieu du texte."
+  ], sets[0].join(" ")));
+
+  parts.push(step(2, "Le jeu de la semaine prochaine", "10 s", [
+    "Un seul tag diffère du jeu 1. C'est le seul moyen de savoir lequel compte vraiment pour ton compte."
+  ], sets[1].join(" ")));
+
+  parts.push(step(3, "Le jeu de secours", "10 s", [
+    "Pour une autre série, un autre format, ou une vidéo hors sujet."
+  ], sets[2].join(" ")));
+
+  parts.push(step(4, "Ce qu'il ne faut pas mettre", null, [
+    "<b>#fyp, #pourtoi, #foryou</b> : tout le monde les met, donc ils ne filtrent plus rien.",
+    "<b>#viral, #trend, #explore</b> : aucun signal ajouté non plus.",
+    "<b>Plus de 8 tags</b> : ça ne fait pas mieux, ça dilue la catégorisation.",
+    "Des tags hors sujet pour « toucher plus large » : la vidéo est montrée aux mauvaises personnes, elles scrollent, ta rétention chute. Le pire des deux mondes.",
+    "Des tags anglais sur un compte francophone : tu attires une audience qui ne comprend pas tes sous-titres."
+  ]));
+
+  parts.push(warn("<b>Le piège :</b> croire qu'un tag a « fait décoller » une vidéo. Un seul point de mesure ne prouve rien. Il faut au moins 3 vidéos avec le même jeu pour comparer."));
+
+  return parts.join("");
+}
+
+/* ═══════════════ QUESTION LIBRE À L'IA ═══════════════ */
+async function askAI(){
+  const keyEl = $("#ai-key");
+  const qEl = $("#ai-q");
+  const sel = document.querySelector("#ai-models .opt.on");
+  const key = (keyEl ? keyEl.value : "").trim();
+  const model = sel ? sel.dataset.val : "gemini-3.8-flash";
+  const q = (qEl ? qEl.value : "").trim();
+
+  if(!key){ toast("Il manque la clé API"); return; }
+  if(!q){ toast("Écris ta question"); return; }
+  setPref({ key, model });
+
+  const prompt =
+    "Tu es un coach TikTok spécialisé gaming (Call of Duty Mobile), francophone, direct et concret. " +
+    "Le compte est @ponecodm, contenu CODM, audience francophone. " +
+    "Réponds en français, maximum 250 mots, avec des actions numérotées et chiffrées. " +
+    "Aucune généralité du type « sois régulier » ou « fais du bon contenu » : uniquement des consignes exécutables. " +
+    "Si l'information manque pour trancher, dis quelle mesure il faut relever dans l'app TikTok.\n\n" +
+    "Question : " + q;
+
+  $("#wizard").classList.add("hide");
+  $("#plan").classList.remove("hide");
+  $("#plan").innerHTML = '<div class="fade"><div class="mission">' +
+    '<div class="k">Question</div><h2>Réponse de l\'IA</h2>' +
+    '<p style="color:#8e8e9e">Modèle : ' + esc(model) + ' · ça peut prendre quelques secondes.</p></div>' +
+    '<div class="card" id="ai-resp" style="background:#111114;border:1px solid #26262e;' +
+    'border-radius:16px;padding:18px 20px;font-size:14px;line-height:1.7;white-space:pre-wrap;' +
+    'color:#c9c9d6">…</div></div>';
+
+  const out = () => $("#ai-resp");
+  try{
+    const r = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" +
+      encodeURIComponent(model) + ":generateContent",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "x-goog-api-key": key
+        },
+        body: JSON.stringify({ contents:[{ parts:[{ text: prompt }] }] })
+      }
+    );
+    const data = await r.json();
+
+    if(!r.ok){
+      const msg = data && data.error && data.error.message ? data.error.message : ("HTTP " + r.status);
+      if(out()) out().textContent =
+        "Erreur : " + msg + "\n\n" +
+        (r.status === 400 || r.status === 403
+          ? "→ Vérifie que la clé est correcte et que l'API « Generative Language » est activée.\n" +
+            "→ Clé : aistudio.google.com/apikey"
+          : r.status === 429
+          ? "→ Quota gratuit atteint pour ce modèle. Essaie Gemini 3.5 Flash-Lite, ou attends demain."
+          : r.status === 404
+          ? "→ Ce modèle n'existe plus. Choisis-en un autre dans la liste."
+          : "");
+      return;
+    }
+
+    const txt = (data.candidates && data.candidates[0] && data.candidates[0].content &&
+      data.candidates[0].content.parts || []).map(p => p.text || "").join("");
+
+    if(out()) out().textContent = txt.trim() || "Réponse vide — reformule ta question.";
+  }catch(e){
+    if(out()) out().textContent =
+      "Impossible de joindre l'API : " + e.message +
+      "\n\n→ Vérifie ta connexion. Si tu es hors ligne, les 3 autres modes fonctionnent quand même.";
+  }
+}
+</script>
+</body>
+</html>
