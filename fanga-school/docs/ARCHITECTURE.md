@@ -217,27 +217,6 @@ les jetons de design et les composants. Elle sert de référence avant le portag
 - Les écrans d'administration y figurent verrouillés (ouverture dans un onglet après connexion).
 - Page en `noindex` ; supprimer `app.use('/design', …)` dans `src/server.js` pour la retirer.
 
-### Direction artistique « Atelier » (v2)
-
-`public/css/premium.css` porte l'ensemble des jetons et composants de la direction courante
-(encre `#0B0B0F`, papier `#F4F1EA`, terre cuite `#B4472A`, or `#C6A15B`, Fraunces + Instrument Sans,
-espace de noms `.p-*`). Il est chargé après `site.css` et remappe `--primary`/`--accent` (valeurs
-de la base) sur cette palette, ce qui permet aux écrans de formulaire et d'administration de suivre
-la direction sans être réécrits.
-
-### Planche vectorielle (import Figma)
-
-`src/lib/mockups.js` génère des écrans en SVG à taille réelle (desktop 1440 px, mobile 390 px).
-
-| Route | Contenu |
-| --- | --- |
-| `/design/figma.svg` | planche complète, un groupe `<g id="…">` nommé par écran |
-| `/design/frames/:id.svg` | un écran isolé (`accueil-desktop`, `admin-dossier`, …) |
-
-Ces fichiers s'importent dans Figma par **File → Place image** (ou glisser-déposer) : chaque écran
-arrive comme groupe nommé et le texte reste éditable. Il n'existe pas d'export `.fig` côté serveur —
-aucun accès à l'API Figma n'est nécessaire ni disponible.
-
 ## 10. Qualité et tests
 
 `tests/e2e.js` (108 vérifications) exécute les parcours réels contre le serveur :

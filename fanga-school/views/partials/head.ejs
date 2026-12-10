@@ -5,12 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= typeof title !== 'undefined' && title ? title + ' — ' + school.name : school.name %></title>
   <meta name="description" content="<%- esc(typeof description !== 'undefined' ? description : content('home_intro').slice(0,155)) %>">
-  <meta name="theme-color" content="#0B0B0F">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&display=swap">
+  <meta name="theme-color" content="<%- esc(school.primary) %>">
   <link rel="stylesheet" href="/css/site.css">
-  <link rel="stylesheet" href="/css/premium.css">
   <style>
     :root{
       --primary: <%= school.primary %>;

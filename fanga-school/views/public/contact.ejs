@@ -1,86 +1,70 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
-
 <main id="contenu">
-
-  <header class="p-page-hero">
-    <div class="p-container">
-      <span class="p-eyebrow p-eyebrow--clay">Contact</span>
-      <h1>Nous joindre, <em style="font-style:italic;color:var(--clay)">simplement</em>.</h1>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Contact</span>
+      <h1>Nous joindre</h1>
       <p class="lead"><%- esc(content('contact_intro')) %></p>
-    </div>
-  </header>
-
-  <section class="p-section">
-    <div class="p-container">
-      <div class="p-contact">
-        <div>
-          <span class="p-eyebrow">Coordonnées</span>
-          <dl class="p-contact-list">
-            <% if (school.address) { %><li><span class="k">Adresse</span><span class="v"><%- esc(school.address) %></span></li><% } %>
-            <% if (school.phone1) { %><li><span class="k">Téléphone</span><span class="v"><a href="tel:<%- esc(school.phone1.replace(/\s/g,'')) %>"><%- esc(school.phone1) %></a><% if (school.phone2) { %> · <a href="tel:<%- esc(school.phone2.replace(/\s/g,'')) %>"><%- esc(school.phone2) %></a><% } %></span></li><% } %>
-            <% if (school.email) { %><li><span class="k">E-mail</span><span class="v"><a href="mailto:<%- esc(school.email) %>"><%- esc(school.email) %></a></span></li><% } %>
-            <% if (school.hours) { %><li><span class="k">Horaires</span><span class="v"><%- esc(school.hours) %></span></li><% } %>
-            <% if (!school.address && !school.phone1 && !school.email) { %>
-              <li><span class="k">Coordonnées</span><span class="v" style="color:var(--muted)">Ces informations seront affichées dès leur saisie dans le tableau de bord.</span></li>
-            <% } %>
-          </dl>
-
-          <div class="socials" style="margin-top:22px">
-            <% if (school.facebook) { %><a href="<%- esc(school.facebook) %>" rel="noopener" target="_blank" style="border-color:var(--line-strong);color:var(--ink)">Facebook</a><% } %>
-            <% if (school.instagram) { %><a href="<%- esc(school.instagram) %>" rel="noopener" target="_blank" style="border-color:var(--line-strong);color:var(--ink)">Instagram</a><% } %>
-            <% if (school.whatsapp) { %><a href="<%- esc(school.whatsapp) %>" rel="noopener" target="_blank" style="border-color:var(--line-strong);color:var(--ink)">WhatsApp</a><% } %>
-            <% if (school.tiktok) { %><a href="<%- esc(school.tiktok) %>" rel="noopener" target="_blank" style="border-color:var(--line-strong);color:var(--ink)">TikTok</a><% } %>
-          </div>
-
-          <div class="p-map" style="margin-top:30px">
-            <% if (school.mapEmbed) { %>
-              <iframe src="<%- esc(school.mapEmbed) %>" title="Carte de localisation" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            <% } else { %>
-              <img src="/uploads/demo/menuiserie-metallique.jpg" alt="Atelier de menuiserie métallique" loading="lazy" width="900" height="680">
-            <% } %>
-          </div>
-        </div>
-
-        <div>
-          <div class="form-card">
-            <span class="p-eyebrow">Écrire</span>
-            <h2 style="margin:14px 0 20px;font-size:clamp(1.5rem,2.4vw,2rem)">Un message à l'établissement</h2>
-
-            <% if (sent) { %>
-              <div class="alert alert-ok" role="status" style="margin-bottom:18px">Votre message a bien été enregistré. Nous vous répondrons rapidement.</div>
-            <% } %>
-            <% if (flash && flash.err) { %><div class="alert alert-err" role="alert" style="margin-bottom:18px"><%- esc(flash.err) %></div><% } %>
-
-            <form method="post" action="/contact" class="stack" novalidate>
-              <div class="field">
-                <label for="c-name">Nom complet *</label>
-                <input id="c-name" name="name" required maxlength="120" autocomplete="name">
-              </div>
-              <div class="field-row">
-                <div class="field">
-                  <label for="c-email">E-mail *</label>
-                  <input id="c-email" name="email" type="email" required maxlength="160" autocomplete="email">
-                </div>
-                <div class="field">
-                  <label for="c-phone">Téléphone</label>
-                  <input id="c-phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
-                </div>
-              </div>
-              <div class="field">
-                <label for="c-msg">Message *</label>
-                <textarea id="c-msg" name="message" rows="6" required maxlength="3000"></textarea>
-              </div>
-              <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-              <button class="btn btn-primary" type="submit">Envoyer le message</button>
-              <p class="field" style="margin:0"><small style="color:var(--muted-2)">Réponse sous 48 heures ouvrées. Vos données ne sont utilisées que pour traiter votre demande.</small></p>
-            </form>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
-</main>
+  <section class="section">
+    <div class="container contact-layout">
+      <div>
+        <h2>Coordonnées</h2>
+        <ul class="contact-list">
+          <% if (school.address) { %><li><span class="ci" aria-hidden="true">📍</span><div><strong>Adresse</strong><br><%- esc(school.address) %></div></li><% } %>
+          <% if (school.phone1) { %><li><span class="ci" aria-hidden="true">📞</span><div><strong>Téléphone</strong><br><a href="tel:<%- esc(school.phone1.replace(/\s/g,'')) %>"><%- esc(school.phone1) %></a><% if (school.phone2) { %> · <a href="tel:<%- esc(school.phone2.replace(/\s/g,'')) %>"><%- esc(school.phone2) %></a><% } %></div></li><% } %>
+          <% if (school.email) { %><li><span class="ci" aria-hidden="true">✉️</span><div><strong>E-mail</strong><br><a href="mailto:<%- esc(school.email) %>"><%- esc(school.email) %></a></div></li><% } %>
+          <% if (school.hours) { %><li><span class="ci" aria-hidden="true">🕒</span><div><strong>Horaires</strong><br><%- esc(school.hours) %></div></li><% } %>
+          <% if (!school.address && !school.phone1 && !school.email) { %>
+            <li class="muted">Ces informations seront affichées dès leur saisie dans le tableau de bord.</li>
+          <% } %>
+        </ul>
+        <div class="socials socials--dark">
+          <% if (school.facebook) { %><a href="<%- esc(school.facebook) %>" rel="noopener" target="_blank">Facebook</a><% } %>
+          <% if (school.instagram) { %><a href="<%- esc(school.instagram) %>" rel="noopener" target="_blank">Instagram</a><% } %>
+          <% if (school.whatsapp) { %><a href="<%- esc(school.whatsapp) %>" rel="noopener" target="_blank">WhatsApp</a><% } %>
+          <% if (school.tiktok) { %><a href="<%- esc(school.tiktok) %>" rel="noopener" target="_blank">TikTok</a><% } %>
+        </div>
 
+        <% if (school.mapEmbed) { %>
+          <h3 class="mt-8">Localisation</h3>
+          <iframe src="<%- esc(school.mapEmbed) %>" title="Carte de localisation" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="map-frame"></iframe>
+        <% } %>
+      </div>
+
+      <div class="form-card">
+        <h2>Écrire à l'établissement</h2>
+        <% if (sent) { %>
+          <div class="alert alert-ok" role="status">Votre message a bien été enregistré. Nous vous répondrons rapidement.</div>
+        <% } %>
+        <% if (flash.err) { %><div class="alert alert-err" role="alert"><%- esc(flash.err) %></div><% } %>
+        <form method="post" action="/contact" class="stack" novalidate>
+          <div class="field">
+            <label for="c-name">Nom complet *</label>
+            <input id="c-name" name="name" required maxlength="120" autocomplete="name">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="c-email">E-mail *</label>
+              <input id="c-email" name="email" type="email" required maxlength="160" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="c-phone">Téléphone</label>
+              <input id="c-phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-msg">Message *</label>
+            <textarea id="c-msg" name="message" rows="6" required maxlength="3000"></textarea>
+          </div>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <button class="btn btn-primary" type="submit">Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
 <%- include('../partials/footer') %>

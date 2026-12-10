@@ -2,29 +2,31 @@
 /**
  * Planche de maquettes (/design).
  *
- * Deux vues :
- *  - /design            → planche interactive : écrans réels dans des cadres,
- *                         jetons de design, bibliothèque de composants.
- *  - /design/figma.svg  → planche vectorielle (frames nommées, texte réel) à
- *                         importer dans Figma par glisser-déposer.
- *  - /design/frames/:id.svg → un écran isolé.
+ * Présente les écrans réels de la plateforme dans des cadres (desktop / mobile),
+ * avec les jetons de design et la bibliothèque de composants. Sert de référence
+ * à valider avant le portage React : aucune logique métier ici, uniquement de
+ * la présentation.
  *
- * Aucune logique métier : uniquement de la présentation.
+ * Accès : public (page en noindex). Retirer cette route si la planche ne doit
+ * pas être exposée en production.
  */
 const express = require('express');
 const { one } = require('../lib/db');
 const settings = require('../lib/settings');
 const { esc, fmtMoney } = require('../lib/helpers');
-const mockups = require('../lib/mockups');
 
 const router = express.Router();
 
-/** Cadre type Figma : iframe réduite + notes. */
-function frame({ name, dim, url, notes = [], width = 1440, height = 900, access = 'public' }) {
-  const scale = Math.min(1, 660 / width);
+/**
+ * Construit un cadre type Figma.
+ * L'iframe est rendue à sa largeur réelle puis réduite en CSS (transform),
+ * pour que la mise en page soit exactement celle du site.
+ */
+function frame({ name, dim, url, notes = [], width = 1440, height = 900, device = 'desktop', access = 'public' }) {
+  const scale = Math.min(1, 640 / width);
   const shownW = Math.round(width * scale);
   const shownH = Math.round(Math.min(height, 1000) * scale);
-  const tag = access === 'admin' ? 'connexion requise' : (width < 500 ? 'mobile' : 'desktop');
+  const tag = access === 'admin' ? 'connexion requise' : device;
 
   const body = access === 'admin'
     ? `<div class="frame-locked" style="width:${shownW}px;height:${shownH}px">
@@ -47,45 +49,35 @@ function frame({ name, dim, url, notes = [], width = 1440, height = 900, access 
       <span class="fdim">${esc(dim)}</span>
       <span class="ftag">${esc(tag)}</span>
     </figcaption>
-    <div class="frame-view" style="width:${shownW}px;height:${shownH}px">${body}</div>
+    <div class="frame-view" style="width:${shownW}px;height:${shownH}px" role="img" aria-label="Aperçu de l’écran : ${esc(name)}">${body}</div>
     ${notesHtml}
   </figure>`;
 }
-
-/* ------------------------------------------------------------ SVG (Figma) */
-
-router.get('/figma.svg', (req, res) => {
-  res.type('image/svg+xml')
-    .set('Content-Disposition', 'inline; filename="fanga-school-maquettes.svg"')
-    .send(mockups.boardSvg());
-});
-
-router.get('/frames/:id.svg', (req, res) => {
-  const svg = mockups.singleSvg(String(req.params.id));
-  if (!svg) return res.status(404).type('text/plain').send('Écran inconnu');
-  res.type('image/svg+xml')
-    .set('Content-Disposition', `inline; filename="${req.params.id}.svg"`)
-    .send(svg);
-});
-
-/* --------------------------------------------------------------- Planche */
 
 router.get('/', (req, res) => {
   const school = settings.school();
   const stats = {
     pages: 24,
-    filieres: (one('SELECT COUNT(*) c FROM filieres WHERE is_active = 1') || {}).c || 6,
+    filieres: one('SELECT COUNT(*) c FROM filieres WHERE is_active = 1')?.c || 6,
     statuts: 8,
-    docs: (one('SELECT COUNT(*) c FROM required_documents WHERE is_active = 1') || {}).c || 3,
+    docs: one('SELECT COUNT(*) c FROM required_documents WHERE is_active = 1')?.c || 3,
   };
 
   res.render('design', {
-    title: 'Maquettes — direction Atelier',
+    title: 'Maquettes',
     stats,
     fee: fmtMoney(school.feeAmount),
-    frames: mockups.SCREENS.map((s) => ({ id: s.id, name: s.name, w: s.w, note: s.note })),
     frame: (name, dim, width, height, url, access = 'public', notes = []) =>
-      frame({ name, dim, url, notes, width, height, access }),
+      frame({
+        name,
+        dim,
+        url,
+        notes,
+        width,
+        height,
+        access,
+        device: width < 500 ? 'mobile' : 'desktop',
+      }),
   });
 });
 

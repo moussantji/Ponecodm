@@ -26,7 +26,6 @@ app.use(helmet({
       'img-src': ["'self'", 'data:', 'blob:'],
       'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       'font-src': ["'self'", 'https://fonts.gstatic.com', 'data:'],
-      'connect-src': ["'self'", 'https://fonts.googleapis.com', 'https://fonts.gstatic.com'],
       'script-src': ["'self'"],
       'frame-src': ["'self'", 'https://www.google.com', 'https://maps.google.com'],
       'form-action': ["'self'"],

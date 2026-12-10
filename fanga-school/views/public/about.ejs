@@ -1,116 +1,71 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
-
 <main id="contenu">
-
-  <header class="p-page-hero">
-    <div class="p-container">
-      <span class="p-eyebrow p-eyebrow--clay">Notre établissement</span>
-      <h1>À propos de <em style="font-style:italic;color:var(--clay)"><%- esc(school.name) %></em></h1>
-      <p class="lead"><%- esc(school.tagline) %> — un cursus primaire complet, enrichi d'une initiation pratique aux métiers techniques et artisanaux.</p>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Notre établissement</span>
+      <h1>À propos de <%- esc(school.name) %></h1>
+      <p class="lead"><%- esc(school.tagline) %> — un cursus primaire complet, enrichi d'une initiation pratique aux métiers techniques.</p>
     </div>
-  </header>
+  </section>
 
-  <!-- HISTOIRE -->
-  <section class="p-section">
-    <div class="p-container">
-      <div class="p-editorial">
-        <div>
-          <span class="p-eyebrow">Notre histoire</span>
-          <h2 style="margin:16px 0 22px">Une école née d'un constat concret</h2>
-          <div class="p-prose">
-            <p class="p-lead-para" style="margin-top:0"><%- esc(content('about_history')) %></p>
-          </div>
-        </div>
-        <figure class="p-figure" data-reveal>
-          <img src="/uploads/demo/electromecanique.jpg" alt="Élèves en atelier d'électromécanique" loading="lazy" width="760" height="912">
-          <figcaption><strong>Première promotion</strong><span>Atelier d'électromécanique</span></figcaption>
-        </figure>
+  <section class="section">
+    <div class="container split">
+      <div class="split-copy">
+        <span class="eyebrow">Notre histoire</span>
+        <h2>Une école née d'un besoin concret</h2>
+        <p class="rich"><%- esc(content('about_history')).replace(/\n/g, '<br>') %></p>
+      </div>
+      <div class="split-media">
+        <img src="/uploads/demo/electromecanique.jpg" alt="Élèves en atelier d'électromécanique" loading="lazy">
       </div>
     </div>
   </section>
 
-  <!-- VISION / MISSION / APPROCHE -->
-  <section class="p-section p-section--paper2">
-    <div class="p-container">
-      <div class="p-head">
-        <div>
-          <span class="p-eyebrow">Ce qui nous guide</span>
-          <h2 style="margin-top:16px">Vision, mission, pédagogie</h2>
-        </div>
-        <p>Trois textes que l'équipe peut modifier à tout moment depuis l'administration du site.</p>
-      </div>
-
-      <div class="p-cards">
-        <article class="p-card">
-          <span class="n">01</span>
-          <h3>Vision</h3>
+  <section class="section section--alt">
+    <div class="container">
+      <div class="cards-3">
+        <article data-reveal class="value-card ">
+          <h2>Notre vision</h2>
           <p><%- esc(content('about_vision')) %></p>
         </article>
-        <article class="p-card">
-          <span class="n">02</span>
-          <h3>Mission</h3>
+        <article data-reveal class="value-card ">
+          <h2>Notre mission</h2>
           <p><%- esc(content('about_mission')) %></p>
         </article>
-        <article class="p-card">
-          <span class="n">03</span>
-          <h3>Approche pédagogique</h3>
+        <article data-reveal class="value-card ">
+          <h2>Notre approche</h2>
           <p><%- esc(content('about_approach')) %></p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- PÉDAGOGIE EN IMAGES -->
-  <section class="p-section">
-    <div class="p-container">
-      <div class="p-head">
-        <div>
-          <span class="p-eyebrow p-eyebrow--clay">Dans les ateliers</span>
-          <h2 style="margin-top:16px">Comment se déroule une semaine</h2>
-        </div>
-        <p>Les savoirs fondamentaux le matin, la pratique l'après-midi. Une alternance tenue par les mêmes enseignants.</p>
+  <section class="section">
+    <div class="container split split--reverse">
+      <div class="split-copy">
+        <span class="eyebrow">Sur le terrain</span>
+        <h2>L'initiation pratique, pilier du cursus</h2>
+        <p>Les élèves alternent enseignement fondamental et séances d'atelier. Les projets sont courts, concrets et toujours présentés à la classe ou aux familles.</p>
+        <ul class="check-list">
+          <li>Sécurité d'abord : équipements de protection, encadrement par des artisans et enseignants formés.</li>
+          <li>Progressivité : du geste simple à la réalisation complète, adaptée à l'âge.</li>
+          <li>Réalisations conservées et exposées : la fierté comme moteur d'apprentissage.</li>
+          <li>Ouverture aux métiers : rencontre avec des professionnels du territoire.</li>
+        </ul>
+        <a href="/filieres" class="btn btn-primary">Découvrir les six filières</a>
       </div>
-
-      <div class="p-gallery" data-reveal>
-        <a href="/filieres/textile"><img src="/uploads/demo/textile.jpg" alt="Élèves à l'atelier textile" loading="lazy" width="480" height="360"></a>
-        <a href="/filieres/menuiserie-bois"><img src="/uploads/demo/menuiserie-bois.jpg" alt="Atelier de menuiserie bois" loading="lazy" width="480" height="360"></a>
-        <a href="/filieres/agro"><img src="/uploads/demo/agro.jpg" alt="Atelier d'agroécologie" loading="lazy" width="480" height="360"></a>
-        <a href="/filieres/poterie"><img src="/uploads/demo/poterie.jpg" alt="Atelier de poterie" loading="lazy" width="480" height="360"></a>
-      </div>
-
-      <div class="p-rows" style="margin-top:44px;max-width:760px">
-        <div class="p-row">
-          <span class="n">08h</span>
-          <div><h3>Savoirs fondamentaux</h3><p>Lecture, calcul, sciences et français, reliés en permanence aux situations d'atelier.</p></div>
-        </div>
-        <div class="p-row">
-          <span class="n">14h</span>
-          <div><h3>Atelier encadré</h3><p>Groupes de huit élèves maximum, un enseignant et un artisan référent par atelier.</p></div>
-        </div>
-        <div class="p-row">
-          <span class="n">16h</span>
-          <div><h3>Présentation</h3><p>Chaque élève explique sa réalisation : ce qu'il a mesuré, coupé, assemblé, corrigé.</p></div>
-        </div>
+      <div class="split-media">
+        <img src="/uploads/demo/menuiserie-bois.jpg" alt="Élèves en atelier de menuiserie bois" loading="lazy">
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="p-cta">
-    <div class="p-container p-cta-inner">
-      <div>
-        <span class="p-eyebrow" style="color:var(--gold)">Visiter l'école</span>
-        <h2 style="margin-top:16px">Venez voir un atelier <em>en vrai</em>.</h2>
-        <p>Les portes ouvertes ont lieu chaque mois. Écrivez-nous pour réserver une visite et rencontrer l'équipe.</p>
-      </div>
-      <div class="p-cta-actions">
-        <a href="/contact" class="btn btn-accent btn-lg">Demander une visite</a>
-        <a href="/inscription" class="btn btn-outline-light btn-lg">Inscrire mon enfant</a>
-      </div>
+  <section class="cta-band">
+    <div class="container cta-band-inner">
+      <div><h2>Prochaines inscriptions</h2><p>Les demandes se font entièrement en ligne, avec transmission des documents et paiement des frais de traitement.</p></div>
+      <div class="cta-band-actions"><a href="/inscription" class="btn btn-accent btn-lg">Inscrire mon enfant</a></div>
     </div>
   </section>
-
 </main>
-
 <%- include('../partials/footer') %>

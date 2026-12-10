@@ -43,23 +43,9 @@ npm run init     # crée la base, les rôles, les filières, les comptes adminis
 
 ### Planche de maquettes
 
-<http://localhost:3000/design> présente les écrans réels dans des cadres (desktop/mobile), les
-jetons de design, le comparatif v1 → v2 et les composants — la référence à valider avant le portage
-React. Désactivable avec `DEMO_PREVIEW=0` et en retirant la route `/design`.
-
-La direction artistique courante (« Atelier ») vit dans `public/css/premium.css` : encre, papier
-chaud, terre cuite, Fraunces + Instrument Sans, espace de noms `.p-*`.
-
-### Emporter les maquettes dans Figma
-
-Les écrans sont aussi générés en SVG vectoriel à taille réelle :
-
-- `/design/figma.svg` — planche complète (8 écrans, un groupe nommé par écran) ;
-- `/design/frames/<id>.svg` — un écran isolé.
-
-Dans Figma : **File → Place image**, ou glisser le fichier `.svg` sur le canevas. Chaque écran
-arrive comme groupe nommé et les textes restent éditables. Aucun fichier `.fig` n'est produit par
-l'application (pas d'API Figma) : l'import SVG est la voie prévue.
+<http://localhost:3000/design> présente les écrans dans des cadres (desktop/mobile), les jetons de
+design et les composants — la référence à valider avant le portage React. Désactivable avec
+`DEMO_PREVIEW=0` et en retirant la route `/design`.
 
 ### Tests automatisés
 
