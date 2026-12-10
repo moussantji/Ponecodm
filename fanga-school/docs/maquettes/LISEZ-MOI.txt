@@ -1,0 +1,41 @@
+FANGA SCHOOL — MAQUETTES POUR FIGMA
+===================================
+
+Contenu de ce dossier
+---------------------
+1. fanga-school-maquettes.sketch   ← LE FICHIER À IMPORTER DANS FIGMA
+   11 écrans (frames) avec 826 calques texte et 456 formes modifiables.
+   Polices demandées : Sora et Inter (Google Fonts, gratuites).
+
+2. 00-couverture.svg … 10-admin-dossier.svg
+   Les mêmes écrans en SVG, un fichier par écran (repli si besoin).
+
+3. fanga-school-maquettes.svg
+   Toute la planche en un seul SVG.
+
+Comment importer dans Figma
+---------------------------
+1. Télécharger fanga-school-maquettes.sketch
+2. Ouvrir Figma (application ou figma.com), se connecter
+3. Menu File (Fichier) → Import…
+4. Choisir le fichier .sketch téléchargé
+5. Attendre quelques secondes : le fichier s'ouvre en mode édition
+
+Ce que vous obtenez
+-------------------
+- 11 frames nommées, à taille réelle (desktop 1440 px, mobile 390 px)
+- chaque texte est un calque texte : vous pouvez le réécrire
+- chaque forme est un rectangle ou une ellipse : couleur, rayon, taille modifiables
+
+Ce qui diffère du site réel
+---------------------------
+- les photos sont des blocs neutres : déposez-y vos images
+- les dégradés sont aplatis en couleur unie
+- si Sora/Inter ne sont pas activées dans Figma, les polices sont remplacées
+  et les textes se décalent légèrement
+
+Données
+-------
+Toutes les données affichées sont FICTIVES (démonstration) :
+noms, téléphones, références. Le logo, l'adresse et les numéros
+de paiement restent à renseigner dans l'administration du site.
