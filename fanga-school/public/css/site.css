@@ -91,8 +91,8 @@ ul,ol{margin:0 0 1rem;padding-left:1.2rem}
   backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s;
 }
 .site-header.is-scrolled{border-color:var(--line);box-shadow:0 4px 18px rgba(16,36,30,.05)}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none!important}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none!important;flex:0 1 auto;min-width:0}
 .brand-logo{height:46px;width:46px;object-fit:contain;border-radius:10px}
 .brand-mark{
   width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
@@ -100,15 +100,16 @@ ul,ol{margin:0 0 1rem;padding-left:1.2rem}
   font-family:var(--font-display);font-weight:700;font-size:1.4rem;flex:none;
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);
 }
-.brand-text{display:flex;flex-direction:column;line-height:1.15}
-.brand-text strong{font-family:var(--font-display);font-size:1.12rem;letter-spacing:-.01em}
-.brand-text small{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em}
-.nav{display:flex;align-items:center;gap:6px}
-.nav a{padding:10px 13px;border-radius:10px;color:var(--ink-soft);font-weight:500;font-size:.94rem;text-decoration:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-text strong{font-family:var(--font-display);font-size:1.12rem;letter-spacing:-.01em;white-space:nowrap}
+.brand-text small{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;align-items:center;gap:6px;flex:0 0 auto;flex-wrap:nowrap}
+.nav a{padding:10px 13px;border-radius:10px;color:var(--ink-soft);font-weight:500;font-size:.94rem;text-decoration:none;white-space:nowrap}
 .nav a:hover{background:var(--primary-light);color:var(--primary)}
 .nav a.active{color:var(--primary);font-weight:650}
-.nav .btn{margin-left:8px}
-.nav-toggle{display:none;background:none;border:0;padding:10px;cursor:pointer}
+.nav .btn{margin-left:8px;flex:none}
+.nav .lbl-short{display:none}
+.nav-toggle{display:none;background:none;border:0;padding:10px;cursor:pointer;flex:none}
 .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:4px 0;border-radius:2px;transition:.2s}
 
 /* ---------- Hero ---------- */
@@ -406,16 +407,31 @@ input[type=file]::file-selector-button{
   .split{gap:36px}
   .filiere-card--horizontal .filiere-card-link{grid-template-columns:240px 1fr}
 }
-@media (max-width:860px){
+/* Paliers de la barre de navigation — elle ne passe jamais sur deux lignes :
+   > 1180 : tout est affiché · ≤ 1180 : accroche masquée · ≤ 1060 : libellés courts
+   · ≤ 960 : menu déroulant (burger). */
+@media (max-width:1180px){
+  .brand-text small{display:none}
+  .nav a{padding:10px 10px;font-size:.9rem}
+  .nav .btn{margin-left:4px}
+}
+@media (max-width:1060px){
+  .nav .lbl-full{display:none}
+  .nav .lbl-short{display:inline}
+  .nav a{padding:10px 9px;font-size:.88rem}
+}
+@media (max-width:960px){
   .nav-toggle{display:block}
   .nav{
     position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;
     padding:14px 20px 22px;gap:2px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);
-    display:none;
+    display:none;max-height:calc(100dvh - 78px);overflow-y:auto;flex-wrap:nowrap;
   }
   .nav.is-open{display:flex}
-  .nav a{padding:13px 12px;border-radius:10px}
-  .nav .btn{margin:8px 0 0}
+  .nav a{padding:13px 12px;border-radius:10px;font-size:.98rem;white-space:normal}
+  .nav .btn{margin:10px 0 0;text-align:center;width:100%;padding:13px 16px;font-size:.95rem}
+  .nav .lbl-short{display:none}
+  .nav .lbl-full{display:inline}
   .split,.contact-layout,.track-grid,.pay-summary,.credentials{grid-template-columns:1fr}
   .split--reverse .split-media{order:0}
   .section{padding:60px 0}
