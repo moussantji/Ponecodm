@@ -24,6 +24,7 @@
     <a href="#suivi">Suivi parent</a>
     <a href="#admin">Administration</a>
     <a href="#composants">Composants</a>
+    <a href="#figma">Figma</a>
   </nav>
 </header>
 
@@ -278,9 +279,67 @@
     </div>
   </section>
 
+
+  <!-- ============================================================ FIGMA -->
+  <section class="board-section" id="figma">
+    <h2 data-n="6">Maquettes pour Figma (import .svg)</h2>
+    <p class="board-hint">
+      Il n'y a pas d'accès à l'API Figma ici : aucun fichier <code>.fig</code> ne peut être produit.
+      La planche est donc générée en <strong>SVG vectoriel</strong>, à taille réelle, avec une frame
+      nommée par écran et du texte réel — c'est le format qui s'importe dans Figma
+      (<strong>File → Place image</strong>, ou glisser-déposer le fichier sur le canevas).
+    </p>
+
+    <div class="figma-bar">
+      <a class="btn btn-primary" href="/design/maquettes.svg" download="fanga-school-maquettes.svg">Télécharger la planche complète (.svg)</a>
+      <a class="btn btn-ghost" href="/design/maquettes.svg" target="_blank" rel="noopener">Ouvrir dans un onglet</a>
+      <code>11 frames · 1440 px / 390 px</code>
+    </div>
+
+    <div class="sheet">
+      <img src="/design/maquettes.svg" alt="Planche de maquettes : couverture, accueil, filières, contact, inscription, suivi et administration" loading="lazy">
+    </div>
+
+    <div class="frame-list">
+      <% figmaScreens.forEach(function (f) { %>
+        <a class="frame-chip" href="/design/maquettes/<%= f.id %>.svg" download="<%= f.file %>.svg">
+          <strong><%= f.name %></strong>
+          <span><%= f.w %> px</span>
+          <em><%= f.note %></em>
+        </a>
+      <% }) %>
+    </div>
+
+    <div class="frames" style="margin-top:26px">
+      <div class="frame" style="flex:1 1 480px">
+        <div class="frame-head"><span class="fname">Import dans Figma — 30 secondes</span></div>
+        <div class="frame-notes">
+          <ul>
+            <li>Télécharger la planche complète ci-dessus.</li>
+            <li>Dans Figma : <strong>File → Place image</strong>, ou glisser-déposer le fichier.</li>
+            <li>Chaque écran arrive comme groupe nommé (« Accueil — desktop », « Admin — dossier de candidature »…).</li>
+            <li>Les textes restent du texte : vous pouvez changer un libellé, une couleur, une taille.</li>
+            <li>Pour un écran seul : bouton de chaque carte ci-dessus, ou <code>/design/maquettes/&lt;id&gt;.svg</code>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="frame" style="flex:1 1 380px">
+        <div class="frame-head"><span class="fname">À valider avant le portage React</span></div>
+        <div class="frame-notes">
+          <ul>
+            <li><strong>Structure :</strong> ordre des sections, hiérarchie des titres.</li>
+            <li><strong>Libellés :</strong> ton, longueur, vocabulaire (FR).</li>
+            <li><strong>Parcours :</strong> 5 étapes, documents avant paiement.</li>
+            <li><strong>Identité :</strong> logo, coordonnées et numéros de paiement restent à saisir en administration.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================================================ COMPOSANTS -->
   <section class="board-section" id="composants">
-    <h2 data-n="6">Bibliothèque de composants</h2>
+    <h2 data-n="7">Bibliothèque de composants</h2>
     <p class="board-hint">
       Les briques réutilisables, telles qu’elles existeront en React (<code>&lt;Button /&gt;</code>,
       <code>&lt;Field /&gt;</code>, <code>&lt;StatusBadge /&gt;</code>…). Chaque composant a ses
@@ -391,7 +450,7 @@ size:    sm | md | lg</div>
 
   <!-- ============================================================ SUITE -->
   <section class="board-section">
-    <h2 data-n="7">Après validation</h2>
+    <h2 data-n="8">Après validation</h2>
     <p class="board-hint">
       Une fois cette planche validée (structure, libellés, ordre des champs, priorité des actions),
       le portage React reprend ces composants un à un en gardant l’API et la base existantes.

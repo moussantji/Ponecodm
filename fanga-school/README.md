@@ -47,6 +47,17 @@ npm run init     # crée la base, les rôles, les filières, les comptes adminis
 design et les composants — la référence à valider avant le portage React. Désactivable avec
 `DEMO_PREVIEW=0` et en retirant la route `/design`.
 
+### Maquettes pour Figma
+
+Les écrans sont générés en SVG vectoriel, à taille réelle, une frame nommée par écran :
+
+- `/design/maquettes.svg` — planche complète (11 écrans) ;
+- `/design/maquettes/<id>.svg` — un écran isolé.
+
+Copies versionnées dans `docs/maquettes/`. Import dans Figma : **File → Place image**, ou
+glisser-déposer le `.svg` sur le canevas ; les textes restent éditables. Aucun fichier `.fig`
+n'est produit (pas d'API Figma dans ce projet).
+
 ### Tests automatisés
 
 Les tests parcourent réellement l'application (inscription complète, document manquant,

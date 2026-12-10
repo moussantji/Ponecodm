@@ -14,6 +14,7 @@ const express = require('express');
 const { one } = require('../lib/db');
 const settings = require('../lib/settings');
 const { esc, fmtMoney } = require('../lib/helpers');
+const figma = require('../lib/figma');
 
 const router = express.Router();
 
@@ -67,6 +68,9 @@ router.get('/', (req, res) => {
     title: 'Maquettes',
     stats,
     fee: fmtMoney(school.feeAmount),
+    figmaScreens: figma.SCREENS.map((f) => ({
+      id: f.id, name: f.name, file: f.file, w: f.w, note: f.note,
+    })),
     frame: (name, dim, width, height, url, access = 'public', notes = []) =>
       frame({
         name,
@@ -79,6 +83,24 @@ router.get('/', (req, res) => {
         device: width < 500 ? 'mobile' : 'desktop',
       }),
   });
+});
+
+/* ------------------------------------------------------- SVG (import Figma) */
+
+/** Planche complète : une frame nommée par écran. */
+router.get('/maquettes.svg', (req, res) => {
+  res.type('image/svg+xml')
+    .set('Content-Disposition', 'inline; filename="fanga-school-maquettes.svg"')
+    .send(figma.boardSvg());
+});
+
+/** Un écran isolé : /design/maquettes/accueil-desktop.svg */
+router.get('/maquettes/:id.svg', (req, res) => {
+  const svg = figma.singleSvg(String(req.params.id));
+  if (!svg) return res.status(404).type('text/plain').send('Écran inconnu');
+  res.type('image/svg+xml')
+    .set('Content-Disposition', `inline; filename="${req.params.id}.svg"`)
+    .send(svg);
 });
 
 module.exports = router;

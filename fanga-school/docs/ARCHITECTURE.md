@@ -217,6 +217,22 @@ les jetons de design et les composants. Elle sert de référence avant le portag
 - Les écrans d'administration y figurent verrouillés (ouverture dans un onglet après connexion).
 - Page en `noindex` ; supprimer `app.use('/design', …)` dans `src/server.js` pour la retirer.
 
+## 9 ter. Maquettes vectorielles (import Figma)
+
+`src/lib/figma.js` produit les écrans de la direction v1 (vert profond + ocre, Sora/Inter)
+en SVG à taille réelle.
+
+| Route | Contenu |
+| --- | --- |
+| `/design/maquettes.svg` | planche complète, un `<g id="…" data-name="…">` par écran |
+| `/design/maquettes/:id.svg` | un écran isolé (`accueil-desktop`, `admin-dossier`, …) |
+
+Copies versionnées dans `docs/maquettes/` (`fanga-school-maquettes.svg` + `NN-nom.svg`).
+
+Import : dans Figma, **File → Place image** ou glisser-déposer le fichier. Chaque écran arrive
+comme groupe nommé et le texte reste éditable. Aucun fichier `.fig` n'est produit (pas d'accès
+à l'API Figma) : l'import SVG est la voie prévue.
+
 ## 10. Qualité et tests
 
 `tests/e2e.js` (108 vérifications) exécute les parcours réels contre le serveur :
