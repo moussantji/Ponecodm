@@ -62,9 +62,25 @@ app.use((req, res, next) => {
   next();
 });
 
+// Aperçu de démonstration : uniquement si DEMO_PREVIEW=1 (ou en développement, hors production).
+// Permet à la planche de maquettes d'afficher les étapes 2 à 5 avec un dossier fictif.
+app.use((req, res, next) => {
+  const allowed = process.env.DEMO_PREVIEW === '1'
+    || (process.env.NODE_ENV !== 'production' && process.env.DEMO_PREVIEW !== '0');
+  req.demoPreview = allowed && req.query.demo === '1' && req.path.startsWith('/inscription');
+  next();
+});
+
 app.use(auth.sessionMiddleware);
 
 // Téléversement pour le suivi parent (preuve de paiement / document)
+// Les écrans peuvent être présentés dans des cadres (planche de maquettes) :
+// on autorise l'affichage encadré depuis le même site uniquement.
+app.use((req, res, next) => {
+  res.set('X-Frame-Options', 'SAMEORIGIN');
+  next();
+});
+
 const multer = require('multer');
 app.set('trackUpload', multer({ storage: multer.memoryStorage(), limits: { fileSize: 8 * 1024 * 1024, files: 1 } }));
 
@@ -122,6 +138,7 @@ app.use('/', require('./routes/public'));
 app.use('/', require('./routes/apply'));
 app.use('/', require('./routes/track'));
 app.use('/admin', require('./routes/admin'));
+app.use('/design', require('./routes/design'));
 
 // 404
 app.use((req, res) => {

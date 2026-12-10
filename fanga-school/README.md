@@ -41,6 +41,12 @@ Ouvrir <http://localhost:3000>.
 npm run init     # crée la base, les rôles, les filières, les comptes administrateurs
 ```
 
+### Planche de maquettes
+
+<http://localhost:3000/design> présente les écrans dans des cadres (desktop/mobile), les jetons de
+design et les composants — la référence à valider avant le portage React. Désactivable avec
+`DEMO_PREVIEW=0` et en retirant la route `/design`.
+
 ### Tests automatisés
 
 Les tests parcourent réellement l'application (inscription complète, document manquant,

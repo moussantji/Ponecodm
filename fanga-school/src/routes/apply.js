@@ -90,8 +90,55 @@ function loadViewState(req, extra = {}) {
   };
 }
 
+/* ------------------------------------------------- Démonstration (planche) */
+/**
+ * Contexte fictif utilisé uniquement par la planche de maquettes (/design) pour
+ * montrer les étapes 2 à 5 d'un dossier d'exemple. Aucune écriture en base, aucune
+ * donnée réelle, appelé uniquement si DEMO_PREVIEW est activé par server.js.
+ */
+function previewState() {
+  const levels = all('SELECT * FROM levels WHERE is_active = 1 ORDER BY sort_order, label');
+  const requirements = activeRequirements();
+  const app = {
+    id: 'demo-preview', reference: null, status: C.APP_STATUS.DRAFT,
+    student_last_name: 'Traoré', student_first_names: 'Aminata',
+    student_dob: '2016-04-12', student_gender: 'F',
+    student_birth_place: 'Bamako', student_address: 'Kalaban Coura, Bamako',
+    student_previous_school: 'École fondamentale de Kalaban',
+    level_id: levels[3] ? levels[3].id : (levels[0] || {}).id,
+    parent_id: 'demo-parent', payment_method: 'orange_money',
+    payment_proof_path: 'demo/recu-demo.pdf', payment_amount: settings.school().feeAmount,
+    submitted_at: null,
+  };
+  const parent = {
+    full_name: 'Mariam Traoré', relationship: 'Mère',
+    phone: '+223 76 12 34 56', phone_alt: '', email: 'mariam.traore@example.ml',
+    address: 'Kalaban Coura, Bamako',
+  };
+  const docsByReq = {};
+  const docs = requirements.map((r, i) => {
+    const d = {
+      id: `demo-doc-${i}`, required_document_id: r.id, original_name: `piece-${i + 1}.pdf`,
+      size_bytes: 48213, mime_type: 'application/pdf', uploaded_at: new Date().toISOString(),
+    };
+    docsByReq[r.id] = d;
+    return d;
+  });
+  return {
+    app, parent, levels, requirements, docs, docsByReq, missing: [],
+    fee: settings.school().feeAmount, payment: settings.school(), preview: true,
+  };
+}
+
 /* ---------------------------------------------------------------- Étape 1 */
 router.get('/inscription', (req, res) => {
+  if (req.demoPreview) {
+    const state = previewState();
+    return res.render('public/inscription/step1', {
+      title: 'Inscrire mon enfant', step: 1, errors: {}, values: state.app, state,
+      pageScript: '/js/inscription.js',
+    });
+  }
   if (!settings.getBool('registration_open', true)) {
     return res.render('public/inscription-closed', { title: 'Inscriptions fermées', pageScript: null });
   }
@@ -148,7 +195,7 @@ router.post('/inscription', (req, res) => {
 
 /* ---------------------------------------------------------------- Étape 2 */
 router.get('/inscription/parent', (req, res) => {
-  const state = loadViewState(req);
+  const state = req.demoPreview ? previewState() : loadViewState(req);
   if (!state.app) return res.redirect('/inscription');
   res.render('public/inscription/step2', {
     title: 'Inscrire mon enfant', step: 2, errors: {}, values: state.parent || {}, state, pageScript: '/js/inscription.js',
@@ -187,7 +234,7 @@ router.post('/inscription/parent', (req, res) => {
 
 /* ---------------------------------------------------------------- Étape 3 */
 router.get('/inscription/documents', (req, res) => {
-  const state = loadViewState(req);
+  const state = req.demoPreview ? previewState() : loadViewState(req);
   if (!state.app) return res.redirect('/inscription');
   res.render('public/inscription/step3', {
     title: 'Inscrire mon enfant', step: 3, errors: {}, state, pageScript: '/js/inscription.js',
@@ -260,7 +307,7 @@ router.post('/inscription/documents', (req, res) => {
 
 /* ---------------------------------------------------------------- Étape 4 */
 router.get('/inscription/paiement', (req, res) => {
-  const state = loadViewState(req);
+  const state = req.demoPreview ? previewState() : loadViewState(req);
   if (!state.app) return res.redirect('/inscription');
   if (state.missing.length) return res.redirect('/inscription/documents');
   res.render('public/inscription/step4', {
@@ -316,7 +363,7 @@ function handlePayment(req, res) {
 
 /* ---------------------------------------------------------------- Étape 5 */
 router.get('/inscription/recapitulatif', (req, res) => {
-  const state = loadViewState(req);
+  const state = req.demoPreview ? previewState() : loadViewState(req);
   if (!state.app) return res.redirect('/inscription');
   if (state.missing.length) return res.redirect('/inscription/documents');
   const level = one('SELECT * FROM levels WHERE id = ?', [state.app.level_id]);

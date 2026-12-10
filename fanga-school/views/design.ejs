@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maquettes — Fanga School</title>
+  <meta name="description" content="Planche de maquettes : écrans, jetons de design et composants de la plateforme Fanga School.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/design.css">
+  <style>:root{--primary:#0E5A46;--accent:#F2A13B}</style>
+  <link rel="icon" href="/img/favicon.svg">
+</head>
+<body class="board-body">
+
+<header class="board-top">
+  <div class="bt-brand"><span class="mark">F</span> Fanga School</div>
+  <div class="bt-file">Maquettes · v1 · inscriptions 2026-2027</div>
+  <nav aria-label="Sections de la planche">
+    <a href="#synthese">Synthèse</a>
+    <a href="#jetons">Couleurs &amp; type</a>
+    <a href="#public">Site public</a>
+    <a href="#inscription">Inscription</a>
+    <a href="#suivi">Suivi parent</a>
+    <a href="#admin">Administration</a>
+    <a href="#composants">Composants</a>
+  </nav>
+</header>
+
+<main class="board">
+
+  <!-- ============================================================ SYNTHÈSE -->
+  <section class="board-section" id="synthese">
+    <h2 data-n="0">Synthèse de la refonte</h2>
+    <p class="board-hint">
+      Cette planche présente les écrans réels de la plateforme dans des cadres (desktop 1440 px et
+      mobile 390 px), les jetons de design et la bibliothèque de composants. C'est la référence à
+      valider avant le portage en React : la structure, les libellés et les parcours sont figés ici.
+    </p>
+
+    <div class="board-summary">
+      <div>
+        <div class="kpi"><%= stats.pages %><small>écrans couverts</small></div>
+      </div>
+      <div>
+        <div class="kpi"><%= stats.filieres %><small>filières présentées</small></div>
+      </div>
+      <div>
+        <div class="kpi"><%= stats.statuts %><small>statuts de candidature</small></div>
+      </div>
+      <div>
+        <div class="kpi"><%= stats.docs %><small>documents exigés (pilotés en base)</small></div>
+      </div>
+      <div>
+        <div class="kpi"><%= fee %><small>frais de dossier (configurable)</small></div>
+      </div>
+      <div>
+        <div class="kpi">2<small>langues prévues (architecture i18n)</small></div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <span class="badge-note">⚠️ Les données affichées sont fictives (démonstration)</span>
+      <span class="badge-note">ℹ️ Logo, couleurs, coordonnées et numéros de paiement restent à saisir</span>
+    </div>
+  </section>
+
+  <!-- ============================================================ JETONS -->
+  <section class="board-section" id="jetons">
+    <h2 data-n="1">Jetons de design</h2>
+    <p class="board-hint">
+      Une seule palette, deux polices, trois rayons et trois ombres. Toutes les couleurs d'accent
+      sont pilotées par les variables CSS <code>--primary</code> et <code>--accent</code>, que
+      l'administration peut modifier sans toucher au code (elles sont enregistrées en base).
+    </p>
+
+    <div class="token-grid">
+      <div class="token"><div class="sw" style="background:#0E5A46"></div><div><div class="tk-name">Vert profond</div><div class="tk-val">#0E5A46 · --primary</div></div></div>
+      <div class="token"><div class="sw" style="background:#083D2F"></div><div><div class="tk-name">Vert nuit</div><div class="tk-val">#083D2F · --primary-dark</div></div></div>
+      <div class="token"><div class="sw" style="background:#E6F1ED"></div><div><div class="tk-name">Vert brume</div><div class="tk-val">#E6F1ED · --primary-light</div></div></div>
+      <div class="token"><div class="sw" style="background:#F2A13B"></div><div><div class="tk-name">Ocre</div><div class="tk-val">#F2A13B · --accent</div></div></div>
+      <div class="token"><div class="sw" style="background:#14231F"></div><div><div class="tk-name">Encre</div><div class="tk-val">#14231F · --ink</div></div></div>
+      <div class="token"><div class="sw" style="background:#6F8079"></div><div><div class="tk-name">Texte secondaire</div><div class="tk-val">#6F8079 · --muted</div></div></div>
+      <div class="token"><div class="sw" style="background:#FCFBF8;box-shadow:inset 0 0 0 1px #E1E8E4"></div><div><div class="tk-name">Papier</div><div class="tk-val">#FCFBF8 · --bg</div></div></div>
+      <div class="token"><div class="sw" style="background:#1E7B4F"></div><div><div class="tk-name">Succès</div><div class="tk-val">#1E7B4F</div></div></div>
+      <div class="token"><div class="sw" style="background:#8A5A00"></div><div><div class="tk-name">Attente</div><div class="tk-val">#8A5A00</div></div></div>
+      <div class="token"><div class="sw" style="background:#B3261E"></div><div><div class="tk-name">Erreur / rejet</div><div class="tk-val">#B3261E</div></div></div>
+    </div>
+
+    <div style="margin-top:22px">
+      <div class="type-row">
+        <div class="ty-meta">Sora 700 · 56/60<br>hero h1</div>
+        <div style="font:700 2.4rem/1.08 var(--font-display);color:#14231F">Ingénieurs en herbe, dès le primaire.</div>
+      </div>
+      <div class="type-row">
+        <div class="ty-meta">Sora 700 · 34<br>h2 section</div>
+        <div style="font:700 1.9rem/1.2 var(--font-display);color:#14231F">Une école qui met les mains dans la matière</div>
+      </div>
+      <div class="type-row">
+        <div class="ty-meta">Inter 400 · 18/1.7<br>chapeau</div>
+        <div style="font:400 1.05rem/1.7 var(--font);color:#4A5C56;max-width:62ch">Chaque semaine, nos élèves passent de la salle de classe à l’atelier : ils câblent un circuit, cousent, soudent et façonnent.</div>
+      </div>
+      <div class="type-row">
+        <div class="ty-meta">Inter 600 · 15<br>corps / libellés</div>
+        <div style="font:600 .95rem/1.6 var(--font);color:#14231F">Nom de l’élève · Référence · Statut du dossier</div>
+      </div>
+      <div class="type-row">
+        <div class="ty-meta">Inter 500 · 12.8<br>légende</div>
+        <div style="font:500 .8rem/1.6 var(--font);color:#6F8079">JPG, PNG ou PDF · 8 Mo maximum · obligatoire</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ PUBLIC -->
+  <section class="board-section" id="public">
+    <h2 data-n="2">Site public</h2>
+    <p class="board-hint">
+      Cinq écrans, tous alimentés par la base (textes, filières, photos, coordonnées). Le cadre
+      mobile montre la même page en 390 px : navigation repliée, actions pleine largeur.
+    </p>
+
+    <div class="frames">
+      <%- frame('Accueil', 'site · 1440', 1440, 1080, '/?embed=1', 'public', [
+        'Hero photographique + deux appels à l’action (Inscrire / Suivre)',
+        'Chiffres clés : 6 filières, 11 000 FCFA, 100 % en ligne',
+        'Vision / mission, avantages de l’ingénierie pratique',
+        'Les 6 filières en cartes, réalisations d’élèves, coordonnées'
+      ]) %>
+
+      <%- frame('Accueil — mobile', 'site · 390', 390, 844, '/?embed=1', 'public', [
+        'Menu ☰ replié, boutons d’action pleine largeur',
+        'Cartes filières sur une colonne'
+      ]) %>
+
+      <%- frame('Nos filières', 'site · 1440', 1440, 980, '/filieres?embed=1', 'public', [
+        'Liste éditable : image, description courte, ordre d’affichage',
+        'Chaque carte mène à la page filière'
+      ]) %>
+
+      <%- frame('Fiche filière', 'site · 1440', 1440, 980, '/filieres/electromecanique?embed=1', 'public', [
+        'Description complète, galerie d’atelier',
+        'Réalisations d’élèves (titre, description, date)'
+      ]) %>
+
+      <%- frame('Contact', 'site · 1440', 1440, 900, '/contact?embed=1', 'public', [
+        'Coordonnées saisies en administration (vides = message d’attente)',
+        'Carte, horaires, réseaux sociaux, formulaire avec anti-spam'
+      ]) %>
+
+      <%- frame('À propos', 'site · 1440', 1440, 900, '/a-propos?embed=1', 'public', [
+        'Histoire, vision, mission, approche pédagogique',
+        'Textes modifiables sans redéploiement'
+      ]) %>
+    </div>
+  </section>
+
+  <!-- ============================================================ INSCRIPTION -->
+  <section class="board-section" id="inscription">
+    <h2 data-n="3">Parcours d’inscription — 5 étapes</h2>
+    <p class="board-hint">
+      Un seul formulaire long, découpé. Barre de progression permanente, brouillon conservé,
+      validation immédiate à chaque étape. Aucune sélection de filière n’est demandée.
+    </p>
+
+    <div class="frames">
+      <%- frame('Étape 1 — Élève', 'form · 1440', 1440, 1000, '/inscription', 'public', [
+        'Identité, naissance, sexe, adresse, école précédente',
+        'Niveau souhaité : liste gérée par l’administration',
+        'Validation client + serveur, erreurs au niveau du champ'
+      ]) %>
+
+      <%- frame('Étape 2 — Parent / tuteur', 'form · 1440', 1440, 960, '/inscription/parent?demo=1', 'public', [
+        'Nom, lien de parenté, téléphone principal et secondaire, e-mail',
+        'Reprise possible : le brouillon est conservé'
+      ]) %>
+
+      <%- frame('Étape 3 — Documents', 'form · 1440', 1440, 1040, '/inscription/documents?demo=1', 'public', [
+        'Liste construite depuis les « documents exigés » (aucun code en dur)',
+        'Dépôt, aperçu, remplacement ; formats JPG/PNG/PDF, 8 Mo',
+        'Les documents obligatoires bloquent le passage à l’étape suivante'
+      ]) %>
+
+      <%- frame('Étape 4 — Paiement', 'form · 1440', 1440, 1020, '/inscription/paiement?demo=1', 'public', [
+        'Montant et numéros Orange/Moov issus des paramètres',
+        'Moyen choisi, référence de transaction, preuve téléversée',
+        'Le dépôt d’une preuve ne vaut pas confirmation'
+      ]) %>
+
+      <%- frame('Étape 5 — Récapitulatif', 'form · 1440', 1440, 1000, '/inscription/recapitulatif?demo=1', 'public', [
+        'Tout est relu avant envoi, chaque bloc modifiable',
+        'Case de certification + bouton unique anti double-envoi'
+      ]) %>
+
+      <%- frame('Étape 1 — mobile', 'form · 390', 390, 844, '/inscription', 'public', [
+        'Champs pleine largeur, clavier numérique pour les téléphones',
+        'Progression compacte en haut d’écran'
+      ]) %>
+    </div>
+  </section>
+
+  <!-- ============================================================ SUIVI -->
+  <section class="board-section" id="suivi">
+    <h2 data-n="4">Espace parent — suivi de candidature</h2>
+    <p class="board-hint">
+      Accès par référence + code secret remis une seule fois. Statut, historique, observations et
+      dépôt d’une nouvelle pièce ou preuve, sans recommencer le dossier.
+    </p>
+
+    <div class="frames">
+      <%- frame('Connexion au suivi', 'parent · 1440', 1440, 820, '/suivi', 'public', [
+        'Deux champs seulement : référence + code',
+        'Erreur générique : on n’indique jamais si la référence existe'
+      ]) %>
+
+      <%- frame('Dossier parent (exemple)', 'parent · 1440', 1440, 1060, '/suivi', 'public', [
+        'Statut, chronologie, motif de rejet, pièces demandées',
+        'Renvoi d’une preuve de paiement acceptée ici'
+      ]) %>
+    </div>
+  </section>
+
+  <!-- ============================================================ ADMIN -->
+  <section class="board-section" id="admin">
+    <h2 data-n="5">Administration</h2>
+    <p class="board-hint">
+      Ces cadres nécessitent une session administrateur : ouvrez le lien dans un nouvel onglet après
+      connexion. Chaque écran liste les actions réellement disponibles — aucun bouton décoratif.
+    </p>
+
+    <div class="frames">
+      <%- frame('Tableau de bord', 'admin · 1440', 1440, 1040, '/admin', 'admin', [
+        '10 indicateurs + répartitions + filtres par année',
+        'Raccourcis vers les files d’attente (paiements, dossiers)'
+      ]) %>
+
+      <%- frame('Candidatures', 'admin · 1440', 1440, 1040, '/admin/candidatures', 'admin', [
+        'Tableau : photo, nom, référence, date, parent, téléphone, statuts',
+        'Recherche et filtres cumulables'
+      ]) %>
+
+      <%- frame('Dossier de candidature', 'admin · 1440', 1440, 1120, '/admin/candidatures', 'admin', [
+        'Élève, parent, documents, preuve de paiement, historique',
+        'Décisions : accepter (avec classe), rejeter (motif obligatoire), demander une pièce'
+      ]) %>
+
+      <%- frame('Paiements à vérifier', 'admin · 1440', 1440, 980, '/admin/paiements', 'admin', [
+        'File d’attente triée par ancienneté',
+        'Confirmation ou rejet manuels, avec observation'
+      ]) %>
+
+      <%- frame('Élèves', 'admin · 1440', 1440, 1000, '/admin/eleves', 'admin', [
+        'Recherche, classe, année ; accès à la fiche individuelle'
+      ]) %>
+
+      <%- frame('Classes', 'admin · 1440', 1440, 980, '/admin/classes', 'admin', [
+        'Effectif / capacité, archivage, niveau',
+        'Un élève = une seule classe par année'
+      ]) %>
+
+      <%- frame('Impression &amp; export', 'admin · 1440', 1440, 1000, '/admin/exports', 'admin', [
+        'Aperçu paginé avec logo, année et date d’édition',
+        'PDF, CSV/Excel, listes par classe, fiches individuelles'
+      ]) %>
+
+      <%- frame('Filières &amp; réalisations', 'admin · 1440', 1440, 1000, '/admin/filieres', 'admin', [
+        'Création, ordre, publication ; galeries et réalisations'
+      ]) %>
+
+      <%- frame('Paramètres', 'admin · 1440', 1440, 1060, '/admin/parametres', 'admin', [
+        'Identité, logo, couleurs, coordonnées, frais et numéros de paiement',
+        'Ouverture des inscriptions, sécurité des sessions'
+      ]) %>
+
+      <%- frame('Administrateurs &amp; permissions', 'admin · 1440', 1440, 1060, '/admin/utilisateurs', 'admin', [
+        'Rôles, permissions individuelles, activation',
+        'Garde-fou : impossible de supprimer le dernier super administrateur'
+      ]) %>
+    </div>
+  </section>
+
+  <!-- ============================================================ COMPOSANTS -->
+  <section class="board-section" id="composants">
+    <h2 data-n="6">Bibliothèque de composants</h2>
+    <p class="board-hint">
+      Les briques réutilisables, telles qu’elles existeront en React (<code>&lt;Button /&gt;</code>,
+      <code>&lt;Field /&gt;</code>, <code>&lt;StatusBadge /&gt;</code>…). Chaque composant a ses
+      états : normal, focus, erreur, désactivé, chargement.
+    </p>
+
+    <div class="comp-grid">
+      <div class="comp">
+        <h3>Boutons</h3>
+        <div class="row">
+          <a class="btn btn-primary" href="#composants" onclick="return false">Inscrire mon enfant</a>
+          <a class="btn btn-accent" href="#composants" onclick="return false">Payer 11 000 FCFA</a>
+          <a class="btn btn-ghost" href="#composants" onclick="return false">Annuler</a>
+        </div>
+        <div class="row">
+          <a class="btn btn-primary btn-sm" href="#composants" onclick="return false">Petit</a>
+          <a class="btn btn-primary btn-lg" href="#composants" onclick="return false">Grand</a>
+          <span class="btn btn-primary" aria-disabled="true" style="opacity:.55;cursor:not-allowed">Désactivé</span>
+        </div>
+        <div class="code">variant: primary | accent | ghost | danger
+size:    sm | md | lg</div>
+      </div>
+
+      <div class="comp">
+        <h3>Statuts de dossier</h3>
+        <div class="row">
+          <span class="badge badge-ok">Acceptée</span>
+          <span class="badge badge-warn">En attente de paiement</span>
+          <span class="badge badge-ko">Rejetée</span>
+          <span class="badge badge-neutral">Brouillon</span>
+        </div>
+        <div class="row">
+          <span class="badge badge-info">Documents demandés</span>
+          <span class="badge badge-ok">Paiement confirmé</span>
+        </div>
+        <div class="code">8 statuts métier → 1 composant &lt;StatusBadge status /&gt;</div>
+      </div>
+
+      <div class="comp">
+        <h3>Champs de formulaire</h3>
+        <div class="field">
+          <label for="demo-1">Nom de l’enfant *</label>
+          <input id="demo-1" value="Traoré" readonly>
+        </div>
+        <div class="field">
+          <label for="demo-2">Date de naissance *</label>
+          <input id="demo-2" type="date" value="2016-04-12" readonly>
+        </div>
+        <div class="field">
+          <label for="demo-3">Téléphone *</label>
+          <input id="demo-3" value="+223 76" aria-invalid="true" readonly>
+          <small style="color:#B3261E">Numéro incomplet : indiquez 8 chiffres.</small>
+        </div>
+        <div class="code">&lt;Field label required error hint&gt; + contrôle immédiat</div>
+      </div>
+
+      <div class="comp">
+        <h3>Messages</h3>
+        <div class="alert alert-ok" role="status">Candidature enregistrée sous la référence FS-2026-00001.</div>
+        <div class="alert alert-err" role="alert">Le motif de rejet est obligatoire (10 caractères minimum).</div>
+        <div class="code">role="status" / role="alert" — annoncés par les lecteurs d’écran</div>
+      </div>
+
+      <div class="comp">
+        <h3>Progression d’inscription</h3>
+        <ol class="stepper" style="margin:0">
+          <li class="stepper-item is-done"><span class="stepper-dot">✓</span><span>Élève</span></li>
+          <li class="stepper-item is-done"><span class="stepper-dot">✓</span><span>Parent</span></li>
+          <li class="stepper-item is-current"><span class="stepper-dot">3</span><span>Documents</span></li>
+          <li class="stepper-item"><span class="stepper-dot">4</span><span>Paiement</span></li>
+          <li class="stepper-item"><span class="stepper-dot">5</span><span>Récapitulatif</span></li>
+        </ol>
+        <div class="code">aria-current="step" · les étapes franchies restent cliquables</div>
+      </div>
+
+      <div class="comp">
+        <h3>Carte de filière</h3>
+        <article class="filiere-card" style="margin:0">
+          <div class="filiere-media"><img src="/uploads/demo/electromecanique.jpg" alt="Atelier d’électromécanique" loading="lazy"></div>
+          <div class="filiere-body">
+            <h3 style="margin:.2rem 0 .4rem">Électromécanique</h3>
+            <p class="muted" style="margin:0 0 .7rem">Circuits, moteurs, installations : comprendre l’énergie qui fait fonctionner le monde.</p>
+            <a class="link" href="/filieres/electromecanique">Découvrir la filière →</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="comp">
+        <h3>Zone de dépôt de document</h3>
+        <div class="dropzone" style="margin:0">
+          <span class="dz-ic" aria-hidden="true">⬆</span>
+          <span class="dz-text"><strong>Photo d’identité récente</strong><br><small class="muted">JPG, PNG ou PDF · 8 Mo max · obligatoire</small></span>
+        </div>
+        <div class="code">glisser-déposer + appareil photo mobile · aperçu avant envoi</div>
+      </div>
+
+      <div class="comp">
+        <h3>Indicateur (tableau de bord)</h3>
+        <div class="kpi-card" style="margin:0">
+          <span class="kpi-label">Paiements à vérifier</span>
+          <strong class="kpi-value">3</strong>
+          <small class="muted">preuves en attente de contrôle</small>
+        </div>
+        <div class="code">&lt;KpiCard label value hint /&gt;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ SUITE -->
+  <section class="board-section">
+    <h2 data-n="7">Après validation</h2>
+    <p class="board-hint">
+      Une fois cette planche validée (structure, libellés, ordre des champs, priorité des actions),
+      le portage React reprend ces composants un à un en gardant l’API et la base existantes.
+    </p>
+    <div class="frames">
+      <div class="frame" style="flex:1 1 520px">
+        <div class="frame-head"><span class="fname">Portage React — périmètre</span></div>
+        <div class="frame-notes">
+          <ul>
+            <li><strong>Inchangé :</strong> schéma de base, règles métier, sécurité, stockage privé, notifications.</li>
+            <li><strong>Réécrit :</strong> couche présentation (Next.js App Router ou Vite + React Router), formulaires typés, composants de cette planche.</li>
+            <li><strong>API :</strong> les routes existantes deviennent une API JSON consommée par React (mêmes contrôles d’accès).</li>
+            <li><strong>Tests :</strong> les 108 vérifications de bout en bout servent de filet de sécurité pendant la migration.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="frame" style="flex:1 1 380px">
+        <div class="frame-head"><span class="fname">Trois décisions à confirmer</span></div>
+        <div class="frame-notes">
+          <ul>
+            <li><strong>Logo :</strong> un monogramme « F » provisoire est utilisé en attendant votre fichier.</li>
+            <li><strong>Couleurs :</strong> vert profond + ocre, modifiables en administration.</li>
+            <li><strong>Ordre du parcours :</strong> documents avant paiement (ou l’inverse).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer style="padding:0 22px 40px;text-align:center;color:#7A877F;font-size:.78rem">
+  Planche de maquettes — Fanga School · <a href="/" style="color:#0E5A46">voir le site en vrai</a>
+</footer>
+</body>
+</html>

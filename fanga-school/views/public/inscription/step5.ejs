@@ -67,8 +67,11 @@
       <p class="muted small">Après soumission, un numéro de candidature unique et un code secret de suivi vous seront communiqués. Conservez-les précieusement.</p>
       <div class="form-actions">
         <a href="/inscription/paiement" class="btn btn-ghost">← Retour</a>
-        <button class="btn btn-primary btn-lg" type="submit">Soumettre ma candidature</button>
+        <button class="btn btn-primary btn-lg<% if (typeof state !== 'undefined' && state.preview) { %>" type="button" disabled title="Aperçu de démonstration"<% } else { %>" type="submit"<% } %>>Soumettre ma candidature</button>
       </div>
+      <% if (typeof state !== 'undefined' && state.preview) { %>
+        <p class="muted small" style="margin-top:10px">Aperçu de démonstration : la soumission est désactivée. Le parcours réel produit un numéro de candidature et un code de suivi.</p>
+      <% } %>
     </form>
   </div>
 </main>

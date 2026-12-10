@@ -206,6 +206,17 @@ Recommandations d'implémentation : ajouter les nouveaux modules en routeurs sé
 
 ---
 
+## 9 bis. Planche de maquettes (`/design`)
+
+La route `/design` affiche les écrans réels dans des cadres (desktop 1440 px, mobile 390 px),
+les jetons de design et les composants. Elle sert de référence avant le portage React.
+
+- Aucune logique métier : `src/routes/design.js` ne fait que composer des cadres.
+- Les étapes 2 à 5 du formulaire s'affichent avec un dossier fictif grâce à `?demo=1`
+  (`previewState()` dans `src/routes/apply.js`) : arrêté par `DEMO_PREVIEW=0` en production.
+- Les écrans d'administration y figurent verrouillés (ouverture dans un onglet après connexion).
+- Page en `noindex` ; supprimer `app.use('/design', …)` dans `src/server.js` pour la retirer.
+
 ## 10. Qualité et tests
 
 `tests/e2e.js` (108 vérifications) exécute les parcours réels contre le serveur :

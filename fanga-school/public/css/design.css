@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Fanga School — planche de maquettes (design board)
+   Sert à montrer les écrans dans des cadres type Figma, avec les jetons de
+   design et la bibliothèque de composants réellement utilisés par le site.
+   ========================================================================== */
+
+.board-body {
+  background: #EDF0EE;
+  background-image: radial-gradient(#D5DCD8 1px, transparent 1px);
+  background-size: 22px 22px;
+  margin: 0;
+  font-family: var(--font-body, system-ui, sans-serif);
+}
+
+/* ---------- Barre supérieure ---------- */
+.board-top {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 12px 22px;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #D9E0DC;
+}
+.board-top .bt-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #0E5A46; }
+.board-top .bt-brand span.mark {
+  width: 30px; height: 30px; border-radius: 9px; background: #0E5A46; color: #F2A13B;
+  display: grid; place-items: center; font-family: Georgia, serif; font-weight: 700;
+}
+.board-top .bt-file { font-size: .78rem; color: #6B7A74; }
+.board-top nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.board-top nav a {
+  font-size: .78rem; text-decoration: none; color: #33413C; padding: 6px 11px;
+  border-radius: 999px; border: 1px solid #D9E0DC; background: #fff;
+}
+.board-top nav a:hover { border-color: #0E5A46; color: #0E5A46; }
+
+/* ---------- Structure ---------- */
+.board { max-width: 1560px; margin: 0 auto; padding: 34px 22px 120px; }
+.board-section { margin-bottom: 62px; scroll-margin-top: 84px; }
+.board-section > h2 {
+  font: 700 1.05rem/1.3 var(--font-display, Georgia, serif);
+  color: #10322A; margin: 0 0 4px; letter-spacing: -.01em;
+  display: flex; align-items: center; gap: 10px;
+}
+.board-section > h2::before {
+  content: attr(data-n);
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px;
+  background: #0E5A46; color: #fff; font: 600 .72rem/1 system-ui, sans-serif;
+}
+.board-section > .board-hint { color: #64736D; font-size: .84rem; margin: 0 0 20px 36px; max-width: 78ch; }
+
+/* ---------- Grille de cadres ---------- */
+.frames { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; }
+
+.frame { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(16, 50, 42, .06), 0 12px 30px -18px rgba(16, 50, 42, .35); }
+.frame-head {
+  display: flex; align-items: baseline; gap: 10px; padding: 11px 14px 9px;
+  border-bottom: 1px solid #E7ECE9;
+}
+.frame-head .fname { font-weight: 700; font-size: .84rem; color: #10322A; }
+.frame-head .fdim { font-size: .71rem; color: #8B9891; font-variant-numeric: tabular-nums; }
+.frame-head .ftag {
+  margin-left: auto; font-size: .66rem; letter-spacing: .06em; text-transform: uppercase;
+  color: #0E5A46; background: #E7F1EC; border-radius: 999px; padding: 3px 8px;
+}
+.frame-view { position: relative; overflow: hidden; border-radius: 0 0 14px 14px; background: #F7F9F8; }
+.frame-view iframe { border: 0; transform-origin: top left; display: block; background: #fff; }
+.frame-view .frame-link {
+  position: absolute; right: 10px; bottom: 10px; z-index: 4;
+  font-size: .7rem; text-decoration: none; color: #10322A;
+  background: rgba(255, 255, 255, .94); border: 1px solid #D9E0DC;
+  padding: 5px 9px; border-radius: 8px;
+}
+.frame-view .frame-link:hover { border-color: #0E5A46; color: #0E5A46; }
+
+/* Cadre « en attente de connexion » */
+.frame-locked {
+  display: grid; place-items: center; text-align: center; gap: 8px; padding: 28px 26px;
+  color: #55635D; font-size: .82rem; line-height: 1.65;
+  background: repeating-linear-gradient(45deg, #F6F8F7, #F6F8F7 9px, #F1F4F2 9px, #F1F4F2 18px);
+}
+.frame-locked strong { color: #10322A; font-size: .92rem; }
+.frame-locked code { background: #fff; border: 1px solid #D9E0DC; border-radius: 6px; padding: 1px 6px; font-size: .78rem; }
+
+/* ---------- Annotations ---------- */
+.frame-notes { padding: 12px 14px 14px; border-top: 1px solid #E7ECE9; font-size: .79rem; color: #4C5B55; }
+.frame-notes ul { margin: 0; padding-left: 16px; line-height: 1.75; }
+.frame-notes li strong { color: #10322A; }
+
+/* ---------- Jetons de design ---------- */
+.token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
+.token {
+  background: #fff; border-radius: 12px; padding: 12px; border: 1px solid #E7ECE9;
+  display: flex; gap: 12px; align-items: center;
+}
+.token .sw { width: 46px; height: 46px; border-radius: 10px; flex: 0 0 auto; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
+.token .tk-name { font-weight: 700; font-size: .8rem; color: #10322A; }
+.token .tk-val { font-size: .74rem; color: #7A877F; font-variant-numeric: tabular-nums; }
+
+/* ---------- Typographie ---------- */
+.type-row { background: #fff; border: 1px solid #E7ECE9; border-radius: 12px; padding: 16px 18px; margin-bottom: 10px; display: flex; gap: 24px; align-items: baseline; }
+.type-row .ty-meta { font-size: .7rem; color: #8B9891; min-width: 148px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Bibliothèque de composants ---------- */
+.comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+.comp {
+  background: #fff; border: 1px solid #E7ECE9; border-radius: 12px; padding: 18px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.comp h3 { margin: 0; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #7A877F; font-weight: 700; }
+.comp .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.comp .code {
+  font: .72rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: #F5F7F6; border-radius: 8px; padding: 8px 10px; color: #3C4B45;
+  overflow-x: auto; white-space: pre;
+}
+
+/* ---------- Légende / sommaire ---------- */
+.board-summary {
+  background: #fff; border: 1px solid #E7ECE9; border-radius: 14px; padding: 20px 22px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px 28px;
+}
+.board-summary h3 { margin: 0 0 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #7A877F; }
+.board-summary ul { margin: 0; padding-left: 16px; font-size: .82rem; color: #43524C; line-height: 1.8; }
+.board-summary .kpi { font: 700 1.5rem/1 var(--font-display, Georgia, serif); color: #0E5A46; }
+.board-summary .kpi small { display: block; font: 400 .74rem/1.5 system-ui, sans-serif; color: #7A877F; margin-top: 4px; }
+
+.badge-note {
+  display: inline-flex; align-items: center; gap: 7px; font-size: .74rem;
+  background: #FFF4E4; color: #7A4A0B; border: 1px solid #F3D7A8; border-radius: 999px; padding: 5px 11px;
+}
+
+@media (max-width: 720px) {
+  .board { padding: 22px 12px 80px; }
+  .frame { width: 100% !important; }
+  .frame-view iframe { width: 100% !important; transform: none !important; height: 620px !important; }
+}
+
+/* ---------- Compléments pour les composants hors contexte admin ---------- */
+.board-body .kpi-card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 4px;
+}
+.board-body .kpi-value { font: 700 1.9rem/1 var(--font-display); color: var(--primary); }
+.board-body .badge-info { background: var(--primary-light); color: var(--primary-dark); }
+.board-body .dropzone {
+  border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 24px 20px;
+  display: flex; align-items: center; gap: 14px; background: #fff;
+}
+.board-body .dropzone .dz-ic {
+  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--primary-light); color: var(--primary); font-size: 1.1rem;
+}
+.board-body .alert { border-radius: var(--radius-sm); }
