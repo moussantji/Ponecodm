@@ -15,6 +15,11 @@ const { one } = require('../lib/db');
 const settings = require('../lib/settings');
 const { esc, fmtMoney } = require('../lib/helpers');
 const figma = require('../lib/figma');
+const sketch = require('../lib/sketch');
+const fs = require('fs');
+const path = require('path');
+
+const SKETCH_FILE = path.join(__dirname, '..', '..', 'docs', 'maquettes', 'fanga-school-maquettes.sketch');
 
 const router = express.Router();
 
@@ -101,6 +106,18 @@ router.get('/maquettes/:id.svg', (req, res) => {
   res.type('image/svg+xml')
     .set('Content-Disposition', `inline; filename="${req.params.id}.svg"`)
     .send(svg);
+});
+
+/** Fichier Sketch (.sketch) — s'importe dans Figma avec des calques éditables. */
+router.get('/maquettes.sketch', async (req, res, next) => {
+  try {
+    if (!fs.existsSync(SKETCH_FILE)) await sketch.build(SKETCH_FILE);
+    res.type('application/x-sketch')
+      .set('Content-Disposition', 'attachment; filename="fanga-school-maquettes.sketch"')
+      .send(fs.readFileSync(SKETCH_FILE));
+  } catch (err) {
+    next(err);
+  }
 });
 
 module.exports = router;

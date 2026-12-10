@@ -229,9 +229,24 @@ en SVG à taille réelle.
 
 Copies versionnées dans `docs/maquettes/` (`fanga-school-maquettes.svg` + `NN-nom.svg`).
 
-Import : dans Figma, **File → Place image** ou glisser-déposer le fichier. Chaque écran arrive
-comme groupe nommé et le texte reste éditable. Aucun fichier `.fig` n'est produit (pas d'accès
-à l'API Figma) : l'import SVG est la voie prévue.
+### Fichier Sketch éditable (voie recommandée)
+
+`src/lib/sketch.js` + `src/lib/sketch-writer.js` génèrent **`docs/maquettes/fanga-school-maquettes.sketch`**,
+servi sur `/design/maquettes.sketch`. Un `.sketch` est une archive zip de JSON
+(`document.json`, `meta.json`, `user.json`, `pages/<id>.json`, `previews/preview.png`) que Figma
+importe par **File → Import** :
+
+- chaque écran devient une **frame** nommée (artboard) à sa taille réelle ;
+- chaque texte est un **calque texte** (Sora / Inter, taille, couleur, alignement) ;
+- chaque forme est un **rectangle** (rayon conservé) ou une **ellipse** ;
+- les coordonnées SVG sont réutilisées telles quelles (même repère, y vers le bas).
+
+L'écriture se fait sans dépendance lourde : `JSZip` (déjà présent via `sketch-constructor`) et du
+JSON strictement UTF-8 — `sketch-constructor` seul écrivait les pages en latin-1, ce qui cassait
+l'import Figma.
+
+`/design/maquettes.svg` reste disponible comme repli (une frame nommée par écran, texte réel).
+Aucun fichier `.fig` n'est produit : il n'y a pas d'accès à l'API Figma dans cet environnement.
 
 ## 10. Qualité et tests
 

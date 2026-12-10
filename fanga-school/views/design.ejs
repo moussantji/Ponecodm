@@ -282,18 +282,28 @@
 
   <!-- ============================================================ FIGMA -->
   <section class="board-section" id="figma">
-    <h2 data-n="6">Maquettes pour Figma (import .svg)</h2>
+    <h2 data-n="6">Maquettes éditables pour Figma</h2>
     <p class="board-hint">
-      Il n'y a pas d'accès à l'API Figma ici : aucun fichier <code>.fig</code> ne peut être produit.
-      La planche est donc générée en <strong>SVG vectoriel</strong>, à taille réelle, avec une frame
-      nommée par écran et du texte réel — c'est le format qui s'importe dans Figma
-      (<strong>File → Place image</strong>, ou glisser-déposer le fichier sur le canevas).
+      Deux livrables, générés depuis le même code : un fichier <strong>Sketch (.sketch)</strong> — frames,
+      formes et <strong>calques de texte réels</strong>, importable directement dans Figma et éditable —
+      et une planche <strong>SVG</strong> de secours. Les deux sont à taille réelle
+      (desktop 1440 px, mobile 390 px).
     </p>
 
-    <div class="figma-bar">
-      <a class="btn btn-primary" href="/design/maquettes.svg" download="fanga-school-maquettes.svg">Télécharger la planche complète (.svg)</a>
-      <a class="btn btn-ghost" href="/design/maquettes.svg" target="_blank" rel="noopener">Ouvrir dans un onglet</a>
-      <code>11 frames · 1440 px / 390 px</code>
+    <div class="ds-file">
+      <div>
+        <span class="ds-tag">Fichier éditable</span>
+        <h3>fanga-school-maquettes.sketch</h3>
+        <p>
+          11 frames, 1 400 calques, <strong>tous les textes sont de vrais calques texte</strong> (Sora / Inter)
+          et chaque forme est un rectangle ou une ellipse modifiable. C'est le fichier à importer dans Figma :
+          <em>File → Import</em>.
+        </p>
+      </div>
+      <div class="ds-actions">
+        <a class="btn btn-primary" href="/design/maquettes.sketch" download="fanga-school-maquettes.sketch">Télécharger le .sketch</a>
+        <a class="btn btn-ghost" href="/design/maquettes.svg" download="fanga-school-maquettes.svg">Version SVG (repli)</a>
+      </div>
     </div>
 
     <div class="sheet">
@@ -312,14 +322,17 @@
 
     <div class="frames" style="margin-top:26px">
       <div class="frame" style="flex:1 1 480px">
-        <div class="frame-head"><span class="fname">Import dans Figma — 30 secondes</span></div>
+        <div class="frame-head"><span class="fname">Import dans Figma</span></div>
         <div class="frame-notes">
           <ul>
-            <li>Télécharger la planche complète ci-dessus.</li>
-            <li>Dans Figma : <strong>File → Place image</strong>, ou glisser-déposer le fichier.</li>
-            <li>Chaque écran arrive comme groupe nommé (« Accueil — desktop », « Admin — dossier de candidature »…).</li>
-            <li>Les textes restent du texte : vous pouvez changer un libellé, une couleur, une taille.</li>
-            <li>Pour un écran seul : bouton de chaque carte ci-dessus, ou <code>/design/maquettes/&lt;id&gt;.svg</code>.</li>
+            <li><strong>Recommandé — le .sketch :</strong> dans Figma, <em>File → Import</em>, choisir le fichier téléchargé.
+              Chaque écran devient une <strong>frame</strong>, avec des <strong>calques texte et forme éditables</strong>.</li>
+            <li><strong>Repli — le .svg :</strong> <em>File → Place image</em>. Les écrans arrivent en groupes nommés,
+              le texte reste du texte mais les formes sont moins souples.</li>
+            <li>Les polices Sora et Inter sont celles du site : installez-les ou activez-les dans Figma
+              (Google Fonts) pour un rendu exact.</li>
+            <li>Aucun fichier <code>.fig</code> n'est produit ici : il n'y a pas d'accès à l'API Figma.
+              Le .sketch est le format éditable standard le plus proche.</li>
           </ul>
         </div>
       </div>

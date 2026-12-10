@@ -54,9 +54,12 @@ Les écrans sont générés en SVG vectoriel, à taille réelle, une frame nomm�
 - `/design/maquettes.svg` — planche complète (11 écrans) ;
 - `/design/maquettes/<id>.svg` — un écran isolé.
 
-Copies versionnées dans `docs/maquettes/`. Import dans Figma : **File → Place image**, ou
-glisser-déposer le `.svg` sur le canevas ; les textes restent éditables. Aucun fichier `.fig`
-n'est produit (pas d'API Figma dans ce projet).
+Le livrable principal est un **fichier Sketch éditable** : `docs/maquettes/fanga-school-maquettes.sketch`
+(ou `/design/maquettes.sketch`). Import dans Figma : **File → Import** → chaque écran devient une
+frame, avec des calques de texte et de forme modifiables.
+
+La planche SVG (`/design/maquettes.svg`) reste disponible comme repli. Aucun fichier `.fig` n'est
+produit : il n'y a pas d'accès à l'API Figma dans ce projet.
 
 ### Tests automatisés
 
