@@ -2,141 +2,186 @@
 <%- include('../partials/header') %>
 
 <main id="contenu">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-media">
-      <img src="/uploads/demo/hero.jpg" alt="Élèves de Fanga School présentant leurs réalisations" fetchpriority="high">
-    </div>
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <span class="eyebrow">Inscriptions ouvertes</span>
-        <h1><%- esc(content('hero_title')) %></h1>
-        <p class="lead"><%- esc(content('hero_subtitle')) %></p>
-        <div class="hero-actions">
-          <a href="/inscription" class="btn btn-primary btn-lg">Inscrire mon enfant</a>
-          <a href="/suivi" class="btn btn-ghost btn-lg">Suivre ma candidature</a>
-        </div>
-        <ul class="hero-facts">
-          <li><strong>6 filières</strong><span>techniques &amp; artisanales</span></li>
-          <li><strong><%= fmtMoney(school.feeAmount) %></strong><span>frais de traitement du dossier</span></li>
-          <li><strong>100 % en ligne</strong><span>dossier, documents, paiement</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
-  <!-- INTRO / VISION -->
-  <section class="section">
-    <div class="container split">
-      <div data-reveal class="split-media ">
-        <img src="/uploads/demo/about.jpg" alt="Une élève montre sa lampe fabriquée en atelier" loading="lazy">
-        <div class="media-badge">
-          <strong>Dès le primaire</strong>
-          <span>Des mains qui apprennent</span>
-        </div>
-      </div>
-      <div data-reveal class="split-copy ">
-        <span class="eyebrow">Notre école</span>
-        <h2><%- esc(content('home_intro_title')) %></h2>
-        <p><%- esc(content('home_intro')) %></p>
-        <div class="cards-3 cards-3--tight">
-          <div class="mini-card">
-            <h3>Vision</h3>
-            <p><%- esc(content('about_vision')) %></p>
-          </div>
-          <div class="mini-card">
-            <h3>Mission</h3>
-            <p><%- esc(content('about_mission')) %></p>
+  <!-- ============================================================ HERO -->
+  <section class="p-hero">
+    <div class="p-container">
+      <div class="p-hero-grid">
+        <div class="p-hero-copy">
+          <span class="p-eyebrow p-eyebrow--clay">Inscriptions 2026 — 2027 ouvertes</span>
+          <h1><%- esc(content('hero_title')).replace('dès le primaire', '<em>dès le primaire</em>') %></h1>
+          <p class="lead"><%- esc(content('hero_subtitle')) %></p>
+          <div class="p-hero-actions">
+            <a href="/inscription" class="btn btn-primary btn-lg">Inscrire mon enfant</a>
+            <a href="/suivi" class="btn btn-ghost btn-lg">Suivre ma candidature</a>
           </div>
         </div>
-        <a href="/a-propos" class="link-arrow">Découvrir notre approche pédagogique →</a>
+
+        <div class="p-hero-visual">
+          <div class="p-seal" aria-hidden="true">
+            Fanga<br>School
+            <span>Depuis 2020</span>
+            Bamako
+          </div>
+          <figure class="p-hero-frame">
+            <img src="/uploads/demo/hero.jpg" alt="Élèves de Fanga School présentant leurs réalisations en atelier" fetchpriority="high" width="800" height="1000">
+          </figure>
+          <figure class="p-hero-inset">
+            <img src="/uploads/demo/electromecanique.jpg" alt="Élève câblant un circuit électrique" loading="lazy" width="420" height="420">
+          </figure>
+        </div>
+      </div>
+
+      <div class="p-facts">
+        <div>
+          <strong><%= filieres.length %> ateliers</strong>
+          <span>Électromécanique, textile, métal, bois, agro, poterie</span>
+        </div>
+        <div>
+          <strong><%= fmtMoney(school.feeAmount) %></strong>
+          <span>Frais de traitement du dossier, payables par mobile money</span>
+        </div>
+        <div>
+          <strong>100 % en ligne</strong>
+          <span>Dossier, pièces justificatives et preuve de paiement</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- POURQUOI -->
-  <section class="section section--alt" id="pourquoi">
-    <div class="container">
-      <div class="section-head center">
-        <span class="eyebrow">Notre conviction</span>
-        <h2><%- esc(content('home_why_title')) %></h2>
+  <!-- ============================================================ MARQUEE -->
+  <div class="p-marquee" aria-hidden="true">
+    <div class="p-marquee-track">
+      <% var words = ['Apprendre par la main', 'Mesurer', 'Câbler', 'Coudre', 'Souder', 'Modeler', 'Planter', 'Recommencer', 'Réussir']; %>
+      <% for (var k = 0; k < 2; k++) { words.forEach(function (w) { %><span><%- esc(w) %></span><% }); } %>
+    </div>
+  </div>
+
+  <!-- ============================================================ INTRO -->
+  <section class="p-section">
+    <div class="p-container">
+      <div class="p-editorial">
+        <figure class="p-figure" data-reveal>
+          <img src="/uploads/demo/about.jpg" alt="Une élève montre la lampe qu'elle a fabriquée en atelier" loading="lazy" width="760" height="912">
+          <figcaption>
+            <strong>Atelier d'électromécanique</strong>
+            <span>CE2 · séance du mardi</span>
+          </figcaption>
+        </figure>
+        <div data-reveal>
+          <span class="p-eyebrow">Notre école</span>
+          <h2 style="margin:16px 0 22px"><%- esc(content('home_intro_title')) %></h2>
+          <p class="p-lead-para"><%- esc(content('home_intro')) %></p>
+
+          <div class="p-rows">
+            <div class="p-row">
+              <span class="n">01</span>
+              <div><h3>Vision</h3><p><%- esc(content('about_vision')) %></p></div>
+            </div>
+            <div class="p-row">
+              <span class="n">02</span>
+              <div><h3>Mission</h3><p><%- esc(content('about_mission')) %></p></div>
+            </div>
+            <div class="p-row">
+              <span class="n">03</span>
+              <div><h3>Approche</h3><p><%- esc(content('about_approach')) %></p></div>
+            </div>
+          </div>
+
+          <p style="margin-top:26px"><a href="/a-propos" class="p-link">Lire notre histoire <span aria-hidden="true">→</span></a></p>
+        </div>
       </div>
-      <div class="feature-grid">
-        <article data-reveal class="feature ">
-          <div class="feature-icon" aria-hidden="true">✋</div>
-          <h3>Apprendre par le geste</h3>
-          <p>Le savoir s'ancre quand il sert à fabriquer. Chaque notion trouve une application concrète en atelier.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ POURQUOI (encre) -->
+  <section class="p-section p-section--ink" id="pourquoi">
+    <div class="p-container">
+      <div class="p-head">
+        <div>
+          <span class="p-eyebrow" style="color:var(--gold)">Notre conviction</span>
+          <h2 style="margin-top:16px"><%- esc(content('home_why_title')) %></h2>
+        </div>
+        <p>Quatre principes guident chaque séance d'atelier, du CP au CM2.</p>
+      </div>
+
+      <div class="p-cards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        <article class="p-card" style="background:var(--ink-2);border-color:rgba(244,241,234,.12)">
+          <span class="n" style="color:var(--gold)">01 — Le geste</span>
+          <h3 style="color:var(--paper)">Apprendre par la main</h3>
+          <p style="color:rgba(244,241,234,.62)">Le savoir s'ancre quand il sert à fabriquer. Chaque notion trouve une application concrète en atelier.</p>
         </article>
-        <article data-reveal class="feature ">
-          <div class="feature-icon" aria-hidden="true">🧠</div>
-          <h3>Confiance et autonomie</h3>
-          <p>Mesurer, couper, assembler, recommencer : l'enfant apprend à décider et à assumer un résultat.</p>
+        <article class="p-card" style="background:var(--ink-2);border-color:rgba(244,241,234,.12)">
+          <span class="n" style="color:var(--gold)">02 — La confiance</span>
+          <h3 style="color:var(--paper)">Décider et assumer</h3>
+          <p style="color:rgba(244,241,234,.62)">Mesurer, couper, assembler, recommencer : l'enfant apprend à décider et à porter un résultat jusqu'au bout.</p>
         </article>
-        <article data-reveal class="feature ">
-          <div class="feature-icon" aria-hidden="true">💡</div>
-          <h3>Curiosité technique</h3>
-          <p>Électricité, matériaux, mécanique, vivant : une culture technique qui prépare tous les parcours.</p>
+        <article class="p-card" style="background:var(--ink-2);border-color:rgba(244,241,234,.12)">
+          <span class="n" style="color:var(--gold)">03 — La curiosité</span>
+          <h3 style="color:var(--paper)">Une culture technique</h3>
+          <p style="color:rgba(244,241,234,.62)">Électricité, matériaux, mécanique, vivant : de quoi comprendre le monde qui se construit.</p>
         </article>
-        <article data-reveal class="feature ">
-          <div class="feature-icon" aria-hidden="true">🌍</div>
-          <h3>Fierté et utilité</h3>
-          <p>Les réalisations des élèves sont présentées aux familles : un enfant qui a fabriqué croit en lui.</p>
+        <article class="p-card" style="background:var(--ink-2);border-color:rgba(244,241,234,.12)">
+          <span class="n" style="color:var(--gold)">04 — La fierté</span>
+          <h3 style="color:var(--paper)">Utile à sa communauté</h3>
+          <p style="color:rgba(244,241,234,.62)">Les réalisations sont présentées aux familles : un enfant qui a fabriqué croit en lui.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- FILIÈRES -->
-  <section class="section" id="filieres">
-    <div class="container">
-      <div class="section-head center">
-        <span class="eyebrow">Six ateliers</span>
-        <h2>Les filières enseignées</h2>
-        <p>Elles sont présentées à titre informatif : les parents ne choisissent pas la filière lors de l'inscription. La répartition est faite par l'équipe pédagogique au fil de l'année.</p>
+  <!-- ============================================================ FILIÈRES -->
+  <section class="p-section" id="filieres">
+    <div class="p-container">
+      <div class="p-head">
+        <div>
+          <span class="p-eyebrow p-eyebrow--clay">Six ateliers</span>
+          <h2 style="margin-top:16px">Les filières enseignées</h2>
+        </div>
+        <p>Présentées à titre informatif : les parents ne choisissent pas la filière à l'inscription. La répartition est faite par l'équipe pédagogique.</p>
       </div>
-      <div class="filiere-grid">
-        <% filieres.forEach(function (f) { %>
-          <article data-reveal class="filiere-card ">
-            <a href="/filieres/<%= f.slug %>" class="filiere-card-link">
-              <div class="filiere-media">
-                <% if (f.cover_image) { %>
-                  <img src="<%- esc(f.cover_image) %>" alt="<%- esc(f.name) %>" loading="lazy">
-                <% } else { %>
-                  <div class="media-placeholder"><%- esc(f.name.charAt(0)) %></div>
-                <% } %>
-              </div>
-              <div class="filiere-body">
-                <h3><%- esc(f.name) %></h3>
-                <p><%- esc(f.short_desc) %></p>
-                <span class="link-arrow">Voir l'atelier →</span>
-              </div>
-            </a>
-          </article>
+
+      <div class="p-filieres">
+        <% filieres.forEach(function (f, i) { %>
+          <a href="/filieres/<%- esc(f.slug) %>" class="p-filiere" data-reveal>
+            <% if (f.cover_image) { %>
+              <img src="<%- esc(f.cover_image) %>" alt="<%- esc(f.name) %> — atelier" loading="lazy" width="600" height="800">
+            <% } %>
+            <div class="p-filiere-body">
+              <span class="idx"><%= String(i + 1).padStart(2, '0') %> / <%= String(filieres.length).padStart(2, '0') %></span>
+              <h3><%- esc(f.name) %></h3>
+              <p><%- esc(f.short_desc) %></p>
+              <span class="p-filiere-more">Découvrir <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
         <% }) %>
       </div>
     </div>
   </section>
 
-  <!-- RÉALISATIONS -->
+  <!-- ============================================================ RÉALISATIONS -->
   <% if (achievements.length) { %>
-  <section class="section section--alt" id="realisations">
-    <div class="container">
-      <div class="section-head center">
-        <span class="eyebrow">Fierté</span>
-        <h2>Réalisations des élèves</h2>
+  <section class="p-section p-section--paper2" id="realisations">
+    <div class="p-container">
+      <div class="p-head">
+        <div>
+          <span class="p-eyebrow">Réalisations</span>
+          <h2 style="margin-top:16px">Ce que nos élèves ont fabriqué</h2>
+        </div>
+        <p>Chaque atelier se conclut par un objet réel, présenté aux familles.</p>
       </div>
-      <div class="achievement-grid">
+
+      <div class="p-ach-grid">
         <% achievements.forEach(function (a) { %>
-          <figure data-reveal class="achievement ">
-            <a href="<%- esc(a.filiere_slug ? '/filieres/' + a.filiere_slug : '/filieres') %>">
-              <img src="<%- esc(a.image_path) %>" alt="<%- esc(a.title || 'Réalisation d’élève') %>" loading="lazy">
+          <figure class="p-ach" data-reveal>
+            <a href="<%- esc(a.filiere_slug ? '/filieres/' + a.filiere_slug : '/filieres') %>" style="display:block;height:100%">
+              <img src="<%- esc(a.image_path) %>" alt="<%- esc(a.title || 'Réalisation d’élève') %>" loading="lazy" width="900" height="675">
+              <figcaption>
+                <% if (a.filiere_name) { %><span class="tag"><%- esc(a.filiere_name) %></span><% } %>
+                <h3><%- esc(a.title) %></h3>
+                <% if (a.published_at) { %><time datetime="<%- esc(a.published_at) %>"><%= fmtDate(a.published_at) %></time><% } %>
+              </figcaption>
             </a>
-            <figcaption>
-              <% if (a.filiere_name) { %><span class="tag"><%- esc(a.filiere_name) %></span><% } %>
-              <h3><%- esc(a.title) %></h3>
-              <p><%- esc(a.description) %></p>
-              <% if (a.published_at) { %><time datetime="<%= a.published_at %>"><%= fmtDate(a.published_at) %></time><% } %>
-            </figcaption>
           </figure>
         <% }) %>
       </div>
@@ -144,46 +189,55 @@
   </section>
   <% } %>
 
-  <!-- CTA INSCRIPTION -->
-  <section class="cta-band">
-    <div class="container cta-band-inner">
+  <!-- ============================================================ CTA -->
+  <section class="p-cta">
+    <div class="p-container p-cta-inner">
       <div>
-        <h2>Inscrivez votre enfant en quelques minutes</h2>
-        <p>Un formulaire guidé en 5 étapes, vos documents téléversés depuis votre téléphone, et un paiement vérifié par l'administration.</p>
+        <span class="p-eyebrow" style="color:var(--gold)">Inscriptions en cours</span>
+        <h2 style="margin-top:16px">Inscrivez votre enfant <em>en quelques minutes</em>.</h2>
+        <p>Cinq étapes guidées : informations de l'enfant, coordonnées du parent, pièces justificatives, preuve de paiement, récapitulatif. Vous suivez ensuite votre dossier en ligne.</p>
       </div>
-      <div class="cta-band-actions">
-        <a href="/inscription" class="btn btn-accent btn-lg">Inscrire mon enfant</a>
-        <a href="/suivi" class="btn btn-outline-light btn-lg">Suivre ma candidature</a>
+      <div class="p-cta-actions">
+        <a href="/inscription" class="btn btn-accent btn-lg">Commencer l'inscription</a>
+        <a href="/suivi" class="btn btn-outline-light btn-lg">J'ai déjà une candidature</a>
+        <span class="p-cta-note">Frais de dossier : <%= fmtMoney(school.feeAmount) %> · paiement vérifié par l'administration</span>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="section" id="contact">
-    <div class="container split split--reverse">
-      <div class="split-copy">
-        <span class="eyebrow">Nous rencontrer</span>
-        <h2><%- esc(content('home_contact_title')) %></h2>
-        <ul class="contact-list">
-          <% if (school.address) { %><li><span class="ci" aria-hidden="true">📍</span><div><strong>Adresse</strong><br><%- esc(school.address) %></div></li><% } %>
-          <% if (school.phone1) { %><li><span class="ci" aria-hidden="true">📞</span><div><strong>Téléphone</strong><br><a href="tel:<%- esc(school.phone1.replace(/\s/g,'')) %>"><%- esc(school.phone1) %></a><% if (school.phone2) { %> · <a href="tel:<%- esc(school.phone2.replace(/\s/g,'')) %>"><%- esc(school.phone2) %></a><% } %></div></li><% } %>
-          <% if (school.email) { %><li><span class="ci" aria-hidden="true">✉️</span><div><strong>E-mail</strong><br><a href="mailto:<%- esc(school.email) %>"><%- esc(school.email) %></a></div></li><% } %>
-          <% if (school.hours) { %><li><span class="ci" aria-hidden="true">🕒</span><div><strong>Horaires</strong><br><%- esc(school.hours) %></div></li><% } %>
-          <% if (!school.address && !school.phone1 && !school.email) { %>
-            <li class="muted">Les coordonnées seront publiées dès leur saisie par l'administration.</li>
+  <!-- ============================================================ CONTACT -->
+  <section class="p-section" id="contact">
+    <div class="p-container">
+      <div class="p-contact">
+        <div>
+          <span class="p-eyebrow">Nous rencontrer</span>
+          <h2 style="margin:16px 0 20px"><%- esc(content('home_contact_title')) %></h2>
+          <p style="color:var(--muted);max-width:40ch">Venez visiter les ateliers : les portes ouvertes ont lieu chaque mois pendant l'année scolaire.</p>
+
+          <dl class="p-contact-list">
+            <% if (school.address) { %><li><span class="k">Adresse</span><span class="v"><%- esc(school.address) %></span></li><% } %>
+            <% if (school.phone1) { %><li><span class="k">Téléphone</span><span class="v"><a href="tel:<%- esc(school.phone1.replace(/\s/g,'')) %>"><%- esc(school.phone1) %></a><% if (school.phone2) { %> · <a href="tel:<%- esc(school.phone2.replace(/\s/g,'')) %>"><%- esc(school.phone2) %></a><% } %></span></li><% } %>
+            <% if (school.email) { %><li><span class="k">E-mail</span><span class="v"><a href="mailto:<%- esc(school.email) %>"><%- esc(school.email) %></a></span></li><% } %>
+            <% if (school.hours) { %><li><span class="k">Horaires</span><span class="v"><%- esc(school.hours) %></span></li><% } %>
+            <% if (!school.address && !school.phone1 && !school.email) { %>
+              <li><span class="k">Coordonnées</span><span class="v" style="color:var(--muted)">À renseigner depuis l'administration.</span></li>
+            <% } %>
+          </dl>
+
+          <p style="margin-top:24px"><a href="/contact" class="p-link">Nous écrire <span aria-hidden="true">→</span></a></p>
+        </div>
+
+        <div class="p-map" data-reveal>
+          <% if (school.mapEmbed) { %>
+            <iframe src="<%- esc(school.mapEmbed) %>" title="Localisation de <%- esc(school.name) %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <% } else { %>
+            <img src="/uploads/demo/poterie.jpg" alt="Atelier de poterie" loading="lazy" width="900" height="680">
           <% } %>
-        </ul>
-        <a href="/contact" class="btn btn-primary">Nous écrire</a>
-      </div>
-      <div data-reveal class="split-media ">
-        <% if (school.mapEmbed) { %>
-          <iframe src="<%- esc(school.mapEmbed) %>" title="Localisation de <%- esc(school.name) %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:380px;border:0;border-radius:20px"></iframe>
-        <% } else { %>
-          <img src="/uploads/demo/poterie.jpg" alt="Atelier de poterie" loading="lazy" style="border-radius:20px">
-        <% } %>
+        </div>
       </div>
     </div>
   </section>
+
 </main>
 
 <%- include('../partials/footer') %>

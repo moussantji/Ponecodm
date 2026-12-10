@@ -1,5 +1,5 @@
 <header class="site-header" id="site-header">
-  <div class="container header-inner">
+  <div class="p-container header-inner">
     <a class="brand" href="/">
       <% if (school.logo) { %>
         <img src="<%- esc(school.logo) %>" alt="Logo <%- esc(school.name) %>" class="brand-logo">
@@ -17,11 +17,11 @@
     </button>
 
     <nav class="nav" id="nav-principal" aria-label="Navigation principale">
-      <a href="/" class="<%= path === '/' ? 'active' : '' %>">Accueil</a>
-      <a href="/a-propos" class="<%= path === '/a-propos' ? 'active' : '' %>">À propos</a>
-      <a href="/filieres" class="<%= path.startsWith('/filieres') ? 'active' : '' %>">Nos filières</a>
-      <a href="/contact" class="<%= path === '/contact' ? 'active' : '' %>">Contact</a>
-      <a href="/suivi" class="<%= path === '/suivi' ? 'active' : '' %>">Suivre ma candidature</a>
+      <a href="/" <%= path === '/' ? 'aria-current="page"' : '' %>>Accueil</a>
+      <a href="/a-propos" <%= path === '/a-propos' ? 'aria-current="page"' : '' %>>À propos</a>
+      <a href="/filieres" <%= path.startsWith('/filieres') ? 'aria-current="page"' : '' %>>Nos filières</a>
+      <a href="/contact" <%= path === '/contact' ? 'aria-current="page"' : '' %>>Contact</a>
+      <a href="/suivi" <%= path === '/suivi' ? 'aria-current="page"' : '' %>>Suivre ma candidature</a>
       <a href="/inscription" class="btn btn-primary btn-sm nav-cta">Inscrire mon enfant</a>
     </nav>
   </div>

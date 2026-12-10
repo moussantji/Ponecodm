@@ -1,38 +1,55 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
+
 <main id="contenu">
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">Ateliers</span>
-      <h1>Nos six filières</h1>
+
+  <header class="p-page-hero">
+    <div class="p-container">
+      <span class="p-eyebrow p-eyebrow--clay">Ateliers</span>
+      <h1>Six filières, <em style="font-style:italic;color:var(--clay)">un même geste</em>.</h1>
       <p class="lead">Présentation informative : les parents ne choisissent pas la filière au moment de l'inscription. Chaque élève découvre l'ensemble des ateliers, puis l'équipe pédagogique accompagne ses affinités.</p>
     </div>
-  </section>
+  </header>
 
-  <section class="section">
-    <div class="container">
-      <div class="filiere-grid filiere-grid--large">
+  <section class="p-section">
+    <div class="p-container">
+      <div class="p-rows" style="border-top:0">
         <% filieres.forEach(function (f, i) { %>
-          <article data-reveal class="filiere-card filiere-card--horizontal ">
-            <a href="/filieres/<%= f.slug %>" class="filiere-card-link">
-              <div class="filiere-media">
-                <% if (f.cover_image) { %><img src="<%- esc(f.cover_image) %>" alt="<%- esc(f.name) %>" loading="lazy"><% } %>
-              </div>
-              <div class="filiere-body">
-                <span class="filiere-num">0<%= i + 1 %></span>
-                <h2><%- esc(f.name) %></h2>
-                <p><%- esc(f.short_desc) %></p>
-                <p class="muted"><%= f.media_count %> image(s) / réalisation(s) publiée(s)</p>
-                <span class="link-arrow">Découvrir la filière →</span>
-              </div>
-            </a>
-          </article>
+          <a href="/filieres/<%- esc(f.slug) %>" class="p-filiere-row" data-reveal>
+            <span class="n"><%= String(i + 1).padStart(2, '0') %></span>
+            <div class="thumb">
+              <% if (f.cover_image) { %><img src="<%- esc(f.cover_image) %>" alt="" loading="lazy" width="200" height="200"><% } %>
+            </div>
+            <div class="body">
+              <h2><%- esc(f.name) %></h2>
+              <p><%- esc(f.short_desc) %></p>
+              <span class="meta"><%= f.media_count %> image(s) / réalisation(s) publiée(s)</span>
+            </div>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
         <% }) %>
       </div>
+
       <% if (!filieres.length) { %>
-        <p class="empty-state">Aucune filière publiée pour le moment.</p>
+        <p class="p-card" style="text-align:center;color:var(--muted)">Aucune filière publiée pour le moment.</p>
       <% } %>
     </div>
   </section>
+
+  <section class="p-cta">
+    <div class="p-container p-cta-inner">
+      <div>
+        <span class="p-eyebrow" style="color:var(--gold)">Inscription</span>
+        <h2 style="margin-top:16px">Aucune filière à choisir <em>maintenant</em>.</h2>
+        <p>Le dossier ne demande que les informations de l'enfant et du parent. L'orientation vers un atelier se fait en cours d'année, avec l'équipe pédagogique.</p>
+      </div>
+      <div class="p-cta-actions">
+        <a href="/inscription" class="btn btn-accent btn-lg">Inscrire mon enfant</a>
+        <a href="/contact" class="btn btn-outline-light btn-lg">Poser une question</a>
+      </div>
+    </div>
+  </section>
+
 </main>
+
 <%- include('../partials/footer') %>

@@ -1,5 +1,5 @@
 <footer class="site-footer">
-  <div class="container footer-grid">
+  <div class="p-container footer-grid">
     <div>
       <div class="brand brand--footer">
         <% if (school.logo) { %>
@@ -49,7 +49,8 @@
       </ul>
     </div>
   </div>
-  <div class="container footer-bottom">
+  <div class="p-container"><div class="footer-wordmark" aria-hidden="true"><%- esc(school.name) %></div></div>
+  <div class="p-container footer-bottom">
     <p>© <%= new Date().getFullYear() %> <%- esc(school.name) %>. Tous droits réservés.</p>
     <p><a href="/confidentialite">Confidentialité</a> · Frais de traitement : <%= fmtMoney(school.feeAmount) %></p>
   </div>

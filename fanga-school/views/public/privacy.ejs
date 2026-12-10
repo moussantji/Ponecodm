@@ -2,14 +2,14 @@
 <%- include('../partials/header') %>
 <main id="contenu">
   <section class="page-hero">
-    <div class="container">
+    <div class="p-container">
       <span class="eyebrow">Confidentialité</span>
       <h1>Politique de confidentialité</h1>
       <p class="lead"><%- esc(content('privacy_intro')) %></p>
     </div>
   </section>
   <section class="section">
-    <div class="container prose">
+    <div class="p-container prose">
       <h2>1. Responsable du traitement</h2>
       <p>Le responsable du traitement est <strong><%- esc(school.name) %></strong><% if (school.address) { %>, <%- esc(school.address) %><% } %><% if (school.email) { %>, <%- esc(school.email) %><% } %>.</p>
 
