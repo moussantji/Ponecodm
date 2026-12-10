@@ -1,0 +1,63 @@
+<div class="page-head">
+  <div>
+    <h1>Candidatures</h1>
+    <p class="muted"><%= rows.length %> dossier(s) affiché(s). Cliquez sur une ligne pour consulter le dossier complet.</p>
+  </div>
+</div>
+
+<form method="get" action="/admin/candidatures" class="filters" style="margin-bottom:16px">
+  <input type="search" name="q" value="<%- esc(q) %>" placeholder="Référence, nom, téléphone…" aria-label="Rechercher">
+  <select name="statut" aria-label="Statut de candidature">
+    <option value="">Tous les statuts</option>
+    <% Object.keys(C.APP_STATUS_LABELS).forEach(function (k) { %>
+      <option value="<%= k %>" <%= statut === k ? 'selected' : '' %>><%- esc(C.APP_STATUS_LABELS[k]) %></option>
+    <% }) %>
+  </select>
+  <select name="paiement" aria-label="Statut du paiement">
+    <option value="">Tous les paiements</option>
+    <% Object.keys(C.PAYMENT_STATUS_LABELS).forEach(function (k) { %>
+      <option value="<%= k %>" <%= paiement === k ? 'selected' : '' %>><%- esc(C.PAYMENT_STATUS_LABELS[k]) %></option>
+    <% }) %>
+  </select>
+  <select name="annee" aria-label="Année scolaire">
+    <option value="">Toutes les années</option>
+    <% years.forEach(function (y) { %><option value="<%= y.id %>" <%= annee === y.id ? 'selected' : '' %>><%- esc(y.label) %></option><% }) %>
+  </select>
+  <button class="btn btn-primary btn-sm" type="submit">Filtrer</button>
+  <a href="/admin/candidatures" class="btn btn-ghost btn-sm">Réinitialiser</a>
+</form>
+
+<div class="card">
+  <% if (!rows.length) { %>
+    <div class="empty">Aucune candidature ne correspond à ces critères.</div>
+  <% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Photo</th><th>Référence</th><th>Élève</th><th>Niveau</th><th>Parent</th><th>Téléphone</th>
+          <th>Soumis le</th><th>Paiement</th><th>Statut</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% rows.forEach(function (a) { var ph = photoOf(a.id); %>
+          <tr>
+            <td>
+              <% if (ph) { %><img class="thumb" src="/admin/documents/<%= ph.id %>/preview" alt=""><% } else { %><span class="thumb"><%- esc((a.student_first_names || '?').charAt(0)) %></span><% } %>
+            </td>
+            <td><a href="/admin/candidatures/<%= a.id %>"><strong><%- esc(a.reference) %></strong></a></td>
+            <td><%- esc(a.student_first_names) %> <strong><%- esc(a.student_last_name) %></strong></td>
+            <td><%- esc(a.level_label) %></td>
+            <td><%- esc(a.parent_name) %></td>
+            <td><%- esc(a.parent_phone) %></td>
+            <td><%= fmtDate(a.submitted_at) %></td>
+            <td><span class="badge badge-<%= a.payment_status === 'confirmed' ? 'ok' : (a.payment_status === 'rejected' ? 'ko' : 'warn') %>"><%- esc(C.PAYMENT_STATUS_LABELS[a.payment_status]) %></span></td>
+            <td><span class="badge badge-neutral"><%- esc(C.APP_STATUS_LABELS[a.status]) %></span></td>
+            <td><a class="btn btn-ghost btn-sm" href="/admin/candidatures/<%= a.id %>">Ouvrir</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</div>

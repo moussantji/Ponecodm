@@ -1,0 +1,68 @@
+<%
+  var values = typeof values !== 'undefined' ? values : {};
+  var errors = typeof errors !== 'undefined' ? errors : {};
+  function v(k) { return values && values[k] !== undefined && values[k] !== null ? values[k] : ''; }
+  function e(k) { return errors && errors[k] ? errors[k] : ''; }
+%>
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<main id="contenu" class="apply">
+  <div class="container apply-inner">
+    <div class="apply-head">
+      <h1>Inscription en ligne</h1>
+      <p class="muted">Étape 2 sur 5 — parent ou tuteur. Le téléphone et l'e-mail serviront aux notifications et au suivi du dossier.</p>
+    </div>
+    <%- include('_steps') %>
+
+    <form method="post" action="/inscription/parent" class="form-card stack" novalidate data-validate-form>
+      <div class="field">
+        <label for="parent_full_name">Nom et prénom du parent / tuteur *</label>
+        <input id="parent_full_name" name="parent_full_name" value="<%- esc(v('parent_full_name') || '') %>" required maxlength="140" autocomplete="name">
+        <small class="field-error"><%- esc(e('parent_full_name')) %></small>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="parent_relationship">Lien avec l'enfant *</label>
+          <select id="parent_relationship" name="parent_relationship" required>
+            <option value="">— Sélectionner —</option>
+            <% ['Père', 'Mère', 'Tuteur', 'Tutrice', 'Autre'].forEach(function (r) { %>
+              <option value="<%= r %>" <%= v('parent_relationship') === r ? 'selected' : '' %>><%= r %></option>
+            <% }) %>
+          </select>
+          <small class="field-error"><%- esc(e('parent_relationship')) %></small>
+        </div>
+        <div class="field">
+          <label for="parent_phone">Téléphone principal *</label>
+          <input id="parent_phone" name="parent_phone" type="tel" inputmode="tel" value="<%- esc(v('parent_phone') || '') %>" required maxlength="40" autocomplete="tel" placeholder="+223 76 00 00 00">
+          <small class="field-error"><%- esc(e('parent_phone')) %></small>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="parent_phone_alt">Téléphone secondaire <span class="muted">(facultatif)</span></label>
+          <input id="parent_phone_alt" name="parent_phone_alt" type="tel" inputmode="tel" value="<%- esc(v('parent_phone_alt') || '') %>" maxlength="40">
+          <small class="field-error"><%- esc(e('parent_phone_alt')) %></small>
+        </div>
+        <div class="field">
+          <label for="parent_email">Adresse e-mail *</label>
+          <input id="parent_email" name="parent_email" type="email" value="<%- esc(v('parent_email') || '') %>" required maxlength="160" autocomplete="email">
+          <small class="field-error"><%- esc(e('parent_email')) %></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="parent_address">Adresse de résidence du parent *</label>
+        <input id="parent_address" name="parent_address" value="<%- esc(v('parent_address') || '') %>" required maxlength="300" autocomplete="street-address">
+        <small class="field-error"><%- esc(e('parent_address')) %></small>
+      </div>
+
+      <div class="form-actions">
+        <a href="/inscription" class="btn btn-ghost">← Retour</a>
+        <button class="btn btn-primary" type="submit">Continuer →</button>
+      </div>
+    </form>
+  </div>
+</main>
+<%- include('../../partials/footer') %>

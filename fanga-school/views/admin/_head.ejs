@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= typeof title !== 'undefined' && title ? title + ' — Administration' : 'Administration' %> | <%- esc(school.name) %></title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="icon" href="<%- esc(school.logo || '/img/favicon.svg') %>">
+  <style>:root{--primary:<%= school.primary %>;--accent:<%= school.accent %>}</style>
+</head>
+<body class="admin<%= typeof authPage !== 'undefined' && authPage ? ' admin--auth' : '' %>">

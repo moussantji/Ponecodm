@@ -1,0 +1,91 @@
+<div class="page-head">
+  <div>
+    <a href="/admin/filieres" class="link">← Toutes les filières</a>
+    <h1><%- esc(filiere.name) %></h1>
+    <p class="muted">Page publique : <a href="/filieres/<%= filiere.slug %>" target="_blank" rel="noopener">/filieres/<%= filiere.slug %> ↗</a></p>
+  </div>
+</div>
+
+<div class="detail-grid">
+  <div>
+    <section class="card">
+      <div class="card-head"><h2>Informations de la filière</h2></div>
+      <form method="post" action="/admin/filieres/<%= filiere.id %>" enctype="multipart/form-data" class="stack">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="field"><label for="n">Nom *</label><input id="n" name="name" value="<%- esc(filiere.name) %>" required maxlength="120"></div>
+        <div class="field"><label for="sd">Description courte</label><input id="sd" name="short_desc" value="<%- esc(filiere.short_desc) %>" maxlength="300"></div>
+        <div class="field"><label for="d">Description complète</label><textarea id="d" name="description" rows="6" maxlength="5000"><%- esc(filiere.description) %></textarea></div>
+        <div class="field">
+          <label for="cover_image">Image principale</label>
+          <img id="cover-preview" src="<%- filiere.cover_image ? esc(filiere.cover_image) : '' %>" alt="" style="max-width:280px;border-radius:10px;margin-bottom:8px" <%= filiere.cover_image ? '' : 'hidden' %>>
+          <input id="cover_image" name="cover" type="file" accept="image/jpeg,image/png,image/webp">
+          <% if (filiere.cover_image) { %><label class="switch"><input type="checkbox" name="remove_cover" value="1"> Supprimer l'image actuelle</label><% } %>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="so">Ordre d'affichage</label><input id="so" name="sort_order" type="number" value="<%= filiere.sort_order %>"></div>
+          <div class="field"><label for="st">État</label>
+            <select id="st" name="is_active"><option value="1" <%= filiere.is_active ? 'selected' : '' %>>Publiée</option><option value="0" <%= filiere.is_active ? '' : 'selected' %>>Masquée</option></select>
+          </div>
+        </div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+      </form>
+      <form method="post" action="/admin/filieres/<%= filiere.id %>/supprimer" style="margin-top:14px">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="btn btn-danger btn-sm" type="submit" data-confirm="Supprimer définitivement cette filière et toutes ses images ?">Supprimer la filière</button>
+      </form>
+    </section>
+  </div>
+
+  <div>
+    <section class="card">
+      <div class="card-head"><h2>Ajouter des images</h2></div>
+      <form method="post" action="/admin/filieres/<%= filiere.id %>/galerie" enctype="multipart/form-data" class="stack">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="field">
+          <label for="kind">Type d'ajout</label>
+          <select id="kind" name="kind">
+            <option value="photo">Photos de l'atelier (galerie)</option>
+            <option value="achievement">Réalisation d'élève</option>
+          </select>
+        </div>
+        <div class="field"><label for="t">Titre</label><input id="t" name="title" maxlength="160" placeholder="Ex. Lampe de poche recyclée"></div>
+        <div class="field"><label for="desc">Description de la réalisation</label><textarea id="desc" name="description" rows="3" maxlength="2000"></textarea></div>
+        <div class="field"><label for="pub">Date de publication</label><input id="pub" name="published_at" type="date" value="<%= new Date().toISOString().slice(0,10) %>"></div>
+        <div class="field"><label for="imgs">Images (jusqu'à 6)</label><input id="imgs" name="image" type="file" accept="image/jpeg,image/png,image/webp" multiple required></div>
+        <button class="btn btn-primary" type="submit">Téléverser</button>
+      </form>
+    </section>
+  </div>
+</div>
+
+<section class="card">
+  <div class="card-head"><h2>Images et réalisations</h2><span class="muted small"><%= items.length %></span></div>
+  <% if (!items.length) { %><div class="empty">Aucune image pour l'instant.</div><% } else { %>
+  <div class="media-grid">
+    <% items.forEach(function (g) { %>
+      <div class="media-item">
+        <img src="<%- esc(g.image_path) %>" alt="">
+        <div class="media-item-body">
+          <span class="badge badge-<%= g.kind === 'achievement' ? 'ok' : 'neutral' %>"><%= g.kind === 'achievement' ? 'Réalisation' : 'Photo' %></span>
+          <details style="margin-top:8px">
+            <summary class="link" style="cursor:pointer">Modifier</summary>
+            <form method="post" action="/admin/galerie/<%= g.id %>" class="stack" style="margin-top:8px">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <div class="field"><label>Titre</label><input name="title" value="<%- esc(g.title) %>" maxlength="160"></div>
+              <div class="field"><label>Description</label><textarea name="description" rows="3" maxlength="2000"><%- esc(g.description) %></textarea></div>
+              <div class="field"><label>Type</label><select name="kind"><option value="photo" <%= g.kind === 'photo' ? 'selected' : '' %>>Photo</option><option value="achievement" <%= g.kind === 'achievement' ? 'selected' : '' %>>Réalisation</option></select></div>
+              <div class="field"><label>Date de publication</label><input name="published_at" type="date" value="<%= (g.published_at || '').slice(0,10) %>"></div>
+              <div class="field"><label>Ordre</label><input name="sort_order" type="number" value="<%= g.sort_order %>"></div>
+              <button class="btn btn-primary btn-sm" type="submit">Enregistrer</button>
+            </form>
+            <form method="post" action="/admin/galerie/<%= g.id %>/supprimer" style="margin-top:8px">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <button class="btn btn-danger btn-sm" type="submit" data-confirm="Supprimer cette image ?">Supprimer</button>
+            </form>
+          </details>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+  <% } %>
+</section>

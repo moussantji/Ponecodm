@@ -1,0 +1,15 @@
+<h1>Mot de passe oublié</h1>
+<% if (sent) { %>
+  <div class="alert alert-ok" role="status">Si un compte actif correspond à cette adresse, un lien de réinitialisation valable une heure a été généré.</div>
+<% } else { %>
+  <p class="muted">Saisissez l'adresse e-mail de votre compte administrateur.</p>
+  <form method="post" action="/admin/mot-de-passe-oublie" class="stack">
+    <div class="field">
+      <label for="email">Adresse e-mail</label>
+      <input id="email" name="email" type="email" required autocomplete="username">
+    </div>
+    <button class="btn btn-primary btn-block" type="submit">Recevoir le lien</button>
+  </form>
+  <p class="alert alert-info small">Sans fournisseur e-mail configuré, le lien est affiché dans la console du serveur (voir documentation).</p>
+<% } %>
+<p class="auth-links"><a href="/admin/connexion">← Retour à la connexion</a></p>

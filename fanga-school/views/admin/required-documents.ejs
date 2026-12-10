@@ -1,0 +1,58 @@
+<div class="page-head">
+  <div>
+    <h1>Documents exigés à l'inscription</h1>
+    <p class="muted">Cette liste pilote directement l'étape 3 du formulaire. Rien n'est codé en dur : ajoutez, modifiez, rendez facultatif ou désactivez.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Libellé</th><th>Code</th><th>Aide affichée</th><th>Obligatoire</th><th>Actif</th><th>Ordre</th><th></th></tr></thead>
+      <tbody>
+        <% rows.forEach(function (r) { %>
+          <tr>
+            <td><strong><%- esc(r.label) %></strong></td>
+            <td><code><%- esc(r.code) %></code></td>
+            <td><%- esc(r.help_text) %></td>
+            <td><% if (r.is_required) { %><span class="badge badge-warn">obligatoire</span><% } else { %><span class="badge badge-neutral">facultatif</span><% } %></td>
+            <td><% if (r.is_active) { %><span class="badge badge-ok">actif</span><% } else { %><span class="badge badge-ko">inactif</span><% } %></td>
+            <td><%= r.sort_order %></td>
+            <td>
+              <details>
+                <summary class="link" style="cursor:pointer;font-size:.83rem">Modifier</summary>
+                <form method="post" action="/admin/documents-requis/<%= r.id %>" class="stack" style="margin-top:10px;min-width:240px">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <div class="field"><label>Libellé</label><input name="label" value="<%- esc(r.label) %>" required maxlength="200"></div>
+                  <div class="field"><label>Aide</label><input name="help_text" value="<%- esc(r.help_text) %>" maxlength="300"></div>
+                  <div class="field"><label>Ordre</label><input name="sort_order" type="number" value="<%= r.sort_order %>"></div>
+                  <label class="switch"><input type="checkbox" name="is_required" value="1" <%= r.is_required ? 'checked' : '' %>> Obligatoire</label>
+                  <label class="switch"><input type="checkbox" name="is_active" value="1" <%= r.is_active ? 'checked' : '' %>> Actif</label>
+                  <button class="btn btn-primary btn-sm" type="submit">Enregistrer</button>
+                </form>
+                <form method="post" action="/admin/documents-requis/<%= r.id %>/supprimer" style="margin-top:8px">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <button class="btn btn-danger btn-sm" type="submit" data-confirm="Supprimer ce document exigé ? S'il est déjà utilisé, il sera désactivé.">Supprimer</button>
+                </form>
+              </details>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h2>Ajouter un document exigé</h2></div>
+  <form method="post" action="/admin/documents-requis" class="stack">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="field-row">
+      <div class="field"><label for="l">Libellé *</label><input id="l" name="label" required maxlength="200" placeholder="Ex. Certificat médical"></div>
+      <div class="field"><label for="c">Code interne (facultatif)</label><input id="c" name="code" maxlength="60" placeholder="certificat_medical"></div>
+    </div>
+    <div class="field"><label for="h">Texte d'aide</label><input id="h" name="help_text" maxlength="300"></div>
+    <label class="switch"><input type="checkbox" name="is_required" value="1" checked> Document obligatoire</label>
+    <button class="btn btn-primary" type="submit">Ajouter</button>
+  </form>
+</div>

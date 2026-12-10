@@ -1,0 +1,74 @@
+<div class="page-head">
+  <div>
+    <a href="/admin/eleves" class="link no-print">← Liste des élèves</a>
+    <h1>Fiche élève — <%- esc(app.student_last_names || app.student_last_name) %> <%- esc(app.student_first_names) %></h1>
+    <p class="muted">Année <%- esc(year ? year.label : '—') %> · <%- esc(cls ? 'Classe ' + cls.name : 'Non affecté à une classe') %></p>
+  </div>
+  <div class="cell-actions no-print"><button class="btn btn-ghost btn-sm" data-print>Imprimer la fiche</button></div>
+</div>
+
+<div class="detail-grid">
+  <div>
+    <section class="card">
+      <div class="card-head"><h2>Identité</h2></div>
+      <dl class="dl">
+        <dt>Numéro d'inscription</dt><dd><strong><%- esc(app.reference) %></strong></dd>
+        <dt>Nom</dt><dd><%- esc(app.student_last_name) %></dd>
+        <dt>Prénom(s)</dt><dd><%- esc(app.student_first_names) %></dd>
+        <dt>Date de naissance</dt><dd><%= fmtDate(app.student_dob) %></dd>
+        <dt>Lieu de naissance</dt><dd><%- esc(app.student_birth_place) %></dd>
+        <dt>Sexe</dt><dd><%= app.student_gender === 'fille' ? 'Fille' : 'Garçon' %></dd>
+        <dt>Adresse</dt><dd><%- esc(app.student_address) %></dd>
+        <dt>Établissement précédent</dt><dd><%- esc(app.previous_school) || '—' %></dd>
+        <dt>Niveau demandé</dt><dd><%- esc(level ? level.label : '—') %></dd>
+        <dt>Classe affectée</dt><dd><%- esc(cls ? cls.name : '—') %></dd>
+        <dt>Inscrit le</dt><dd><%= fmtDate(enrollment ? enrollment.enrolled_at : app.decided_at) %></dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Parent / tuteur</h2></div>
+      <% if (parent) { %>
+      <dl class="dl">
+        <dt>Nom</dt><dd><%- esc(parent.full_name) %></dd>
+        <dt>Lien</dt><dd><%- esc(parent.relationship) %></dd>
+        <dt>Téléphone</dt><dd><%- esc(parent.phone) %><%- parent.phone_alt ? ' / ' + esc(parent.phone_alt) : '' %></dd>
+        <dt>E-mail</dt><dd><%- esc(parent.email) %></dd>
+        <dt>Adresse</dt><dd><%- esc(parent.address) %></dd>
+      </dl>
+      <% } %>
+    </section>
+  </div>
+
+  <div>
+    <section class="card">
+      <% if (photo) { %>
+        <img src="/admin/documents/<%= photo.id %>/preview" alt="Photo de l'élève" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-bottom:14px">
+      <% } else { %>
+        <div class="empty">Aucune photo d'identité</div>
+      <% } %>
+      <div class="card-head"><h2>Changer de classe</h2></div>
+      <form method="post" action="/admin/eleves/<%= app.id %>/classe" class="stack no-print">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="field">
+          <select name="class_id" required aria-label="Nouvelle classe">
+            <option value="">— Sélectionner —</option>
+            <% classes.forEach(function (c) { %><option value="<%= c.id %>" <%= cls && cls.id === c.id ? 'selected' : '' %>><%- esc(c.name) %> (capacité <%= c.capacity %>)</option><% }) %>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-sm" type="submit" data-confirm="Changer la classe de cet élève ?">Affecter</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Documents</h2></div>
+      <% docs.forEach(function (d) { %>
+        <div class="doc-tile">
+          <span class="ic"><%= d.mime_type === 'application/pdf' ? 'PDF' : 'IMG' %></span>
+          <div class="doc-tile-name"><strong><%- esc(d.label_snapshot) %></strong><small class="muted"><%- esc(d.original_name) %></small></div>
+          <a class="btn btn-ghost btn-sm" href="/admin/documents/<%= d.id %>/preview" target="_blank" rel="noopener">Voir</a>
+        </div>
+      <% }) %>
+    </section>
+  </div>
+</div>

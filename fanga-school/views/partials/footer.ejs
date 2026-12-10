@@ -1,0 +1,60 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="brand brand--footer">
+        <% if (school.logo) { %>
+          <img src="<%- esc(school.logo) %>" alt="Logo <%- esc(school.name) %>" class="brand-logo">
+        <% } else { %>
+          <span class="brand-mark" aria-hidden="true"><%- esc(school.name.trim().charAt(0) || 'F') %></span>
+        <% } %>
+        <span class="brand-text"><strong><%- esc(school.name) %></strong><small><%- esc(school.tagline) %></small></span>
+      </div>
+      <p class="footer-about"><%- esc(content('home_intro').slice(0, 180)) %>…</p>
+      <div class="socials">
+        <% if (school.facebook) { %><a href="<%- esc(school.facebook) %>" rel="noopener" target="_blank" aria-label="Facebook">Facebook</a><% } %>
+        <% if (school.instagram) { %><a href="<%- esc(school.instagram) %>" rel="noopener" target="_blank" aria-label="Instagram">Instagram</a><% } %>
+        <% if (school.whatsapp) { %><a href="<%- esc(school.whatsapp) %>" rel="noopener" target="_blank" aria-label="WhatsApp">WhatsApp</a><% } %>
+        <% if (school.tiktok) { %><a href="<%- esc(school.tiktok) %>" rel="noopener" target="_blank" aria-label="TikTok">TikTok</a><% } %>
+      </div>
+    </div>
+    <div>
+      <h3>L'école</h3>
+      <ul class="footer-links">
+        <li><a href="/a-propos">À propos</a></li>
+        <li><a href="/filieres">Nos filières</a></li>
+        <li><a href="/#realisations">Réalisations des élèves</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Inscriptions</h3>
+      <ul class="footer-links">
+        <li><a href="/inscription">Inscrire mon enfant</a></li>
+        <li><a href="/suivi">Suivre ma candidature</a></li>
+        <li><a href="/confidentialite">Politique de confidentialité</a></li>
+        <li><a href="/admin">Espace administration</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Nous joindre</h3>
+      <ul class="footer-contact">
+        <% if (school.address) { %><li><%- esc(school.address) %></li><% } %>
+        <% if (school.phone1) { %><li><a href="tel:<%- esc(school.phone1.replace(/\s/g,'')) %>"><%- esc(school.phone1) %></a></li><% } %>
+        <% if (school.phone2) { %><li><a href="tel:<%- esc(school.phone2.replace(/\s/g,'')) %>"><%- esc(school.phone2) %></a></li><% } %>
+        <% if (school.email) { %><li><a href="mailto:<%- esc(school.email) %>"><%- esc(school.email) %></a></li><% } %>
+        <% if (school.hours) { %><li><%- esc(school.hours) %></li><% } %>
+        <% if (!school.address && !school.phone1 && !school.email) { %>
+          <li class="muted">Coordonnées à renseigner depuis l'administration.</li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <%= new Date().getFullYear() %> <%- esc(school.name) %>. Tous droits réservés.</p>
+    <p><a href="/confidentialite">Confidentialité</a> · Frais de traitement : <%= fmtMoney(school.feeAmount) %></p>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+<% if (typeof pageScript !== 'undefined' && pageScript) { %><script src="<%- esc(pageScript) %>" defer></script><% } %>
+</body>
+</html>

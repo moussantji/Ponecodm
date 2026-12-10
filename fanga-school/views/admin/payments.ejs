@@ -1,0 +1,42 @@
+<div class="page-head">
+  <div>
+    <h1>Paiements</h1>
+    <p class="muted">La confirmation est manuelle : vérifiez chaque preuve, puis acceptez ou rejetez.</p>
+  </div>
+</div>
+
+<div class="kpi-grid" style="grid-template-columns:repeat(3,minmax(160px,260px))">
+  <a class="kpi kpi--warn" href="/admin/paiements?statut=pending" style="text-decoration:none;color:inherit"><span class="kpi-label">En attente</span><strong class="kpi-value"><%= counts.pending %></strong></a>
+  <a class="kpi kpi--ok" href="/admin/paiements?statut=confirmed" style="text-decoration:none;color:inherit"><span class="kpi-label">Confirmés</span><strong class="kpi-value"><%= counts.confirmed %></strong></a>
+  <a class="kpi kpi--ko" href="/admin/paiements?statut=rejected" style="text-decoration:none;color:inherit"><span class="kpi-label">Rejetés</span><strong class="kpi-value"><%= counts.rejected %></strong></a>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <h2><%- esc(C.PAYMENT_STATUS_LABELS[statut] || statut) %> — <%= rows.length %> dossier(s)</h2>
+    <form method="get" class="filters"><select name="statut" onchange="this.form.submit()">
+      <% Object.keys(C.PAYMENT_STATUS_LABELS).forEach(function (k) { %><option value="<%= k %>" <%= statut === k ? 'selected' : '' %>><%- esc(C.PAYMENT_STATUS_LABELS[k]) %></option><% }) %>
+    </select></form>
+  </div>
+  <% if (!rows.length) { %><div class="empty">Aucun paiement dans cette catégorie.</div><% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Référence</th><th>Élève</th><th>Parent</th><th>Moyen</th><th>Montant</th><th>Soumis le</th><th>Preuve</th><th></th></tr></thead>
+      <tbody>
+        <% rows.forEach(function (a) { %>
+          <tr>
+            <td><a href="/admin/candidatures/<%= a.id %>"><strong><%- esc(a.reference) %></strong></a></td>
+            <td><%- esc(a.student_first_names) %> <strong><%- esc(a.student_last_name) %></strong></td>
+            <td><%- esc(a.parent_name) %><br><small class="muted"><%- esc(a.parent_phone) %></small></td>
+            <td><%- esc(C.PAYMENT_METHODS[a.payment_method] || '—') %></td>
+            <td><%= fmtMoney(a.payment_amount) %></td>
+            <td><%= fmtDate(a.submitted_at) %></td>
+            <td><% if (a.payment_proof_path) { %><a href="/admin/paiements/<%= a.id %>/preuve" target="_blank" rel="noopener">Ouvrir</a><% } else { %>—<% } %></td>
+            <td><a class="btn btn-ghost btn-sm" href="/admin/candidatures/<%= a.id %>">Traiter</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</div>

@@ -1,0 +1,31 @@
+<div class="page-head">
+  <div><h1>Messages de contact</h1><p class="muted">Messages envoyés depuis la page Contact du site public.</p></div>
+</div>
+<div class="card">
+  <% if (!rows.length) { %><div class="empty">Aucun message reçu.</div><% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Date</th><th>Nom</th><th>E-mail</th><th>Téléphone</th><th>Message</th><th></th></tr></thead>
+      <tbody>
+        <% rows.forEach(function (m) { %>
+          <tr>
+            <td style="white-space:nowrap"><%= fmtDateTime(m.created_at) %></td>
+            <td><strong><%- esc(m.name) %></strong><% if (!m.is_read) { %> <span class="badge badge-warn">nouveau</span><% } %></td>
+            <td><a href="mailto:<%- esc(m.email) %>"><%- esc(m.email) %></a></td>
+            <td><%- esc(m.phone) %></td>
+            <td style="max-width:420px"><%- esc(m.message) %></td>
+            <td>
+              <% if (!m.is_read) { %>
+                <form method="post" action="/admin/messages/<%= m.id %>/lu">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <button class="btn btn-ghost btn-sm" type="submit">Marquer lu</button>
+                </form>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</div>

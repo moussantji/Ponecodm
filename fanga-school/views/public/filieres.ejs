@@ -1,0 +1,38 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="contenu">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Ateliers</span>
+      <h1>Nos six filières</h1>
+      <p class="lead">Présentation informative : les parents ne choisissent pas la filière au moment de l'inscription. Chaque élève découvre l'ensemble des ateliers, puis l'équipe pédagogique accompagne ses affinités.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filiere-grid filiere-grid--large">
+        <% filieres.forEach(function (f, i) { %>
+          <article data-reveal class="filiere-card filiere-card--horizontal ">
+            <a href="/filieres/<%= f.slug %>" class="filiere-card-link">
+              <div class="filiere-media">
+                <% if (f.cover_image) { %><img src="<%- esc(f.cover_image) %>" alt="<%- esc(f.name) %>" loading="lazy"><% } %>
+              </div>
+              <div class="filiere-body">
+                <span class="filiere-num">0<%= i + 1 %></span>
+                <h2><%- esc(f.name) %></h2>
+                <p><%- esc(f.short_desc) %></p>
+                <p class="muted"><%= f.media_count %> image(s) / réalisation(s) publiée(s)</p>
+                <span class="link-arrow">Découvrir la filière →</span>
+              </div>
+            </a>
+          </article>
+        <% }) %>
+      </div>
+      <% if (!filieres.length) { %>
+        <p class="empty-state">Aucune filière publiée pour le moment.</p>
+      <% } %>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

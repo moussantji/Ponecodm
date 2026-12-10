@@ -1,0 +1,190 @@
+<div class="page-head">
+  <div>
+    <a href="/admin/candidatures" class="link">← Toutes les candidatures</a>
+    <h1><%- esc(app.student_first_names) %> <%- esc(app.student_last_name) %></h1>
+    <p class="muted">
+      Dossier <strong><%- esc(app.reference) %></strong> · soumis le <%= fmtDateTime(app.submitted_at) %>
+      · <span class="badge badge-neutral"><%- esc(C.APP_STATUS_LABELS[app.status]) %></span>
+      <span class="badge badge-<%= app.payment_status === 'confirmed' ? 'ok' : (app.payment_status === 'rejected' ? 'ko' : 'warn') %>"><%- esc(C.PAYMENT_STATUS_LABELS[app.payment_status]) %></span>
+    </p>
+  </div>
+  <div class="cell-actions no-print">
+    <button class="btn btn-ghost btn-sm" type="button" data-print>Imprimer le dossier</button>
+  </div>
+</div>
+
+<div class="detail-grid">
+  <div>
+    <section class="card">
+      <div class="card-head"><h2>Informations de l'élève</h2></div>
+      <dl class="dl">
+        <dt>Nom de famille</dt><dd><%- esc(app.student_last_name) %></dd>
+        <dt>Prénom(s)</dt><dd><%- esc(app.student_first_names) %></dd>
+        <dt>Date de naissance</dt><dd><%= fmtDate(app.student_dob) %></dd>
+        <dt>Lieu de naissance</dt><dd><%- esc(app.student_birth_place) %></dd>
+        <dt>Sexe</dt><dd><%= app.student_gender === 'fille' ? 'Fille' : 'Garçon' %></dd>
+        <dt>Adresse</dt><dd><%- esc(app.student_address) %></dd>
+        <dt>Établissement précédent</dt><dd><%- esc(app.previous_school) || '—' %></dd>
+        <dt>Niveau souhaité</dt><dd><%- esc(level ? level.label : '—') %></dd>
+        <dt>Année scolaire</dt><dd><%- esc(yearLabel) %></dd>
+        <dt>Classe affectée</dt><dd><%- esc(cls ? cls.name : 'Non affecté') %></dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Parent / tuteur</h2></div>
+      <% if (parent) { %>
+      <dl class="dl">
+        <dt>Nom complet</dt><dd><%- esc(parent.full_name) %></dd>
+        <dt>Lien avec l'enfant</dt><dd><%- esc(parent.relationship) %></dd>
+        <dt>Téléphone principal</dt><dd><a href="tel:<%- esc(parent.phone) %>"><%- esc(parent.phone) %></a></dd>
+        <dt>Téléphone secondaire</dt><dd><%- esc(parent.phone_alt) || '—' %></dd>
+        <dt>E-mail</dt><dd><a href="mailto:<%- esc(parent.email) %>"><%- esc(parent.email) %></a></dd>
+        <dt>Adresse</dt><dd><%- esc(parent.address) %></dd>
+      </dl>
+      <% } else { %><p class="muted">Aucune coordonnée de parent enregistrée.</p><% } %>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Documents</h2><span class="muted small">Stockage privé — accès journalisé</span></div>
+      <% requirements.forEach(function (r) { var d = docs.find(function (x) { return x.required_document_id === r.id; }); %>
+        <div class="doc-tile">
+          <span class="ic"><%= d ? (d.mime_type === 'application/pdf' ? 'PDF' : 'IMG') : '—' %></span>
+          <div class="doc-tile-name">
+            <strong><%- esc(r.label) %><%= r.is_required ? ' *' : '' %></strong>
+            <small class="muted"><%- d ? esc(d.original_name) + ' · ' + fmtSize(d.size_bytes) + ' · ' + fmtDate(d.uploaded_at) : 'Non fourni' %></small>
+          </div>
+          <% if (d) { %>
+            <div class="cell-actions">
+              <a class="btn btn-ghost btn-sm" href="/admin/documents/<%= d.id %>/preview" target="_blank" rel="noopener">Voir</a>
+              <a class="btn btn-ghost btn-sm" href="/admin/documents/<%= d.id %>/download">Télécharger</a>
+            </div>
+          <% } %>
+        </div>
+      <% }) %>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Preuve de paiement</h2></div>
+      <dl class="dl">
+        <dt>Montant déclaré</dt><dd><%= fmtMoney(app.payment_amount) %></dd>
+        <dt>Moyen</dt><dd><%- esc(C.PAYMENT_METHODS[app.payment_method] || '—') %></dd>
+        <dt>Référence transaction</dt><dd><%- esc(app.payment_reference) || '—' %></dd>
+        <dt>Statut</dt><dd><span class="badge badge-<%= app.payment_status === 'confirmed' ? 'ok' : (app.payment_status === 'rejected' ? 'ko' : 'warn') %>"><%- esc(C.PAYMENT_STATUS_LABELS[app.payment_status]) %></span></dd>
+        <% if (app.payment_note) { %><dt>Observation</dt><dd><%- esc(app.payment_note) %></dd><% } %>
+        <% if (app.payment_reviewed_at) { %><dt>Vérifié le</dt><dd><%= fmtDateTime(app.payment_reviewed_at) %></dd><% } %>
+      </dl>
+      <% if (app.payment_proof_path) { %>
+        <p style="margin-top:12px">
+          <a class="btn btn-ghost btn-sm" href="/admin/paiements/<%= app.id %>/preuve" target="_blank" rel="noopener">Ouvrir la preuve</a>
+          <iframe src="/admin/paiements/<%= app.id %>/preuve#toolbar=0" title="Preuve de paiement" class="proof-frame" style="width:100%;height:420px;border:1px solid var(--line);border-radius:10px;margin-top:12px;background:#fafafa"></iframe>
+        </p>
+      <% } else { %><p class="muted">Aucune preuve transmise.</p><% } %>
+      <p class="muted small">Historique : <%= payments.length %> tentative(s) de paiement enregistrée(s).</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Historique du dossier</h2></div>
+      <ol class="timeline">
+        <% events.forEach(function (ev) { %>
+          <li>
+            <strong><%- esc(ev.message || ev.event) %></strong>
+            <span class="muted"><%= fmtDateTime(ev.created_at) %><%- ev.actor_name ? ' · ' + esc(ev.actor_name) : '' %></span>
+          </li>
+        <% }) %>
+      </ol>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Notifications</h2></div>
+      <% if (!notifications.length) { %><p class="muted">Aucune notification enregistrée.</p><% } else { %>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Canal</th><th>Événement</th><th>Destinataire</th><th>Statut</th><th>Date</th></tr></thead>
+        <tbody>
+          <% notifications.forEach(function (n) { %>
+            <tr>
+              <td><%= n.channel === 'email' ? 'E-mail' : 'SMS' %></td>
+              <td><%- esc(n.event) %></td>
+              <td><%- esc(n.recipient) || '—' %></td>
+              <td><span class="badge badge-<%= n.status === 'sent' ? 'ok' : (n.status === 'failed' ? 'ko' : 'warn') %>"><%= n.status %></span><% if (n.error) { %><br><small class="muted"><%- esc(n.error) %></small><% } %></td>
+              <td><%= fmtDateTime(n.created_at) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table></div>
+      <% } %>
+    </section>
+  </div>
+
+  <div class="sticky-side no-print">
+    <% if (can('payments.verify')) { %>
+    <section class="card">
+      <div class="card-head"><h2>Vérifier le paiement</h2></div>
+      <form method="post" action="/admin/candidatures/<%= app.id %>/paiement" class="stack">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="field">
+          <label for="pnote">Observation (obligatoire en cas de rejet)</label>
+          <textarea id="pnote" name="note" rows="3" maxlength="1500"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-sm" name="action" value="confirmer" type="submit">Confirmer le paiement</button>
+          <button class="btn btn-danger btn-sm" name="action" value="rejeter" type="submit" data-confirm="Rejeter cette preuve de paiement ? Le parent devra en transmettre une nouvelle.">Rejeter la preuve</button>
+        </div>
+      </form>
+    </section>
+    <% } %>
+
+    <% if (can('applications.decide')) { %>
+    <section class="card">
+      <div class="card-head"><h2>Décision d'admission</h2></div>
+      <form method="post" action="/admin/candidatures/<%= app.id %>/accepter" class="stack" data-confirm-form>
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="field">
+          <label for="class_id">Attribuer une classe *</label>
+          <select id="class_id" name="class_id" required>
+            <option value="">— Sélectionner —</option>
+            <% classes.forEach(function (c) { %>
+              <option value="<%= c.id %>" <%= app.class_id === c.id ? 'selected' : '' %>><%- esc(c.name) %> (capacité <%= c.capacity %>)</option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field"><label for="anote">Observation interne</label><textarea id="anote" name="note" rows="2" maxlength="2000"></textarea></div>
+        <button class="btn btn-primary btn-sm" type="submit" data-confirm="Confirmer l'admission de cet élève ?">Accepter la candidature</button>
+      </form>
+
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+
+      <form method="post" action="/admin/candidatures/<%= app.id %>/rejeter" class="stack">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="field">
+          <label for="reason">Motif de rejet * <small>(transmis au parent)</small></label>
+          <textarea id="reason" name="reason" rows="3" required minlength="10" maxlength="2000"></textarea>
+        </div>
+        <button class="btn btn-danger btn-sm" type="submit" data-confirm="Rejeter définitivement cette candidature ?">Rejeter la candidature</button>
+      </form>
+
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+
+      <form method="post" action="/admin/candidatures/<%= app.id %>/demander" class="stack">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="field">
+          <label for="reqmsg">Demander une correction / un document</label>
+          <textarea id="reqmsg" name="message" rows="3" placeholder="Ex. L'acte de naissance est illisible, merci d'en transmettre une photo nette."></textarea>
+        </div>
+        <button class="btn btn-warn btn-sm" type="submit">Envoyer la demande au parent</button>
+      </form>
+
+      <form method="post" action="/admin/candidatures/<%= app.id %>/examen" style="margin-top:12px">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="btn btn-ghost btn-sm" type="submit">Marquer « en cours d'examen »</button>
+      </form>
+    </section>
+    <% } %>
+
+    <section class="card">
+      <div class="card-head"><h2>Suivi</h2></div>
+      <p class="small muted">Le parent accède à ce dossier avec sa référence <strong><%- esc(app.reference) %></strong> et son code secret.</p>
+      <p class="small muted">Statut de paiement : <span class="badge badge-<%= app.payment_status === 'confirmed' ? 'ok' : (app.payment_status === 'rejected' ? 'ko' : 'warn') %>"><%- esc(C.PAYMENT_STATUS_LABELS[app.payment_status]) %></span></p>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+<div class="page-head">
+  <div>
+    <h1>Classes</h1>
+    <p class="muted">Une classe appartient à une année scolaire. Un élève ne peut être affecté qu'à une seule classe par année.</p>
+  </div>
+  <form method="get" class="filters">
+    <select name="annee" aria-label="Année scolaire" onchange="this.form.submit()">
+      <% years.forEach(function (y) { %><option value="<%= y.id %>" <%= yearId === y.id ? 'selected' : '' %>><%- esc(y.label) %><%= y.is_current ? ' (en cours)' : '' %></option><% }) %>
+    </select>
+  </form>
+</div>
+
+<div class="grid-2">
+  <div>
+    <section class="card">
+      <div class="card-head"><h2>Classes de l'année</h2><span class="muted small"><%= classes.length %></span></div>
+      <% if (!classes.length) { %><div class="empty">Aucune classe pour cette année.</div><% } else { %>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Classe</th><th>Niveau</th><th>Effectif / capacité</th><th>État</th><th></th></tr></thead>
+          <tbody>
+            <% classes.forEach(function (c) { var full = c.enrolled >= c.capacity; %>
+              <tr>
+                <td><strong><%- esc(c.name) %></strong></td>
+                <td><%- esc(c.level_label) || '—' %></td>
+                <td><%= c.enrolled %> / <%= c.capacity %> <% if (full) { %><span class="badge badge-ko">complète</span><% } %></td>
+                <td><% if (c.is_archived) { %><span class="badge badge-neutral">archivée</span><% } else { %><span class="badge badge-ok">active</span><% } %></td>
+                <td>
+                  <details>
+                    <summary class="link" style="cursor:pointer;font-size:.83rem">Modifier</summary>
+                    <form method="post" action="/admin/classes/<%= c.id %>" class="stack" style="margin-top:10px;min-width:220px">
+                      <input type="hidden" name="_csrf" value="<%= csrf %>">
+                      <div class="field"><label>Nom</label><input name="name" value="<%- esc(c.name) %>" required maxlength="80"></div>
+                      <div class="field"><label>Capacité</label><input name="capacity" type="number" min="1" max="200" value="<%= c.capacity %>" required></div>
+                      <div class="field"><label>Niveau</label>
+                        <select name="level_id"><option value="">—</option>
+                          <% levels.forEach(function (l) { %><option value="<%= l.id %>" <%= c.level_id === l.id ? 'selected' : '' %>><%- esc(l.label) %></option><% }) %>
+                        </select>
+                      </div>
+                      <div class="form-actions">
+                        <button class="btn btn-primary btn-sm" type="submit">Enregistrer</button>
+                      </div>
+                    </form>
+                    <form method="post" action="/admin/classes/<%= c.id %>/archiver" style="margin-top:8px">
+                      <input type="hidden" name="_csrf" value="<%= csrf %>">
+                      <input type="hidden" name="archived" value="<%= c.is_archived ? '0' : '1' %>">
+                      <button class="btn btn-ghost btn-sm" type="submit"><%= c.is_archived ? 'Réactiver' : 'Archiver' %></button>
+                    </form>
+                    <form method="post" action="/admin/classes/<%= c.id %>/supprimer" style="margin-top:8px">
+                      <input type="hidden" name="_csrf" value="<%= csrf %>">
+                      <button class="btn btn-danger btn-sm" type="submit" data-confirm="Supprimer définitivement cette classe ? Seules les classes vides peuvent être supprimées.">Supprimer</button>
+                    </form>
+                  </details>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <% } %>
+    </section>
+  </div>
+
+  <div>
+    <section class="card">
+      <div class="card-head"><h2>Créer une classe</h2></div>
+      <form method="post" action="/admin/classes" class="stack">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="academic_year_id" value="<%= yearId %>">
+        <div class="field"><label for="cname">Nom de la classe *</label><input id="cname" name="name" required maxlength="80" placeholder="Ex. CP B"></div>
+        <div class="field"><label for="ccap">Capacité maximale *</label><input id="ccap" name="capacity" type="number" min="1" max="200" value="30" required></div>
+        <div class="field"><label for="clvl">Niveau associé</label>
+          <select id="clvl" name="level_id"><option value="">—</option>
+            <% levels.forEach(function (l) { %><option value="<%= l.id %>"><%- esc(l.label) %></option><% }) %>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Créer la classe</button>
+      </form>
+    </section>
+  </div>
+</div>

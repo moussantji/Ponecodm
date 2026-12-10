@@ -1,0 +1,87 @@
+<div class="page-head">
+  <div>
+    <h1>Notifications</h1>
+    <p class="muted">E-mail et SMS. Aucun envoi n'est simulé : sans fournisseur configuré, chaque message est enregistré avec le statut « skipped » et la raison.</p>
+  </div>
+</div>
+
+<div class="grid-2">
+  <section class="card">
+    <div class="card-head"><h2>Canaux</h2></div>
+    <form method="post" action="/admin/notifications/canaux" class="stack">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="switch"><input type="checkbox" name="notify_email_enabled" value="1" <%= emailEnabled ? 'checked' : '' %>> Activer les notifications e-mail</label>
+      <label class="switch"><input type="checkbox" name="notify_sms_enabled" value="1" <%= smsEnabled ? 'checked' : '' %>> Activer les notifications SMS</label>
+      <div class="alert <%= emailConfigured ? 'alert-ok' : 'alert-warn' %>">
+        Fournisseur e-mail (SMTP) : <strong><%= emailConfigured ? 'configuré' : 'non configuré' %></strong>
+        <% if (!emailConfigured) { %><br><small>Renseignez SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS et SMTP_FROM dans les variables d'environnement.</small><% } %>
+      </div>
+      <div class="alert <%= smsConfigured ? 'alert-ok' : 'alert-warn' %>">
+        Passerelle SMS : <strong><%= smsConfigured ? 'configurée' : 'non configurée' %></strong>
+        <% if (!smsConfigured) { %><br><small>Renseignez SMS_API_URL, SMS_API_KEY, SMS_SENDER, SMS_TO_PARAM et SMS_TEXT_PARAM.</small><% } %>
+      </div>
+      <button class="btn btn-primary btn-sm" type="submit">Enregistrer</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Variables de gabarit</h2></div>
+    <p class="muted small">Disponibles dans les messages :</p>
+    <div class="tag-list">
+      <% ['{{parent}}', '{{enfant}}', '{{reference}}', '{{motif}}', '{{classe}}', '{{lien}}'].forEach(function (v) { %><span class="tag"><%= v %></span><% }) %>
+    </div>
+    <p class="muted small" style="margin-top:14px">Les gabarits s'appliquent par événement et par canal. Vous pouvez désactiver un gabarit sans le supprimer.</p>
+    <table class="table" style="font-size:.8rem">
+      <tbody>
+        <% Object.keys(events).forEach(function (k) { %><tr><td><code><%= k %></code></td><td><%- esc(events[k]) %></td></tr><% }) %>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-head"><h2>Gabarits de messages</h2><span class="muted small"><%= templates.length %></span></div>
+  <% templates.forEach(function (t) { %>
+    <details class="doc-tile" style="display:block">
+      <summary style="cursor:pointer;display:flex;gap:10px;align-items:center">
+        <span class="ic"><%= t.channel === 'email' ? 'MAIL' : 'SMS' %></span>
+        <strong style="flex:1"><%- esc(events[t.event] || t.event) %></strong>
+        <% if (!t.is_active) { %><span class="badge badge-neutral">désactivé</span><% } %>
+        <span class="link">Modifier</span>
+      </summary>
+      <form method="post" action="/admin/notifications/<%= t.id %>" class="stack" style="margin-top:12px">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <% if (t.channel === 'email') { %>
+          <div class="field"><label>Objet</label><input name="subject" value="<%- esc(t.subject) %>" maxlength="300"></div>
+        <% } %>
+        <div class="field"><label>Message</label><textarea name="body" rows="6" maxlength="4000"><%- esc(t.body) %></textarea></div>
+        <label class="switch"><input type="checkbox" name="is_active" value="1" <%= t.is_active ? 'checked' : '' %>> Gabarit actif</label>
+        <button class="btn btn-primary btn-sm" type="submit">Enregistrer le gabarit</button>
+      </form>
+    </details>
+  <% }) %>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>Historique des envois</h2><span class="muted small">100 derniers</span></div>
+  <% if (!history.length) { %><div class="empty">Aucune notification enregistrée.</div><% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Date</th><th>Canal</th><th>Événement</th><th>Dossier</th><th>Destinataire</th><th>Statut</th><th>Détail</th></tr></thead>
+      <tbody>
+        <% history.forEach(function (n) { %>
+          <tr>
+            <td><%= fmtDateTime(n.created_at) %></td>
+            <td><%= n.channel === 'email' ? 'E-mail' : 'SMS' %></td>
+            <td><%- esc(events[n.event] || n.event) %></td>
+            <td><%- esc(n.reference) || '—' %></td>
+            <td><%- esc(n.recipient) || '—' %></td>
+            <td><span class="badge badge-<%= n.status === 'sent' ? 'ok' : (n.status === 'failed' ? 'ko' : 'warn') %>"><%= n.status %></span></td>
+            <td><small class="muted"><%- esc(n.error) %></small></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</section>

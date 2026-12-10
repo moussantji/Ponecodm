@@ -1,0 +1,28 @@
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <% if (school.logo) { %>
+        <img src="<%- esc(school.logo) %>" alt="Logo <%- esc(school.name) %>" class="brand-logo">
+      <% } else { %>
+        <span class="brand-mark" aria-hidden="true"><%- esc(school.name.trim().charAt(0) || 'F') %></span>
+      <% } %>
+      <span class="brand-text">
+        <strong><%- esc(school.name) %></strong>
+        <small><%- esc(school.tagline) %></small>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-controls="nav-principal" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav-principal" aria-label="Navigation principale">
+      <a href="/" class="<%= path === '/' ? 'active' : '' %>">Accueil</a>
+      <a href="/a-propos" class="<%= path === '/a-propos' ? 'active' : '' %>">À propos</a>
+      <a href="/filieres" class="<%= path.startsWith('/filieres') ? 'active' : '' %>">Nos filières</a>
+      <a href="/contact" class="<%= path === '/contact' ? 'active' : '' %>">Contact</a>
+      <a href="/suivi" class="<%= path === '/suivi' ? 'active' : '' %>">Suivre ma candidature</a>
+      <a href="/inscription" class="btn btn-primary btn-sm nav-cta">Inscrire mon enfant</a>
+    </nav>
+  </div>
+</header>

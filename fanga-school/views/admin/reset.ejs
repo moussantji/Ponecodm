@@ -1,0 +1,13 @@
+<h1>Nouveau mot de passe</h1>
+<% if (!valid) { %>
+  <div class="alert alert-err">Ce lien est invalide ou a expiré.</div>
+  <p class="auth-links"><a href="/admin/mot-de-passe-oublie">Demander un nouveau lien</a></p>
+<% } else { %>
+  <% if (errors && errors.list) { %><div class="alert alert-err"><ul><% errors.list.forEach(function (x) { %><li><%- esc(x) %></li><% }) %></ul></div><% } %>
+  <form method="post" action="/admin/reinitialiser" class="stack">
+    <input type="hidden" name="token" value="<%- esc(token) %>">
+    <div class="field"><label for="np">Nouveau mot de passe</label><input id="np" name="new_password" type="password" required minlength="10" autocomplete="new-password"><small class="muted">10 caractères minimum, avec lettres et chiffres.</small></div>
+    <div class="field"><label for="cp">Confirmation</label><input id="cp" name="confirm_password" type="password" required minlength="10" autocomplete="new-password"></div>
+    <button class="btn btn-primary btn-block" type="submit">Définir le mot de passe</button>
+  </form>
+<% } %>

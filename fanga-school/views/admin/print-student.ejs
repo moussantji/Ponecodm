@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Fiche élève — <%- esc(app.student_last_name) %> <%- esc(app.student_first_names) %></title>
+  <link rel="stylesheet" href="/css/print.css">
+</head>
+<body class="print-doc">
+  <header class="print-head">
+    <div class="print-brand">
+      <% if (school.logo) { %><img src="<%- esc(school.logo) %>" alt=""><% } %>
+      <div><h1><%- esc(school.name) %></h1><p><%- esc(school.tagline) %><% if (school.address) { %> · <%- esc(school.address) %><% } %></p></div>
+    </div>
+    <div class="print-meta">
+      <strong>Fiche individuelle de l'élève</strong>
+      <span>Année scolaire : <%- esc(year ? year.label : '—') %></span>
+      <span>Édité le <%= printedAt.toLocaleDateString('fr-FR') %></span>
+    </div>
+  </header>
+
+  <section class="print-student">
+    <div class="print-photo">
+      <% if (photo) { %><img src="/admin/documents/<%= photo.id %>/preview" alt="Photo de l'élève"><% } else { %><span>Photo</span><% } %>
+    </div>
+    <div>
+      <h2><%- esc(app.student_last_name.toUpperCase()) %> <%- esc(app.student_first_names) %></h2>
+      <p class="print-ref">N° d'inscription : <strong><%- esc(app.reference) %></strong></p>
+      <table class="print-info">
+        <tr><th>Date de naissance</th><td><%= fmtDate(app.student_dob) %></td><th>Lieu de naissance</th><td><%- esc(app.student_birth_place) %></td></tr>
+        <tr><th>Sexe</th><td><%= app.student_gender === 'fille' ? 'Fille' : 'Garçon' %></td><th>Niveau</th><td><%- esc(level ? level.label : '—') %></td></tr>
+        <tr><th>Classe</th><td><%- esc(cls ? cls.name : '—') %></td><th>Adresse</th><td><%- esc(app.student_address) %></td></tr>
+        <tr><th>Établissement précédent</th><td colspan="3"><%- esc(app.previous_school) || '—' %></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <h3 class="print-section">Parent / tuteur</h3>
+  <table class="print-info">
+    <tr><th>Nom complet</th><td><%- esc(parent ? parent.full_name : '—') %></td><th>Lien</th><td><%- esc(parent ? parent.relationship : '—') %></td></tr>
+    <tr><th>Téléphone</th><td><%- esc(parent ? parent.phone : '—') %><%- parent && parent.phone_alt ? ' / ' + esc(parent.phone_alt) : '' %></td><th>E-mail</th><td><%- esc(parent ? parent.email : '—') %></td></tr>
+    <tr><th>Adresse</th><td colspan="3"><%- esc(parent ? parent.address : '—') %></td></tr>
+  </table>
+
+  <h3 class="print-section">Attestation d'inscription</h3>
+  <p class="print-note">Nous attestons que l'élève désigné(e) ci-dessus est inscrit(e) dans notre établissement pour l'année scolaire <%- esc(year ? year.label : '—') %><%- cls ? ', en classe de ' + esc(cls.name) : '' %>.</p>
+
+  <div class="print-sign">
+    <div><span>Le responsable de l'établissement</span><div class="sign-line"></div></div>
+    <div><span>Cachet de l'établissement</span><div class="sign-line"></div></div>
+  </div>
+
+  <footer class="print-foot"><span><%- esc(school.name) %></span><span>Fiche générée par la plateforme d'inscription</span></footer>
+  <div class="print-actions no-print"><button onclick="window.print()">Imprimer</button><button onclick="window.close()">Fermer</button></div>
+  <script>window.addEventListener('load', function () { setTimeout(function () { window.print(); }, 400); });</script>
+</body>
+</html>

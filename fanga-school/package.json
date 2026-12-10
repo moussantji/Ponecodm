@@ -1,0 +1,25 @@
+{
+  "name": "fanga-school",
+  "version": "1.0.0",
+  "description": "Fanga School — plateforme d'inscription en ligne pour une école d'ingénierie primaire (site public + dossier parent + administration).",
+  "main": "src/server.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "init": "node src/db/seed.js",
+    "demo": "node src/db/seed.js --demo",
+    "reset": "node src/db/reset.js",
+    "test": "node tests/e2e.js"
+  },
+  "keywords": ["ecole", "inscription", "mali", "express", "open-source"],
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.22.3",
+    "helmet": "^7.2.0",
+    "morgan": "^1.12.1",
+    "multer": "^1.4.4",
+    "nodemailer": "^6.10.1"
+  }
+}

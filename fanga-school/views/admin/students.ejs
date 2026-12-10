@@ -1,0 +1,45 @@
+<div class="page-head">
+  <div>
+    <h1>Élèves admis</h1>
+    <p class="muted"><%= rows.length %> élève(s) dont la candidature a été acceptée.</p>
+  </div>
+  <div class="cell-actions no-print">
+    <a class="btn btn-ghost btn-sm" href="/admin/exports?annee=<%- esc(annee) %>&classe=<%- esc(classe) %>">Imprimer / exporter</a>
+  </div>
+</div>
+
+<form method="get" action="/admin/eleves" class="filters" style="margin-bottom:16px">
+  <select name="annee" aria-label="Année scolaire">
+    <option value="">Toutes les années</option>
+    <% years.forEach(function (y) { %><option value="<%= y.id %>" <%= annee === y.id ? 'selected' : '' %>><%- esc(y.label) %></option><% }) %>
+  </select>
+  <select name="classe" aria-label="Classe">
+    <option value="">Toutes les classes</option>
+    <% classes.forEach(function (c) { %><option value="<%= c.id %>" <%= classe === c.id ? 'selected' : '' %>><%- esc(c.name) %></option><% }) %>
+  </select>
+  <button class="btn btn-primary btn-sm" type="submit">Filtrer</button>
+</form>
+
+<div class="card">
+  <% if (!rows.length) { %><div class="empty">Aucun élève admis pour ces critères.</div><% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Photo</th><th>Élève</th><th>Référence</th><th>Classe</th><th>Année</th><th>Parent</th><th>Téléphone</th><th></th></tr></thead>
+      <tbody>
+        <% rows.forEach(function (a) { var ph = photoOf(a.id); %>
+          <tr>
+            <td><% if (ph) { %><img class="thumb" src="/admin/documents/<%= ph.id %>/preview" alt=""><% } else { %><span class="thumb"><%- esc((a.student_first_names || '?').charAt(0)) %></span><% } %></td>
+            <td><strong><%- esc(a.student_last_name) %></strong> <%- esc(a.student_first_names) %></td>
+            <td><%- esc(a.reference) %></td>
+            <td><% if (a.class_name) { %><%- esc(a.class_name) %><% } else { %><span class="badge badge-warn">Non affecté</span><% } %></td>
+            <td><%- esc(a.year_label) %></td>
+            <td><%- esc(a.parent_name) %></td>
+            <td><%- esc(a.parent_phone) %></td>
+            <td><a class="btn btn-ghost btn-sm" href="/admin/eleves/<%= a.id %>">Fiche</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</div>

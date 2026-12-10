@@ -1,0 +1,32 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<main id="contenu" class="apply">
+  <div class="container apply-inner">
+    <div class="success-card">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h1>Candidature envoyée</h1>
+      <p class="lead">Merci ! La demande d'inscription de <strong><%- esc(app.student_first_names) %> <%- esc(app.student_last_name) %></strong> a bien été enregistrée.</p>
+
+      <div class="credentials">
+        <div>
+          <span class="muted">Numéro de candidature</span>
+          <strong class="big-code" data-copy><%= reference %></strong>
+        </div>
+        <div>
+          <span class="muted">Code secret de suivi</span>
+          <strong class="big-code" data-copy><%= code %></strong>
+        </div>
+      </div>
+      <p class="alert alert-warn"><strong>Notez ces informations maintenant.</strong> Le code secret ne sera plus affiché. Ils vous permettront de suivre votre dossier sur la page « Suivre ma candidature ».</p>
+
+      <p>Votre paiement est actuellement <strong>en attente de vérification</strong>. L'inscription ne sera complète qu'après confirmation du paiement par l'administration.</p>
+
+      <div class="form-actions form-actions--center">
+        <a href="/suivi?ref=<%= encodeURIComponent(reference) %>" class="btn btn-primary">Suivre ma candidature</a>
+        <button type="button" class="btn btn-ghost" onclick="window.print()">Imprimer ce récapitulatif</button>
+        <a href="/" class="btn btn-ghost">Retour à l'accueil</a>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include('../../partials/footer') %>

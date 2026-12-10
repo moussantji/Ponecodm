@@ -1,0 +1,75 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<main id="contenu" class="apply">
+  <div class="container apply-inner">
+    <div class="apply-head">
+      <h1>Inscription en ligne</h1>
+      <p class="muted">Étape 5 sur 5 — vérifiez votre dossier avant la soumission définitive.</p>
+    </div>
+    <%- include('_steps') %>
+
+    <% if (errors.confirm) { %><div class="alert alert-err" role="alert"><%- esc(errors.confirm) %></div><% } %>
+
+    <div class="recap">
+      <section class="recap-block">
+        <div class="recap-head"><h2>Informations de l'élève</h2><a href="/inscription" class="link-edit">Modifier</a></div>
+        <dl class="recap-dl">
+          <dt>Nom</dt><dd><%- esc(state.app.student_last_name) %></dd>
+          <dt>Prénom(s)</dt><dd><%- esc(state.app.student_first_names) %></dd>
+          <dt>Naissance</dt><dd><%= fmtDate(state.app.student_dob) %> à <%- esc(state.app.student_birth_place) %></dd>
+          <dt>Sexe</dt><dd><%= state.app.student_gender === 'fille' ? 'Fille' : 'Garçon' %></dd>
+          <dt>Adresse</dt><dd><%- esc(state.app.student_address) %></dd>
+          <dt>Établissement précédent</dt><dd><%- esc(state.app.previous_school) || '—' %></dd>
+          <dt>Niveau souhaité</dt><dd><%- esc(level ? level.label : '—') %></dd>
+        </dl>
+      </section>
+
+      <section class="recap-block">
+        <div class="recap-head"><h2>Parent / tuteur</h2><a href="/inscription/parent" class="link-edit">Modifier</a></div>
+        <dl class="recap-dl">
+          <dt>Nom</dt><dd><%- esc(state.parent.full_name) %></dd>
+          <dt>Lien</dt><dd><%- esc(state.parent.relationship) %></dd>
+          <dt>Téléphone</dt><dd><%- esc(state.parent.phone) %><%- state.parent.phone_alt ? ' / ' + esc(state.parent.phone_alt) : '' %></dd>
+          <dt>E-mail</dt><dd><%- esc(state.parent.email) %></dd>
+          <dt>Adresse</dt><dd><%- esc(state.parent.address) %></dd>
+        </dl>
+      </section>
+
+      <section class="recap-block">
+        <div class="recap-head"><h2>Documents transmis</h2><a href="/inscription/documents" class="link-edit">Modifier</a></div>
+        <ul class="recap-docs">
+          <% state.requirements.forEach(function (r) { var d = state.docsByReq[r.id]; %>
+            <li>
+              <span class="<%= d ? 'ok' : 'ko' %>" aria-hidden="true"><%= d ? '✓' : '—' %></span>
+              <div><strong><%- esc(r.label) %></strong><br><small class="muted"><%- d ? esc(d.original_name) + ' · ' + fmtSize(d.size_bytes) : (r.is_required ? 'obligatoire — manquant' : 'facultatif — non fourni') %></small></div>
+            </li>
+          <% }) %>
+        </ul>
+      </section>
+
+      <section class="recap-block">
+        <div class="recap-head"><h2>Paiement</h2><a href="/inscription/paiement" class="link-edit">Modifier</a></div>
+        <dl class="recap-dl">
+          <dt>Moyen</dt><dd><%- esc(methods[state.app.payment_method] || '—') %></dd>
+          <dt>Montant</dt><dd><%= fmtMoney(state.app.payment_amount || school.feeAmount) %></dd>
+          <dt>Référence</dt><dd><%- esc(state.app.payment_reference) || '—' %></dd>
+          <dt>Preuve</dt><dd><%= state.app.payment_proof_path ? 'Fichier transmis ✓' : 'Aucune' %></dd>
+          <dt>Statut</dt><dd><span class="badge badge-warn">En attente de vérification</span></dd>
+        </dl>
+      </section>
+    </div>
+
+    <form method="post" action="/inscription/soumettre" class="form-card" data-submit-once>
+      <label class="check">
+        <input type="checkbox" name="confirm" value="1" required>
+        <span>Je certifie que les informations fournies sont exactes et je confirme ma demande d'inscription pour mon enfant. Je reconnais que la candidature ne sera complète qu'après vérification du paiement par l'établissement.</span>
+      </label>
+      <p class="muted small">Après soumission, un numéro de candidature unique et un code secret de suivi vous seront communiqués. Conservez-les précieusement.</p>
+      <div class="form-actions">
+        <a href="/inscription/paiement" class="btn btn-ghost">← Retour</a>
+        <button class="btn btn-primary btn-lg" type="submit">Soumettre ma candidature</button>
+      </div>
+    </form>
+  </div>
+</main>
+<%- include('../../partials/footer') %>

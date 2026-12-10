@@ -1,0 +1,73 @@
+<div class="page-head">
+  <div>
+    <h1>Impression &amp; export</h1>
+    <p class="muted">Générez les listes administratives officielles : liste générale, liste par classe, fiches individuelles.</p>
+  </div>
+</div>
+
+<form method="get" action="/admin/exports" class="filters" style="margin-bottom:16px">
+  <select name="annee" aria-label="Année scolaire">
+    <option value="">Année en cours</option>
+    <% years.forEach(function (y) { %><option value="<%= y.id %>" <%= annee === y.id ? 'selected' : '' %>><%- esc(y.label) %></option><% }) %>
+  </select>
+  <select name="classe" aria-label="Classe">
+    <option value="">Toutes les classes</option>
+    <% classes.forEach(function (c) { %><option value="<%= c.id %>" <%= classe === c.id ? 'selected' : '' %>><%- esc(c.name) %></option><% }) %>
+  </select>
+  <label class="switch"><input type="checkbox" name="photos" value="1" <%= photos ? 'checked' : '' %>> Afficher les photos à l'impression</label>
+  <button class="btn btn-primary btn-sm" type="submit">Actualiser</button>
+</form>
+
+<div class="grid-3">
+  <div class="card">
+    <h2>Liste des élèves</h2>
+    <p class="muted small"><%= rows.length %> élève(s) — <%- esc(year ? year.label : 'année en cours') %><%- cls ? ' · ' + esc(cls.name) : '' %>.</p>
+    <div class="form-actions">
+      <a class="btn btn-primary btn-sm" href="/admin/exports/imprimer?annee=<%- esc(annee) %>&classe=<%- esc(classe) %>&photos=<%= photos ? '1' : '0' %>" target="_blank" rel="noopener">Imprimer</a>
+      <a class="btn btn-ghost btn-sm" href="/admin/exports/pdf?annee=<%- esc(annee) %>&classe=<%- esc(classe) %>">PDF</a>
+      <a class="btn btn-ghost btn-sm" href="/admin/exports/csv?annee=<%- esc(annee) %>&classe=<%- esc(classe) %>">CSV / Excel</a>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Listes par classe</h2>
+    <ul style="list-style:none;padding:0;margin:0;font-size:.88rem">
+      <% classes.forEach(function (c) { %>
+        <li style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)">
+          <span><%- esc(c.name) %></span>
+          <a class="link" href="/admin/exports/imprimer?classe=<%= c.id %>&photos=1" target="_blank" rel="noopener">Imprimer</a>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Fiches individuelles</h2>
+    <p class="muted small">Ouvrez la fiche d'un élève puis utilisez « Imprimer la fiche ».</p>
+    <a class="btn btn-ghost btn-sm" href="/admin/eleves">Voir les élèves</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h2>Aperçu de la liste</h2><span class="muted small">Le document imprimé comporte le logo/nom de l'établissement, l'année et la date d'édition.</span></div>
+  <% if (!rows.length) { %><div class="empty">Aucun élève admis pour ces critères.</div><% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>N°</th><th>Photo</th><th>Nom et prénom</th><th>N° d'inscription</th><th>Classe</th><th>Naissance</th><th>Parent</th><th>Téléphone</th><th></th></tr></thead>
+      <tbody>
+        <% rows.forEach(function (a, i) { var ph = photoOf(a.id); %>
+          <tr>
+            <td><%= i + 1 %></td>
+            <td><% if (ph) { %><img class="thumb" src="/admin/documents/<%= ph.id %>/preview" alt=""><% } else { %><span class="thumb"><%- esc((a.student_first_names || '?').charAt(0)) %></span><% } %></td>
+            <td><strong><%- esc(a.student_last_name.toUpperCase()) %></strong> <%- esc(a.student_first_names) %></td>
+            <td><%- esc(a.reference) %></td>
+            <td><%- esc(a.class_name) || '—' %></td>
+            <td><%= fmtDate(a.student_dob) %></td>
+            <td><%- esc(a.parent_name) %></td>
+            <td><%- esc(a.parent_phone) %></td>
+            <td><a class="link" href="/admin/eleves/<%= a.id %>/imprimer" target="_blank" rel="noopener">Fiche</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</div>

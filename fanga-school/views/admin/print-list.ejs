@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Liste des élèves — <%- esc(school.name) %></title>
+  <link rel="stylesheet" href="/css/print.css">
+</head>
+<body class="print-doc">
+  <header class="print-head">
+    <div class="print-brand">
+      <% if (school.logo) { %><img src="<%- esc(school.logo) %>" alt=""><% } %>
+      <div>
+        <h1><%- esc(school.name) %></h1>
+        <p><%- esc(school.tagline) %><% if (school.address) { %> · <%- esc(school.address) %><% } %></p>
+      </div>
+    </div>
+    <div class="print-meta">
+      <strong>Liste des élèves inscrits</strong>
+      <span>Année scolaire : <%- esc(year ? year.label : '—') %></span>
+      <span><%- cls ? 'Classe : ' + esc(cls.name) : 'Toutes les classes' %></span>
+      <span>Édité le <%= printedAt.toLocaleDateString('fr-FR') %> à <%= printedAt.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) %></span>
+    </div>
+  </header>
+
+  <table class="print-table">
+    <thead>
+      <tr>
+        <th style="width:28px">N°</th>
+        <% if (withPhotos) { %><th style="width:44px">Photo</th><% } %>
+        <th>Nom et prénom</th>
+        <th style="width:100px">N° inscription</th>
+        <th style="width:64px">Classe</th>
+        <th style="width:80px">Naissance</th>
+        <th>Parent / tuteur</th>
+        <th style="width:110px">Téléphone</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% rows.forEach(function (a, i) { var ph = withPhotos ? photoOf(a.id) : null; %>
+        <tr>
+          <td><%= i + 1 %></td>
+          <% if (withPhotos) { %><td><% if (ph) { %><img class="print-thumb" src="/admin/documents/<%= ph.id %>/preview" alt=""><% } %></td><% } %>
+          <td><strong><%- esc(a.student_last_name.toUpperCase()) %></strong> <%- esc(a.student_first_names) %></td>
+          <td><%- esc(a.reference) %></td>
+          <td><%- esc(a.class_name) || '—' %></td>
+          <td><%= fmtDate(a.student_dob) %></td>
+          <td><%- esc(a.parent_name) %></td>
+          <td><%- esc(a.parent_phone) %></td>
+        </tr>
+      <% }) %>
+      <% if (!rows.length) { %><tr><td colspan="8" style="text-align:center;padding:20px">Aucun élève enregistré pour ces critères.</td></tr><% } %>
+    </tbody>
+  </table>
+
+  <footer class="print-foot">
+    <span><%= rows.length %> élève(s)</span>
+    <span>Document généré par la plateforme <%- esc(school.name) %></span>
+  </footer>
+  <div class="print-actions no-print">
+    <button onclick="window.print()">Imprimer</button>
+    <button onclick="window.close()">Fermer</button>
+  </div>
+  <script>window.addEventListener('load', function () { if (new URLSearchParams(location.search).get('auto') !== '0') setTimeout(function () { window.print(); }, 400); });</script>
+</body>
+</html>

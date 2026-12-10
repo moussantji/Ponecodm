@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== 'undefined' && title ? title + ' — ' + school.name : school.name %></title>
+  <meta name="description" content="<%- esc(typeof description !== 'undefined' ? description : content('home_intro').slice(0,155)) %>">
+  <meta name="theme-color" content="<%- esc(school.primary) %>">
+  <link rel="stylesheet" href="/css/site.css">
+  <style>
+    :root{
+      --primary: <%= school.primary %>;
+      --accent: <%= school.accent %>;
+    }
+  </style>
+  <link rel="icon" href="<%- esc(school.logo || '/img/favicon.svg') %>">
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+<a href="#contenu" class="skip-link">Aller au contenu</a>

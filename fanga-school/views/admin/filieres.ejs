@@ -1,0 +1,46 @@
+<div class="page-head">
+  <div>
+    <h1>Filières &amp; réalisations</h1>
+    <p class="muted">Six filières par défaut. Ajoutez, modifiez, désactivez ou supprimez, et gérez les galeries de chaque atelier.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h2>Filières</h2><span class="muted small"><%= filieres.length %></span></div>
+  <% if (!filieres.length) { %><div class="empty">Aucune filière.</div><% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Image</th><th>Nom</th><th>Descriptif court</th><th>Médias</th><th>Ordre</th><th>État</th><th></th></tr></thead>
+      <tbody>
+        <% filieres.forEach(function (f) { %>
+          <tr>
+            <td><% if (f.cover_image) { %><img class="thumb" src="<%- esc(f.cover_image) %>" alt=""><% } else { %><span class="thumb"><%- esc(f.name.charAt(0)) %></span><% } %></td>
+            <td><strong><%- esc(f.name) %></strong><br><small class="muted">/filieres/<%- esc(f.slug) %></small></td>
+            <td><%- esc(f.short_desc) %></td>
+            <td><%= f.media_count %></td>
+            <td><%= f.sort_order %></td>
+            <td><% if (f.is_active) { %><span class="badge badge-ok">publiée</span><% } else { %><span class="badge badge-neutral">masquée</span><% } %></td>
+            <td><a class="btn btn-ghost btn-sm" href="/admin/filieres/<%= f.id %>">Gérer</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</div>
+
+<div class="card">
+  <div class="card-head"><h2>Ajouter une filière</h2></div>
+  <form method="post" action="/admin/filieres" enctype="multipart/form-data" class="stack">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="field-row">
+      <div class="field"><label for="fn">Nom de la filière *</label><input id="fn" name="name" required maxlength="120"></div>
+      <div class="field"><label for="fs">Identifiant d'URL (facultatif)</label><input id="fs" name="slug" maxlength="80" placeholder="ex. menuiserie-bois"></div>
+    </div>
+    <div class="field"><label for="fsd">Description courte (affichée sur les cartes)</label><input id="fsd" name="short_desc" maxlength="300"></div>
+    <div class="field"><label for="fd">Description complète</label><textarea id="fd" name="description" maxlength="5000" rows="5"></textarea></div>
+    <div class="field"><label for="fc">Image principale</label><input id="fc" name="cover" type="file" accept="image/jpeg,image/png,image/webp"></div>
+    <label class="switch"><input type="checkbox" name="is_active" value="1" checked> Publier immédiatement</label>
+    <button class="btn btn-primary" type="submit">Créer la filière</button>
+  </form>
+</div>

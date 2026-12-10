@@ -1,0 +1,91 @@
+<%
+  var values = typeof values !== 'undefined' ? values : {};
+  var errors = typeof errors !== 'undefined' ? errors : {};
+  function v(k) { return values && values[k] !== undefined && values[k] !== null ? values[k] : ''; }
+  function e(k) { return errors && errors[k] ? errors[k] : ''; }
+%>
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<%
+  var levels = state.levels;
+%>
+<main id="contenu" class="apply">
+  <div class="container apply-inner">
+    <div class="apply-head">
+      <h1>Inscription en ligne</h1>
+      <p class="muted">Étape 1 sur 5 — informations sur l'élève. Vos réponses sont enregistrées automatiquement, vous pouvez reprendre plus tard.</p>
+    </div>
+    <%- include('_steps') %>
+
+    <form method="post" action="/inscription" class="form-card stack" novalidate data-validate-form>
+      <% if (flash.err) { %><div class="alert alert-err" role="alert"><%- esc(flash.err) %></div><% } %>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="student_last_name">Nom de famille *</label>
+          <input id="student_last_name" name="student_last_name" value="<%- esc(v('student_last_name') || '') %>" required maxlength="120" autocomplete="family-name" aria-describedby="e-last">
+          <small class="field-error" id="e-last"><%- esc(e('student_last_name') || '') %></small>
+        </div>
+        <div class="field">
+          <label for="student_first_names">Prénom(s) *</label>
+          <input id="student_first_names" name="student_first_names" value="<%- esc(v('student_first_names') || '') %>" required maxlength="160" autocomplete="given-name" aria-describedby="e-first">
+          <small class="field-error" id="e-first"><%- esc(e('student_first_names') || '') %></small>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="student_dob">Date de naissance *</label>
+          <input id="student_dob" name="student_dob" type="date" value="<%- esc(v('student_dob') || '') %>" required max="<%= new Date().toISOString().slice(0,10) %>" aria-describedby="e-dob">
+          <small class="field-error" id="e-dob"><%- esc(e('student_dob') || '') %></small>
+        </div>
+        <div class="field">
+          <label for="student_gender">Sexe *</label>
+          <select id="student_gender" name="student_gender" required aria-describedby="e-gender">
+            <option value="">— Sélectionner —</option>
+            <option value="fille" <%= v('student_gender') === 'fille' ? 'selected' : '' %>>Fille</option>
+            <option value="garcon" <%= v('student_gender') === 'garcon' ? 'selected' : '' %>>Garçon</option>
+          </select>
+          <small class="field-error" id="e-gender"><%- esc(e('student_gender') || '') %></small>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="student_birth_place">Lieu de naissance *</label>
+          <input id="student_birth_place" name="student_birth_place" value="<%- esc(v('student_birth_place') || '') %>" required maxlength="160" aria-describedby="e-birthplace">
+          <small class="field-error" id="e-birthplace"><%- esc(e('student_birth_place') || '') %></small>
+        </div>
+        <div class="field">
+          <label for="level_id">Niveau / classe souhaitée *</label>
+          <select id="level_id" name="level_id" required aria-describedby="e-level">
+            <option value="">— Sélectionner —</option>
+            <% levels.forEach(function (l) { %>
+              <option value="<%= l.id %>" <%= String(v('level_id')) === String(l.id) ? 'selected' : '' %>><%- esc(l.label) %></option>
+            <% }) %>
+          </select>
+          <small class="field-error" id="e-level"><%- esc(e('level_id') || '') %></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="student_address">Adresse de résidence *</label>
+        <input id="student_address" name="student_address" value="<%- esc(v('student_address') || '') %>" required maxlength="300" autocomplete="street-address" aria-describedby="e-addr">
+        <small class="field-error" id="e-addr"><%- esc(e('student_address') || '') %></small>
+      </div>
+
+      <div class="field">
+        <label for="previous_school">Établissement scolaire précédent <span class="muted">(le cas échéant)</span></label>
+        <input id="previous_school" name="previous_school" value="<%- esc(v('previous_school') || '') %>" maxlength="160">
+      </div>
+
+      <p class="notice">La filière n'est pas demandée à l'inscription : les élèves découvrent les six ateliers, puis l'équipe pédagogique accompagne leurs affinités.</p>
+
+      <div class="form-actions">
+        <a href="/" class="btn btn-ghost">Annuler</a>
+        <button class="btn btn-primary" type="submit">Continuer →</button>
+      </div>
+    </form>
+  </div>
+</main>
+<%- include('../../partials/footer') %>

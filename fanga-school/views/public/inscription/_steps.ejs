@@ -1,0 +1,12 @@
+<nav class="stepper" aria-label="Progression de l'inscription">
+  <% var labels = ['Élève', 'Parent / tuteur', 'Documents', 'Paiement', 'Récapitulatif']; %>
+  <% labels.forEach(function (label, i) { var n = i + 1; %>
+    <div class="stepper-item <%= n === step ? 'current' : (n < step ? 'done' : '') %>" <%= n === step ? 'aria-current="step"' : '' %>>
+      <span class="stepper-dot"><%= n < step ? '✓' : n %></span>
+      <span class="stepper-label"><%= label %></span>
+    </div>
+  <% }) %>
+</nav>
+<div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="<%= step %>" aria-label="Étape <%= step %> sur 5">
+  <span style="width:<%= (step / 5) * 100 %>%"></span>
+</div>

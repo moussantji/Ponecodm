@@ -1,0 +1,58 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<%
+  var requirements = state.requirements;
+  var docsByReq = state.docsByReq;
+%>
+<main id="contenu" class="apply">
+  <div class="container apply-inner">
+    <div class="apply-head">
+      <h1>Inscription en ligne</h1>
+      <p class="muted">Étape 3 sur 5 — documents. Formats acceptés : JPG, JPEG, PNG et PDF. Taille maximale : 8 Mo par fichier.</p>
+    </div>
+    <%- include('_steps') %>
+
+    <% if (errors.documents) { %><div class="alert alert-err" role="alert"><%- esc(errors.documents) %></div><% } %>
+    <% if (flash.err) { %><div class="alert alert-err" role="alert"><%- esc(flash.err) %></div><% } %>
+
+    <div class="doc-list">
+      <% requirements.forEach(function (r, i) { var d = docsByReq[r.id]; %>
+        <div class="doc-card <%= d ? 'is-uploaded' : '' %>" data-doc-card data-req-id="<%= r.id %>">
+          <div class="doc-head">
+            <div>
+              <h2><%- esc(r.label) %> <% if (r.is_required) { %><span class="req">obligatoire</span><% } else { %><span class="opt">facultatif</span><% } %></h2>
+              <% if (r.help_text) { %><p class="muted"><%- esc(r.help_text) %></p><% } %>
+            </div>
+            <span class="doc-state" data-doc-state><%= d ? 'Envoyé' : 'À fournir' %></span>
+          </div>
+
+          <div class="doc-body">
+            <label class="dropzone" data-dropzone>
+              <input type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" data-doc-input data-req-id="<%= r.id %>" data-url="/inscription/documents/<%= r.id %>" hidden>
+              <span class="dz-icon" aria-hidden="true">⬆</span>
+              <span class="dz-text"><strong data-dz-label><%- d ? esc(d.original_name) : 'Choisir un fichier ou prendre une photo' %></strong></span>
+              <small class="dz-hint">JPG, JPEG, PNG, PDF — 8 Mo max.</small>
+            </label>
+            <div class="doc-actions">
+              <% if (d) { %>
+                <a class="btn btn-ghost btn-sm" href="/inscription/apercu/<%= d.id %>" target="_blank" rel="noopener">Prévisualiser</a>
+                <span class="muted doc-size"><%= fmtSize(d.size_bytes) %></span>
+              <% } else { %>
+                <span class="muted doc-size" data-doc-size></span>
+              <% } %>
+            </div>
+            <p class="doc-error" data-doc-error role="alert"></p>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <% if (!requirements.length) { %><div class="alert alert-info">Aucun document n'est exigé pour le moment.</div><% } %>
+
+    <form method="post" action="/inscription/documents" class="form-actions form-actions--bottom">
+      <a href="/inscription/parent" class="btn btn-ghost">← Retour</a>
+      <button class="btn btn-primary" type="submit">Continuer →</button>
+    </form>
+  </div>
+</main>
+<%- include('../../partials/footer') %>

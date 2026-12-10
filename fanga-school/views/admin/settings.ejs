@@ -1,0 +1,50 @@
+<div class="page-head">
+  <div>
+    <h1>Paramètres généraux</h1>
+    <p class="muted">Identité visuelle, coordonnées, paiement, sécurité. Les modifications sont immédiatement visibles sur le site public.</p>
+  </div>
+</div>
+
+<form method="post" action="/admin/parametres" enctype="multipart/form-data" class="stack">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% groups.forEach(function (g) { %>
+    <section class="card">
+      <div class="card-head"><h2><%- esc(g.title) %></h2></div>
+      <div class="grid-2">
+        <% g.fields.forEach(function (f) { %>
+          <div class="field" style="<%= f.type === 'textarea' ? 'grid-column:1/-1' : '' %>">
+            <label for="s-<%= f.key %>"><%- esc(f.label) %></label>
+            <% if (f.type === 'logo') { %>
+              <% if (values.school_logo) { %>
+                <img src="<%- esc(values.school_logo) %>" alt="Logo actuel" style="height:64px;width:auto;margin-bottom:8px;border-radius:8px;background:#fff;padding:4px;border:1px solid var(--line)">
+                <label class="switch"><input type="checkbox" name="remove_logo" value="1"> Supprimer le logo actuel</label>
+              <% } %>
+              <input id="s-<%= f.key %>" name="logo_file" type="file" accept="image/png,image/jpeg,image/webp">
+              <small><%- esc(f.help) %></small>
+            <% } else if (f.type === 'textarea') { %>
+              <textarea id="s-<%= f.key %>" name="<%= f.key %>" rows="4" maxlength="4000"><%- esc(values[f.key]) %></textarea>
+            <% } else if (f.type === 'switch') { %>
+              <label class="switch"><input type="checkbox" name="<%= f.key %>" value="1" <%= values[f.key] === '1' ? 'checked' : '' %>> Activé</label>
+            <% } else if (f.type === 'color') { %>
+              <input id="s-<%= f.key %>" name="<%= f.key %>" type="color" value="<%- esc(values[f.key] || '#0E5A46') %>" style="height:44px;padding:4px">
+            <% } else { %>
+              <input id="s-<%= f.key %>" name="<%= f.key %>" value="<%- esc(values[f.key] || '') %>" type="<%= f.type === 'number' ? 'number' : 'text' %>" maxlength="400">
+            <% } %>
+            <% if (f.help && f.type !== 'logo') { %><small><%- esc(f.help) %></small><% } %>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+  <% }) %>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">Enregistrer les paramètres</button></div>
+</form>
+
+<section class="card">
+  <div class="card-head"><h2>Informations techniques</h2></div>
+  <dl class="dl">
+    <dt>Stockage public</dt><dd><code>storage/public/uploads</code> (images du site)</dd>
+    <dt>Stockage privé</dt><dd><code>storage/private</code> (documents élèves et preuves — non accessibles publiquement)</dd>
+    <dt>Base de données</dt><dd><code>storage/data/fanga.db</code> (SQLite)</dd>
+    <dt>Variables d'environnement</dt><dd>Voir <code>docs/DEPLOIEMENT.md</code></dd>
+  </dl>
+</section>

@@ -1,0 +1,71 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="contenu">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Notre établissement</span>
+      <h1>À propos de <%- esc(school.name) %></h1>
+      <p class="lead"><%- esc(school.tagline) %> — un cursus primaire complet, enrichi d'une initiation pratique aux métiers techniques.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split-copy">
+        <span class="eyebrow">Notre histoire</span>
+        <h2>Une école née d'un besoin concret</h2>
+        <p class="rich"><%- esc(content('about_history')).replace(/\n/g, '<br>') %></p>
+      </div>
+      <div class="split-media">
+        <img src="/uploads/demo/electromecanique.jpg" alt="Élèves en atelier d'électromécanique" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="cards-3">
+        <article data-reveal class="value-card ">
+          <h2>Notre vision</h2>
+          <p><%- esc(content('about_vision')) %></p>
+        </article>
+        <article data-reveal class="value-card ">
+          <h2>Notre mission</h2>
+          <p><%- esc(content('about_mission')) %></p>
+        </article>
+        <article data-reveal class="value-card ">
+          <h2>Notre approche</h2>
+          <p><%- esc(content('about_approach')) %></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--reverse">
+      <div class="split-copy">
+        <span class="eyebrow">Sur le terrain</span>
+        <h2>L'initiation pratique, pilier du cursus</h2>
+        <p>Les élèves alternent enseignement fondamental et séances d'atelier. Les projets sont courts, concrets et toujours présentés à la classe ou aux familles.</p>
+        <ul class="check-list">
+          <li>Sécurité d'abord : équipements de protection, encadrement par des artisans et enseignants formés.</li>
+          <li>Progressivité : du geste simple à la réalisation complète, adaptée à l'âge.</li>
+          <li>Réalisations conservées et exposées : la fierté comme moteur d'apprentissage.</li>
+          <li>Ouverture aux métiers : rencontre avec des professionnels du territoire.</li>
+        </ul>
+        <a href="/filieres" class="btn btn-primary">Découvrir les six filières</a>
+      </div>
+      <div class="split-media">
+        <img src="/uploads/demo/menuiserie-bois.jpg" alt="Élèves en atelier de menuiserie bois" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-band-inner">
+      <div><h2>Prochaines inscriptions</h2><p>Les demandes se font entièrement en ligne, avec transmission des documents et paiement des frais de traitement.</p></div>
+      <div class="cta-band-actions"><a href="/inscription" class="btn btn-accent btn-lg">Inscrire mon enfant</a></div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,14 @@
+node_modules/
+.env
+storage/data/*.db
+storage/data/*.db-wal
+storage/data/*.db-shm
+storage/private/applications/
+storage/private/payments/
+storage/public/uploads/logo/
+storage/public/uploads/filieres/
+storage/public/uploads/galeries/
+!storage/private/demo/
+!storage/public/uploads/demo/
+npm-debug.log*
+.DS_Store

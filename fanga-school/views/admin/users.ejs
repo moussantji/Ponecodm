@@ -1,0 +1,118 @@
+<div class="page-head">
+  <div>
+    <h1>Comptes administrateurs</h1>
+    <p class="muted">Deux niveaux : super administrateur (tous les droits) et administrateur (permissions accordées). Il reste toujours au moins un super administrateur actif.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Nom</th><th>E-mail</th><th>Rôle</th><th>État</th><th>Dernière connexion</th><th>Créé le</th><th></th></tr></thead>
+      <tbody>
+        <% users.forEach(function (u) { %>
+          <tr>
+            <td><strong><%- esc(u.full_name) %></strong><% if (u.id === user.id) { %> <span class="badge badge-neutral">vous</span><% } %></td>
+            <td><%- esc(u.email) %><% if (u.must_change_password) { %><br><small class="badge badge-warn">mot de passe à changer</small><% } %></td>
+            <td><% if (u.role_code === 'super_admin') { %><span class="badge badge-ok">super administrateur</span><% } else { %><span class="badge badge-neutral">administrateur</span><% } %></td>
+            <td><% if (u.is_active) { %><span class="badge badge-ok">actif</span><% } else { %><span class="badge badge-ko">désactivé</span><% } %></td>
+            <td><%= u.last_login_at ? fmtDateTime(u.last_login_at) : '—' %></td>
+            <td><%= fmtDate(u.created_at) %></td>
+            <td>
+              <details>
+                <summary class="link" style="cursor:pointer;font-size:.83rem">Gérer</summary>
+                <div style="margin-top:10px;min-width:260px">
+                  <form method="post" action="/admin/utilisateurs/<%= u.id %>" class="stack">
+                    <input type="hidden" name="_csrf" value="<%= csrf %>">
+                    <div class="field"><label>Nom complet</label><input name="full_name" value="<%- esc(u.full_name) %>" required maxlength="140"></div>
+                    <div class="field"><label>Rôle</label>
+                      <select name="role_id">
+                        <% roles.forEach(function (r) { if (r.code === 'super_admin' && user.role_code !== 'super_admin') return; %>
+                          <option value="<%= r.id %>" <%= u.role_id === r.id ? 'selected' : '' %>><%- esc(r.name) %></option>
+                        <% }) %>
+                      </select>
+                    </div>
+                    <button class="btn btn-primary btn-sm" type="submit">Enregistrer</button>
+                  </form>
+                  <form method="post" action="/admin/utilisateurs/<%= u.id %>/statut" style="margin-top:8px">
+                    <input type="hidden" name="_csrf" value="<%= csrf %>">
+                    <input type="hidden" name="active" value="<%= u.is_active ? '0' : '1' %>">
+                    <button class="btn btn-ghost btn-sm" type="submit" data-confirm="<%- esc(u.is_active ? 'Désactiver ce compte ?' : 'Réactiver ce compte ?') %>"><%= u.is_active ? 'Désactiver' : 'Réactiver' %></button>
+                  </form>
+                  <form method="post" action="/admin/utilisateurs/<%= u.id %>/supprimer" style="margin-top:8px">
+                    <input type="hidden" name="_csrf" value="<%= csrf %>">
+                    <button class="btn btn-danger btn-sm" type="submit" data-confirm="Supprimer définitivement ce compte ?">Supprimer</button>
+                  </form>
+                </div>
+              </details>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="grid-2">
+  <section class="card">
+    <div class="card-head"><h2>Créer un administrateur</h2></div>
+    <form method="post" action="/admin/utilisateurs" class="stack">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="field"><label for="n">Nom complet *</label><input id="n" name="full_name" required maxlength="140"></div>
+      <div class="field"><label for="e">E-mail *</label><input id="e" name="email" type="email" required maxlength="160"></div>
+      <div class="field"><label for="r">Rôle *</label>
+        <select id="r" name="role_id" required>
+          <% roles.forEach(function (r) { if (r.code === 'super_admin' && user.role_code !== 'super_admin') return; %>
+            <option value="<%= r.id %>"><%- esc(r.name) %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="field"><label for="p">Mot de passe provisoire *</label><input id="p" name="password" type="password" required minlength="10" autocomplete="new-password"><small>10 caractères minimum, lettres et chiffres. Changement imposé à la première connexion.</small></div>
+      <button class="btn btn-primary" type="submit">Créer le compte</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Permissions par rôle</h2></div>
+    <table class="table" style="font-size:.8rem">
+      <thead><tr><th>Permission</th><% roles.forEach(function (r) { %><th style="width:90px;text-align:center"><%- esc(r.name) %></th><% }) %></tr></thead>
+      <tbody>
+        <% var prevGroup = ''; perms.forEach(function (p) { %>
+          <% if (p.group_label !== prevGroup) { prevGroup = p.group_label; %>
+            <tr><td colspan="<%= roles.length + 1 %>" style="background:#F4F7F5;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)"><%- esc(p.group_label) %></td></tr>
+          <% } %>
+          <tr>
+            <td><%- esc(p.label) %></td>
+            <% roles.forEach(function (r) { var has = rolePerms.some(function (rp) { return rp.role_id === r.id && rp.permission_id === p.id; }); %>
+              <td style="text-align:center"><%= has ? '✓' : '—' %></td>
+            <% }) %>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <p class="muted small" style="margin-top:12px">Le super administrateur dispose automatiquement de toutes les permissions.</p>
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-head"><h2>Permissions individuelles</h2><span class="muted small">Super administrateur uniquement</span></div>
+  <% if (user.role_code !== 'super_admin') { %>
+    <p class="muted">Seul un super administrateur peut accorder des permissions individuelles.</p>
+  <% } else { %>
+    <p class="muted small">Ces permissions s'ajoutent à celles du rôle, pour un administrateur donné.</p>
+    <% users.filter(function (u) { return u.role_code !== 'super_admin'; }).forEach(function (u) { %>
+      <details style="border-bottom:1px solid var(--line);padding:10px 0">
+        <summary style="cursor:pointer"><strong><%- esc(u.full_name) %></strong> <span class="muted small"><%- esc(u.email) %></span></summary>
+        <form method="post" action="/admin/utilisateurs/<%= u.id %>/permissions" class="stack" style="margin-top:10px">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <div class="pill-group">
+            <% perms.forEach(function (p) { var has = userPerms.some(function (up) { return up.user_id === u.id && up.permission_id === p.id; }); %>
+              <label><input type="checkbox" name="perms" value="<%= p.id %>" <%= has ? 'checked' : '' %>> <%- esc(p.label) %></label>
+            <% }) %>
+          </div>
+          <button class="btn btn-primary btn-sm" type="submit" style="margin-top:10px">Enregistrer les permissions</button>
+        </form>
+      </details>
+    <% }) %>
+  <% } %>
+</section>

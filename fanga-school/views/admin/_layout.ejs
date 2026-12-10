@@ -1,0 +1,60 @@
+<%- include('_head') %>
+<% var navItems = [
+  { href: '/admin', label: 'Tableau de bord', icon: '◫' },
+  { href: '/admin/candidatures', label: 'Candidatures', icon: '▤', perm: 'applications.view' },
+  { href: '/admin/paiements', label: 'Paiements', icon: '◧', perm: 'payments.verify' },
+  { href: '/admin/eleves', label: 'Élèves', icon: '◉', perm: 'students.manage' },
+  { href: '/admin/classes', label: 'Classes', icon: '▦', perm: 'classes.manage' },
+  { href: '/admin/annees', label: 'Années scolaires', icon: '⌛', perm: 'classes.manage' },
+  { href: '/admin/exports', label: 'Impression & export', icon: '⇩', perm: 'exports.run' },
+  { href: '/admin/filieres', label: 'Filières & réalisations', icon: '▩', perm: 'filieres.manage' },
+  { href: '/admin/contenus', label: 'Contenus du site', icon: '¶', perm: 'content.manage' },
+  { href: '/admin/documents-requis', label: 'Documents exigés', icon: '▣', perm: 'documents.manage' },
+  { href: '/admin/notifications', label: 'Notifications', icon: '✉', perm: 'notifications.manage' },
+  { href: '/admin/parametres', label: 'Paramètres', icon: '⚙', perm: 'settings.manage' },
+  { href: '/admin/utilisateurs', label: 'Administrateurs', icon: '◈', perm: 'users.manage' },
+  { href: '/admin/journal', label: "Journal d'activité", icon: '⏱', perm: 'logs.view' }
+]; %>
+<div class="admin-shell">
+  <aside class="admin-side" id="admin-side">
+    <a class="admin-brand" href="/admin">
+      <% if (school.logo) { %><img src="<%- esc(school.logo) %>" alt="" class="admin-logo"><% } else { %><span class="brand-mark"><%- esc(school.name.trim().charAt(0) || 'F') %></span><% } %>
+      <span><strong><%- esc(school.name) %></strong><small>Administration</small></span>
+    </a>
+    <nav class="admin-nav" aria-label="Navigation administration">
+      <% navItems.forEach(function (item) { if (item.perm && !can(item.perm)) return; %>
+        <% var active = item.href === '/admin' ? (path === '/admin') : path.startsWith(item.href); %>
+        <a href="<%= item.href %>" class="<%= active ? 'active' : '' %>" <%= active ? 'aria-current="page"' : '' %>>
+          <span class="nav-ic" aria-hidden="true"><%= item.icon %></span><%= item.label %>
+        </a>
+      <% }) %>
+    </nav>
+    <div class="admin-side-foot">
+      <a href="/" target="_blank" rel="noopener">Voir le site public ↗</a>
+      <form method="post" action="/admin/deconnexion">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="link-btn" type="submit">Se déconnecter</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-top">
+      <button class="admin-burger" type="button" aria-controls="admin-side" aria-expanded="false" aria-label="Menu">☰</button>
+      <div class="admin-top-title"><%= typeof title !== 'undefined' ? title : '' %></div>
+      <div class="admin-user">
+        <span class="avatar" aria-hidden="true"><%- esc(user ? user.full_name.charAt(0) : '?') %></span>
+        <span class="admin-user-name"><%- esc(user ? user.full_name : '') %><small><%= user && user.role_code === 'super_admin' ? 'Super administrateur' : 'Administrateur' %></small></span>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <% if (flash && flash.ok) { %><div class="alert alert-ok" role="status"><%- esc(flash.ok) %></div><% } %>
+      <% if (flash && flash.err) { %><div class="alert alert-err" role="alert"><%- esc(flash.err) %></div><% } %>
+      <%- body %>
+    </main>
+  </div>
+</div>
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

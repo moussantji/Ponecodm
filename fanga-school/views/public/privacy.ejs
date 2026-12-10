@@ -1,0 +1,51 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="contenu">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Confidentialité</span>
+      <h1>Politique de confidentialité</h1>
+      <p class="lead"><%- esc(content('privacy_intro')) %></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <h2>1. Responsable du traitement</h2>
+      <p>Le responsable du traitement est <strong><%- esc(school.name) %></strong><% if (school.address) { %>, <%- esc(school.address) %><% } %><% if (school.email) { %>, <%- esc(school.email) %><% } %>.</p>
+
+      <h2>2. Données collectées</h2>
+      <p>Dans le cadre de la demande d'inscription, nous collectons : identification de l'enfant (nom, prénoms, date et lieu de naissance, sexe), adresse de résidence, établissement précédent et niveau souhaité ; identification et coordonnées du parent ou tuteur ; les pièces justificatives téléversées ; la preuve de paiement des frais de traitement.</p>
+
+      <h2>3. Finalités</h2>
+      <ul>
+        <li>Instruire la demande d'inscription et communiquer avec la famille ;</li>
+        <li>Vérifier le paiement des frais de traitement du dossier ;</li>
+        <li>Constituer le dossier scolaire de l'élève admis et gérer les classes ;</li>
+        <li>Satisfaire aux obligations légales et réglementaires applicables à l'établissement.</li>
+      </ul>
+
+      <h2>4. Base et durée de conservation</h2>
+      <p>Les dossiers non aboutis sont conservés le temps nécessaire à l'instruction de la demande, puis supprimés. Les dossiers des élèves admis sont conservés pendant la scolarité et selon les durées légales d'archivage applicables.</p>
+
+      <h2>5. Accès et confidentialité</h2>
+      <p>Les documents d'inscription (actes de naissance, photos, preuves de paiement) ne sont <strong>jamais accessibles au public</strong>. Ils sont stockés dans un espace privé distinct des images du site et ne sont consultables que par les administrateurs autorisés, dans le cadre de leurs missions.</p>
+
+      <h2>6. Sécurité</h2>
+      <ul>
+        <li>Connexion chiffrée (HTTPS) en production ;</li>
+        <li>Contrôle des autorisations sur chaque opération ;</li>
+        <li>Validation des fichiers téléversés (type réel, taille) ;</li>
+        <li>Protection contre les injections, le XSS et le CSRF ;</li>
+        <li>Limitation des tentatives de connexion et journalisation des actions administratives ;</li>
+        <li>Sauvegardes régulières de la base de données.</li>
+      </ul>
+
+      <h2>7. Vos droits</h2>
+      <p>Vous pouvez demander l'accès, la rectification ou la suppression des données concernant votre enfant, ainsi que la limitation du traitement, en écrivant à l'établissement<% if (school.email) { %> à <a href="mailto:<%- esc(school.email) %>"><%- esc(school.email) %></a><% } %>.</p>
+
+      <h2>8. Partage</h2>
+      <p>Les données ne sont pas vendues. Elles ne sont transmises qu'aux personnels habilités de l'établissement, et le cas échéant aux autorités compétentes lorsque la loi l'exige.</p>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

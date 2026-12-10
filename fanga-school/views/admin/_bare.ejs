@@ -1,0 +1,13 @@
+<%- include('_head') %>
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <% if (school.logo) { %><img src="<%- esc(school.logo) %>" alt="" class="admin-logo"><% } else { %><span class="brand-mark"><%- esc(school.name.trim().charAt(0) || 'F') %></span><% } %>
+      <div><strong><%- esc(school.name) %></strong><small>Administration</small></div>
+    </div>
+    <%- body %>
+  </div>
+  <p class="auth-foot"><a href="/">← Retour au site public</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<div class="page-head">
+  <div>
+    <h1>Contenus du site</h1>
+    <p class="muted">Tous les textes de présentation sont modifiables ici, sans intervention technique. Laissez un champ vide pour ne rien afficher.</p>
+  </div>
+</div>
+
+<form method="post" action="/admin/contenus" class="stack">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <%
+    var groups = {};
+    fields.forEach(function (f) { if (!groups[f.group]) groups[f.group] = []; groups[f.group].push(f); });
+  %>
+  <% Object.keys(groups).forEach(function (gname) { %>
+    <section class="card">
+      <div class="card-head"><h2><%- esc(gname) %></h2></div>
+      <% groups[gname].forEach(function (f) { %>
+        <div class="field" style="margin-bottom:14px">
+          <label for="f-<%= f.key %>"><%- esc(f.label) %> <small class="muted"><%= f.key %></small></label>
+          <% if (f.textarea) { %>
+            <textarea id="f-<%= f.key %>" name="<%= f.key %>" rows="4" maxlength="8000"><%- esc(values[f.key]) %></textarea>
+          <% } else { %>
+            <input id="f-<%= f.key %>" name="<%= f.key %>" value="<%- esc(values[f.key]) %>" maxlength="300">
+          <% } %>
+        </div>
+      <% }) %>
+    </section>
+  <% }) %>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">Enregistrer les contenus</button></div>
+</form>

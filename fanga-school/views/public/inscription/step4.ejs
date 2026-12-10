@@ -1,0 +1,86 @@
+<%
+  var values = typeof values !== 'undefined' ? values : {};
+  var errors = typeof errors !== 'undefined' ? errors : {};
+  function v(k) { return values && values[k] !== undefined && values[k] !== null ? values[k] : ''; }
+  function e(k) { return errors && errors[k] ? errors[k] : ''; }
+%>
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<main id="contenu" class="apply">
+  <div class="container apply-inner">
+    <div class="apply-head">
+      <h1>Inscription en ligne</h1>
+      <p class="muted">Étape 4 sur 5 — frais de traitement du dossier.</p>
+    </div>
+    <%- include('_steps') %>
+
+    <div class="pay-summary">
+      <div>
+        <span class="eyebrow">Montant à payer</span>
+        <strong class="pay-amount"><%= fmtMoney(school.feeAmount) %></strong>
+        <p class="muted">Frais de traitement du dossier, non remboursables. Le paiement est vérifié manuellement par l'administration.</p>
+      </div>
+      <div class="pay-targets">
+        <% if (school.omNumber) { %>
+          <div class="pay-target"><span class="pay-logo pay-logo--om">Orange Money</span><strong><%- esc(school.omNumber) %></strong></div>
+        <% } else { %><div class="pay-target muted">Numéro Orange Money non configuré — contactez l'établissement.</div><% } %>
+        <% if (school.moovNumber) { %>
+          <div class="pay-target"><span class="pay-logo pay-logo--moov">Moov Money</span><strong><%- esc(school.moovNumber) %></strong></div>
+        <% } else { %><div class="pay-target muted">Numéro Moov Money non configuré — contactez l'établissement.</div><% } %>
+        <% if (school.beneficiary) { %><div class="pay-target"><span class="muted">Bénéficiaire</span><strong><%- esc(school.beneficiary) %></strong></div><% } %>
+      </div>
+    </div>
+
+    <% if (school.paymentInstructions) { %>
+      <div class="instructions">
+        <h2>Instructions de paiement</h2>
+        <p class="rich"><%- esc(school.paymentInstructions).replace(/\n/g, '<br>') %></p>
+      </div>
+    <% } %>
+
+    <form method="post" action="/inscription/paiement" enctype="multipart/form-data" class="form-card stack" novalidate data-validate-form>
+      <% if (errors.payment_method || errors.payment_proof) { %>
+        <div class="alert alert-err" role="alert"><%- esc(errors.payment_method || errors.payment_proof) %></div>
+      <% } %>
+
+      <fieldset class="field">
+        <legend>1. Moyen de paiement utilisé *</legend>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="radio" name="payment_method" value="orange_money" <%= v('payment_method') === 'orange_money' || (state.app.payment_method === 'orange_money') ? 'checked' : '' %> required>
+            <span><strong>Orange Money</strong><small>Transfert vers le numéro indiqué</small></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="payment_method" value="moov_money" <%= v('payment_method') === 'moov_money' || (state.app.payment_method === 'moov_money') ? 'checked' : '' %> required>
+            <span><strong>Moov Money</strong><small>Transfert vers le numéro indiqué</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="payment_reference">Référence de la transaction <span class="muted">(facultatif, aide la vérification)</span></label>
+        <input id="payment_reference" name="payment_reference" value="<%- esc(v('payment_reference') || state.app.payment_reference || '') %>" maxlength="80" placeholder="Ex. OM-7845123">
+      </div>
+
+      <div class="field">
+        <label for="payment_proof">2. Preuve de paiement (capture d'écran ou reçu) *</label>
+        <% if (state.app.payment_proof_path) { %>
+          <p class="muted">Une preuve a déjà été transmise. Vous pouvez la remplacer ci-dessous.</p>
+        <% } %>
+        <input id="payment_proof" name="file" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" <%= state.app.payment_proof_path ? '' : 'required' %> data-size-check>
+        <small class="field-error"><%- esc(e('payment_proof')) %></small>
+        <small class="muted"><%- esc(errors.payment_proof) %></small>
+      </div>
+
+      <div class="alert alert-info">
+        <strong>Important :</strong> le dépôt d'une capture ne vaut pas confirmation. Le paiement sera vérifié par l'administration ; en cas de preuve illisible ou incorrecte, vous serez invité à en transmettre une nouvelle depuis la page de suivi.
+      </div>
+
+      <div class="form-actions">
+        <a href="/inscription/documents" class="btn btn-ghost">← Retour</a>
+        <button class="btn btn-primary" type="submit">Continuer →</button>
+      </div>
+    </form>
+  </div>
+</main>
+<%- include('../../partials/footer') %>

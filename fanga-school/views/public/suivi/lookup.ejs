@@ -1,0 +1,31 @@
+<%- include('../../partials/head') %>
+<%- include('../../partials/header') %>
+<main id="contenu" class="apply">
+  <div class="container apply-inner apply-inner--narrow">
+    <div class="apply-head center">
+      <span class="eyebrow">Espace parent</span>
+      <h1>Suivre ma candidature</h1>
+      <p class="muted">Saisissez le numéro de candidature reçu à la soumission et votre code secret.</p>
+    </div>
+
+    <% if (errors.global) { %><div class="alert alert-err" role="alert"><%- esc(errors.global) %></div><% } %>
+    <% if (flash.ok) { %><div class="alert alert-ok" role="status"><%- esc(flash.ok) %></div><% } %>
+    <% if (flash.err) { %><div class="alert alert-err" role="alert"><%- esc(flash.err) %></div><% } %>
+
+    <form method="post" action="/suivi" class="form-card stack" data-submit-once>
+      <div class="field">
+        <label for="reference">Numéro de candidature</label>
+        <input id="reference" name="reference" value="<%- esc(reference) %>" required placeholder="FS-2026-00001" maxlength="40" autocapitalize="characters" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="code">Code secret de suivi</label>
+        <input id="code" name="code" required placeholder="XXXX-XXXX" maxlength="20" autocomplete="one-time-code" autocapitalize="characters">
+        <small class="muted">Format : 4 caractères, un tiret, 4 caractères.</small>
+      </div>
+      <button class="btn btn-primary btn-lg" type="submit">Accéder à mon dossier</button>
+    </form>
+
+    <p class="muted center small">Vous avez perdu votre code ? Contactez l'établissement<% if (school.phone1) { %> au <%- esc(school.phone1) %><% } %> en précisant votre numéro de candidature.</p>
+  </div>
+</main>
+<%- include('../../partials/footer') %>

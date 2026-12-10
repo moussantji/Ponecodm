@@ -1,0 +1,63 @@
+<div class="page-head">
+  <div>
+    <h1>Années scolaires</h1>
+    <p class="muted">Une seule année est « en cours » : c'est elle qui est proposée par défaut dans les listes, les classes et les exports.</p>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div>
+    <section class="card">
+      <div class="card-head"><h2>Années enregistrées</h2><span class="muted small"><%= years.length %></span></div>
+      <% if (!years.length) { %><div class="empty">Aucune année scolaire.</div><% } else { %>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Année</th><th>Candidatures</th><th>Classes</th><th>État</th><th></th></tr></thead>
+          <tbody>
+            <% years.forEach(function (y) { %>
+              <tr>
+                <td><strong><%- esc(y.label) %></strong></td>
+                <td><%= y.applications %></td>
+                <td><%= y.classes %></td>
+                <td><% if (y.is_current) { %><span class="badge badge-ok">en cours</span><% } else { %><span class="badge badge-neutral">archivée</span><% } %></td>
+                <td>
+                  <% if (!y.is_current) { %>
+                    <form method="post" action="/admin/annees/<%= y.id %>/courante" style="display:inline">
+                      <input type="hidden" name="_csrf" value="<%= csrf %>">
+                      <button class="btn btn-ghost btn-sm" type="submit" data-confirm="Définir <%- esc(y.label) %> comme année en cours ?">Définir en cours</button>
+                    </form>
+                  <% } else { %><span class="muted small">—</span><% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <% } %>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>À savoir</h2></div>
+      <ul class="muted small" style="line-height:1.9;padding-left:18px">
+        <li>Créez l'année suivante <strong>avant</strong> la rentrée, puis basculez-la « en cours ».</li>
+        <li>Les candidatures sont rattachées à l'année en cours au moment de leur soumission.</li>
+        <li>Les classes et les listes sont filtrées par année : rien n'est écrasé d'une année sur l'autre.</li>
+        <li>Une année déjà utilisée ne peut pas être supprimée (les dossiers y font référence).</li>
+      </ul>
+    </section>
+  </div>
+
+  <div>
+    <section class="card">
+      <div class="card-head"><h2>Créer une année scolaire</h2></div>
+      <form method="post" action="/admin/annees" class="stack">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="field">
+          <label for="ay">Libellé *</label>
+          <input id="ay" name="label" required maxlength="9" pattern="\d{4}-\d{4}" placeholder="2027-2028">
+          <small class="muted">Format <code>AAAA-AAAA</code>, deux années consécutives.</small>
+        </div>
+        <button class="btn btn-primary" type="submit">Créer l'année</button>
+      </form>
+    </section>
+  </div>
+</div>

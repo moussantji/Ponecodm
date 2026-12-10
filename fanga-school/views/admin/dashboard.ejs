@@ -1,0 +1,115 @@
+<div class="page-head">
+  <div>
+    <h1>Tableau de bord</h1>
+    <p class="muted">Vue d'ensemble des candidatures et des inscriptions — <%- esc(yid ? (years.find(function(y){return y.id===yid;}) || {}).label : 'toutes années') %>.</p>
+  </div>
+  <form method="get" class="filters">
+    <label class="sr-only" for="annee">Année scolaire</label>
+    <select id="annee" name="annee" onchange="this.form.submit()">
+      <option value="">Toutes les années</option>
+      <% years.forEach(function (y) { %><option value="<%= y.id %>" <%= y.id === yid ? 'selected' : '' %>><%- esc(y.label) %><%= y.is_current ? ' (en cours)' : '' %></option><% }) %>
+    </select>
+  </form>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi"><span class="kpi-label">Candidatures</span><strong class="kpi-value"><%= stats.total %></strong><span class="kpi-hint">tous statuts confondus</span></div>
+  <div class="kpi kpi--warn"><span class="kpi-label">En attente de traitement</span><strong class="kpi-value"><%= stats.pending %></strong><span class="kpi-hint">soumises, en examen, pièces demandées</span></div>
+  <div class="kpi kpi--ok"><span class="kpi-label">Dossiers acceptés</span><strong class="kpi-value"><%= stats.accepted %></strong><span class="kpi-hint">admissions prononcées</span></div>
+  <div class="kpi kpi--ko"><span class="kpi-label">Dossiers rejetés</span><strong class="kpi-value"><%= stats.rejected %></strong><span class="kpi-hint">motif obligatoire</span></div>
+  <div class="kpi kpi--warn"><span class="kpi-label">Paiements à vérifier</span><strong class="kpi-value"><%= stats.payPending %></strong><span class="kpi-hint">preuves en attente</span></div>
+  <div class="kpi kpi--ok"><span class="kpi-label">Paiements confirmés</span><strong class="kpi-value"><%= stats.payConfirmed %></strong><span class="kpi-hint"><%= fmtMoney(stats.revenue) %> encaissés</span></div>
+  <div class="kpi"><span class="kpi-label">Élèves inscrits</span><strong class="kpi-value"><%= stats.enrolled %></strong><span class="kpi-hint">affectés à une classe</span></div>
+  <div class="kpi kpi--action">
+    <span class="kpi-label">Actions rapides</span>
+    <div class="kpi-links">
+      <a href="/admin/candidatures?statut=payment_pending" class="btn btn-sm btn-primary">Vérifier les paiements</a>
+      <a href="/admin/exports" class="btn btn-sm btn-ghost">Imprimer les listes</a>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <section class="card">
+    <div class="card-head"><h2>Répartition par statut</h2></div>
+    <% var labels = C.APP_STATUS_LABELS; var maxStatus = Math.max.apply(null, byStatus.map(function(s){return s.c;}).concat([1])); %>
+    <% if (!byStatus.length) { %><p class="muted">Aucune candidature enregistrée.</p><% } %>
+    <ul class="bar-list">
+      <% byStatus.sort(function(a,b){return b.c-a.c;}).forEach(function (s) { %>
+        <li>
+          <span class="bar-label"><%- esc(labels[s.status] || s.status) %></span>
+          <span class="bar"><span style="width:<%= Math.round(s.c / maxStatus * 100) %>%"></span></span>
+          <span class="bar-value"><%= s.c %></span>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Répartition par classe</h2></div>
+    <% var maxClass = Math.max.apply(null, byClass.map(function(c){return c.c;}).concat([1])); %>
+    <% if (!byClass.length) { %><p class="muted">Aucune classe créée pour cette année.</p><% } %>
+    <ul class="bar-list">
+      <% byClass.forEach(function (c) { %>
+        <li>
+          <span class="bar-label"><%- esc(c.name) %></span>
+          <span class="bar"><span style="width:<%= Math.round(c.c / maxClass * 100) %>%"></span></span>
+          <span class="bar-value"><%= c.c %></span>
+        </li>
+      <% }) %>
+    </ul>
+    <p class="muted small" style="margin-top:14px"><a href="/admin/classes">Gérer les classes →</a></p>
+  </section>
+</div>
+
+<div class="grid-2">
+  <section class="card">
+    <div class="card-head"><h2>Candidatures par mois</h2></div>
+    <% var maxM = Math.max.apply(null, monthly.map(function(m){return m.c;}).concat([1])); %>
+    <% if (!monthly.length) { %><p class="muted">Pas encore de soumission.</p><% } else { %>
+      <div class="columns">
+        <% monthly.forEach(function (m) { var idx = parseInt(m.m.slice(5,7),10)-1; %>
+          <div class="col">
+            <span class="col-value"><%= m.c %></span>
+            <span class="col-bar" style="height:<%= Math.max(6, Math.round(m.c / maxM * 120)) %>px"></span>
+            <span class="col-label"><%= months[idx] %></span>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Niveaux demandés</h2></div>
+    <% var maxL = Math.max.apply(null, byLevel.map(function(l){return l.c;}).concat([1])); %>
+    <% if (!byLevel.length) { %><p class="muted">Aucune donnée.</p><% } %>
+    <ul class="bar-list">
+      <% byLevel.forEach(function (l) { %>
+        <li><span class="bar-label"><%- esc(l.label) %></span><span class="bar"><span style="width:<%= Math.round(l.c / maxL * 100) %>%"></span></span><span class="bar-value"><%= l.c %></span></li>
+      <% }) %>
+    </ul>
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-head"><h2>Dernières candidatures</h2><a href="/admin/candidatures" class="link">Tout voir →</a></div>
+  <% if (!recent.length) { %><p class="muted">Aucune candidature soumise.</p><% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Référence</th><th>Élève</th><th>Parent</th><th>Soumis le</th><th>Paiement</th><th>Statut</th></tr></thead>
+      <tbody>
+        <% recent.forEach(function (a) { %>
+          <tr>
+            <td><a href="/admin/candidatures/<%= a.id %>"><%- esc(a.reference) %></a></td>
+            <td><%- esc(a.student_first_names) %> <strong><%- esc(a.student_last_name) %></strong></td>
+            <td><%- esc(a.parent_name) %></td>
+            <td><%= fmtDate(a.submitted_at) %></td>
+            <td><span class="badge badge-<%= a.payment_status === 'confirmed' ? 'ok' : (a.payment_status === 'rejected' ? 'ko' : 'warn') %>"><%- esc(C.PAYMENT_STATUS_LABELS[a.payment_status]) %></span></td>
+            <td><span class="badge badge-neutral"><%- esc(C.APP_STATUS_LABELS[a.status]) %></span></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</section>

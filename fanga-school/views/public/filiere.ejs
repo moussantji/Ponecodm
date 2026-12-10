@@ -1,0 +1,83 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main id="contenu">
+  <section class="page-hero page-hero--media">
+    <% if (filiere.cover_image) { %>
+      <img src="<%- esc(filiere.cover_image) %>" alt="<%- esc(filiere.name) %>" class="page-hero-bg">
+    <% } %>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Fil d'ariane"><a href="/filieres">Nos filières</a> <span>/</span> <%- esc(filiere.name) %></nav>
+      <h1><%- esc(filiere.name) %></h1>
+      <p class="lead"><%- esc(filiere.short_desc) %></p>
+      <div class="hero-actions">
+        <a href="/inscription" class="btn btn-primary">Inscrire mon enfant</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split-copy">
+        <h2>L'atelier</h2>
+        <p class="rich"><%- esc(filiere.description).replace(/\n/g, '<br>') %></p>
+      </div>
+      <div class="split-media">
+        <% if (filiere.cover_image) { %><img src="<%- esc(filiere.cover_image) %>" alt="<%- esc(filiere.name) %>" loading="lazy"> <% } %>
+      </div>
+    </div>
+  </section>
+
+  <% if (achievements.length) { %>
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Réalisations</span><h2>Ce que les élèves ont fabriqué</h2></div>
+      <div class="achievement-grid">
+        <% achievements.forEach(function (a) { %>
+          <figure data-reveal class="achievement ">
+            <img src="<%- esc(a.image_path) %>" alt="<%- esc(a.title || 'Réalisation') %>" loading="lazy">
+            <figcaption>
+              <h3><%- esc(a.title) %></h3>
+              <p><%- esc(a.description) %></p>
+              <% if (a.published_at) { %><time datetime="<%= a.published_at %>"><%= fmtDate(a.published_at) %></time><% } %>
+            </figcaption>
+          </figure>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (photos.length) { %>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Galerie</span><h2>En images</h2></div>
+      <div class="gallery-grid">
+        <% photos.forEach(function (p) { %>
+          <a href="<%- esc(p.image_path) %>" class="gallery-item" data-lightbox>
+            <img src="<%- esc(p.image_path) %>" alt="<%- esc(p.title || p.description || 'Photo d’atelier') %>" loading="lazy">
+          </a>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (others.length) { %>
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">À découvrir aussi</span><h2>Autres filières</h2></div>
+      <div class="filiere-grid">
+        <% others.forEach(function (f) { %>
+          <article class="filiere-card">
+            <a href="/filieres/<%= f.slug %>" class="filiere-card-link">
+              <div class="filiere-media"><% if (f.cover_image) { %><img src="<%- esc(f.cover_image) %>" alt="<%- esc(f.name) %>" loading="lazy"><% } %></div>
+              <div class="filiere-body"><h3><%- esc(f.name) %></h3><p><%- esc(f.short_desc) %></p></div>
+            </a>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+</main>
+<%- include('../partials/footer') %>
