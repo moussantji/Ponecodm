@@ -195,7 +195,8 @@ function textLayer({ name, string, x, y, w, h, fontName, fontSize, colorHex, alp
     attributedString: {
       _class: 'attributedString',
       string,
-      attributes: [{ _class: 'stringAttribute', location: 0, length: string.length, attributes: attr }],
+      // NB : length se compte en points de code (un emoji = 1, pas 2 unités UTF-16)
+      attributes: [{ _class: 'stringAttribute', location: 0, length: Array.from(string).length, attributes: attr }],
     },
     style: Object.assign(style(), {
       textStyle: {
